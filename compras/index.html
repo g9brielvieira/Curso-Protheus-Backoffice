@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compras (SIGACOM) para Devs AdvPL · Curso Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<style></style>
+</head>
+<body data-course-id="compras">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">⛬</div>
+      <div class="brand-text">
+        <span class="brand-title">Compras</span>
+        <span class="brand-sub">SIGACOM · devs AdvPL</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher menu">‹</button>
+  </div>
+
+  <div class="progress-overview">
+    <div class="progress-label"><span>Seu progresso</span><span id="progressPercent">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetProgress" title="Reiniciar progresso">↻ reiniciar</button>
+  </div>
+
+  <nav class="module-nav">
+    <a href="#inicio" class="module-link active" data-module="inicio">
+      <span class="m-num">00</span>
+      <span class="m-info"><span class="m-title">Início</span><span class="m-sub">Bem-vindo ao curso</span></span>
+    </a>
+    <a href="#mod1" class="module-link" data-module="mod1">
+      <span class="m-num">01</span>
+      <span class="m-info"><span class="m-title">Fundamentos</span><span class="m-sub">O ciclo de suprimentos</span></span>
+    </a>
+    <a href="#mod2" class="module-link" data-module="mod2">
+      <span class="m-num">02</span>
+      <span class="m-info"><span class="m-title">Solicitação</span><span class="m-sub">SC1 e aprovação</span></span>
+    </a>
+    <a href="#mod3" class="module-link" data-module="mod3">
+      <span class="m-num">03</span>
+      <span class="m-info"><span class="m-title">Cotação</span><span class="m-sub">SC8 e comparação</span></span>
+    </a>
+    <a href="#mod4" class="module-link" data-module="mod4">
+      <span class="m-num">04</span>
+      <span class="m-info"><span class="m-title">Pedido de Compra</span><span class="m-sub">SC7 e alçadas</span></span>
+    </a>
+    <a href="#mod5" class="module-link" data-module="mod5">
+      <span class="m-num">05</span>
+      <span class="m-info"><span class="m-title">Recebimento</span><span class="m-sub">NF de entrada</span></span>
+    </a>
+    <a href="#mod6" class="module-link" data-module="mod6">
+      <span class="m-num">06</span>
+      <span class="m-info"><span class="m-title">Cadastros</span><span class="m-sub">SA2, SB1, apoio</span></span>
+    </a>
+    <a href="#mod7" class="module-link" data-module="mod7">
+      <span class="m-num">07</span>
+      <span class="m-info"><span class="m-title">Integrações</span><span class="m-sub">EST, FIN, CTB</span></span>
+    </a>
+    <a href="#mod8" class="module-link" data-module="mod8">
+      <span class="m-num">08</span>
+      <span class="m-info"><span class="m-title">Customização</span><span class="m-sub">PEs e ExecAuto</span></span>
+    </a>
+    <a href="#cert" class="module-link" data-module="cert">
+      <span class="m-num">✓</span>
+      <span class="m-info"><span class="m-title">Certificado</span><span class="m-sub">Conclusão</span></span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span><a href="../index.html" style="color:inherit;text-decoration:underline;">‹ todos os cursos</a> · ~12 semanas</span>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+
+<main class="content">
+
+<section id="inicio" class="module module-active">
+  <div class="hero">
+    <div class="hero-tag">curso · 8 módulos · ~12 semanas</div>
+    <h1 class="hero-title">O ciclo de <em>suprimentos</em>, da solicitação ao recebimento.</h1>
+    <p class="hero-lede">O SIGACOM controla como a empresa adquire tudo que precisa: matéria-prima, serviços, ativos. Este curso ensina o dev AdvPL a dominar SC1, SC7, SC8, a NF de entrada, e os pontos de entrada do ciclo de compras.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">módulos progressivos</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">exercícios práticos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">quizzes de fixação</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">consulta vitalícia</div></div>
+    </div>
+
+    <button class="cta-primary" onclick="navigateTo('mod1')">Começar o módulo 01 →</button>
+  </div>
+
+  <div class="syllabus">
+    <h2 class="section-title">Como o curso evolui</h2>
+    <p class="section-lede">Cada módulo desbloqueia conceitos do anterior. Você só avança quando passa no quiz (acerto mínimo de 70%). A linha do tempo abaixo é o caminho recomendado.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-week">sem 01</div>
+        <div class="t-card">
+          <h3>Fundamentos de Compras</h3>
+          <p>O ciclo completo de suprimentos, o papel do módulo, e as tabelas-chave (SC1, SC7, SC8, SA2, SB1).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 02</div>
+        <div class="t-card">
+          <h3>Solicitação de Compra (SC1)</h3>
+          <p>O ponto de partida: quem pede o quê. Geração manual e automática (ponto de pedido, MRP). Aprovação.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 03–04</div>
+        <div class="t-card">
+          <h3>Cotação (SC8)</h3>
+          <p>Pesquisa de preço, comparação entre fornecedores, critérios de escolha, e geração do pedido a partir da cotação.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 05–06</div>
+        <div class="t-card">
+          <h3>Pedido de Compra (SC7)</h3>
+          <p>O documento que formaliza a compra. Estrutura, aprovação, alçadas, status, e o controle de saldo do pedido.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 07–08</div>
+        <div class="t-card">
+          <h3>Recebimento e NF de Entrada</h3>
+          <p>A entrada física e fiscal. Documento de entrada, conferência, e como a NF baixa o pedido e atualiza estoque.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 09</div>
+        <div class="t-card">
+          <h3>Cadastros de apoio</h3>
+          <p>Fornecedores (SA2), produtos (SB1), grupos de compra, aprovadores, e como tudo se conecta.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 10</div>
+        <div class="t-card">
+          <h3>Integrações</h3>
+          <p>Como compras alimenta estoque (SB1/SB2), financeiro (SE2) e fiscal. O fluxo completo do recebimento.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 11–12</div>
+        <div class="t-card">
+          <h3>Customização AdvPL</h3>
+          <p>Pontos de entrada do ciclo, ExecAuto de MATA110/MATA120/MATA140, aprovações customizadas e boas práticas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-to">
+    <h2 class="section-title">Como usar este site</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><h4>Leia o módulo</h4><p>Cada módulo combina teoria funcional com a prática no Protheus. Vá no seu ritmo.</p></div>
+      <div class="how-card"><div class="how-num">2</div><h4>Faça os exercícios</h4><p>Exercícios resolvidos e propostos. Tente antes de ver a resposta.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h4>Passe no quiz</h4><p>Ao final, um quiz. 70% libera o próximo módulo. Progresso salvo no navegador.</p></div>
+      <div class="how-card"><div class="how-num">4</div><h4>Conclua e revise</h4><p>Ao final, certificado interno e consulta vitalícia como referência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mod1" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 01 · Fundamentos</div>
+    <h1 class="module-title">O que o módulo de compras resolve</h1>
+    <p class="module-lede">Compras é o módulo que garante que a empresa tenha o que precisa, na hora certa, pelo melhor custo. É um ciclo com etapas bem definidas, e cada uma gera documentos rastreáveis.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>1.1 · O ciclo de compras</h2>
+    <p>O fluxo clássico de suprimentos tem cinco grandes etapas, cada uma gerando um documento:</p>
+    <ol class="big-steps">
+      <li><strong>Necessidade → Solicitação de Compra (SC1)</strong><p>Alguém precisa de algo e formaliza o pedido interno.</p></li>
+      <li><strong>Pesquisa → Cotação (SC8)</strong><p>Compras pesquisa preços com fornecedores e compara.</p></li>
+      <li><strong>Decisão → Pedido de Compra (SC7)</strong><p>Escolhe o fornecedor e formaliza a compra.</p></li>
+      <li><strong>Chegada → Recebimento / NF de Entrada</strong><p>O material chega; confere-se e dá-se entrada fiscal.</p></li>
+      <li><strong>Pagamento → Contas a Pagar (SE2)</strong><p>Gera-se o título para pagar o fornecedor.</p></li>
+    </ol>
+
+    <h2>1.2 · As tabelas-chave</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Tabela</th><th>Conteúdo</th><th>Sigla mental</th></tr></thead>
+      <tbody>
+        <tr><td>SC1</td><td>Solicitação de compra</td><td>"eu preciso"</td></tr>
+        <tr><td>SC8</td><td>Cotação</td><td>"quanto custa"</td></tr>
+        <tr><td>SC7</td><td>Pedido de compra</td><td>"compro de você"</td></tr>
+        <tr><td>SA2</td><td>Fornecedores</td><td>"de quem"</td></tr>
+        <tr><td>SB1</td><td>Cadastro de produtos</td><td>"o quê"</td></tr>
+        <tr><td>SF1/SD1</td><td>NF de entrada (cabeçalho/itens)</td><td>"chegou"</td></tr>
+        <tr><td>SC9</td><td>Pedidos liberados (autorização)</td><td>"aprovado"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1.3 · Por que tantas etapas?</h2>
+    <p>Cada etapa existe por uma razão de controle: a solicitação garante que há uma necessidade real; a cotação garante o melhor preço; o pedido formaliza compromisso; o recebimento confere o que chegou. Em compras menores, etapas podem ser puladas — mas o dev precisa conhecer o fluxo completo.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> Muitas empresas customizam o fluxo (pulam cotação para itens recorrentes, exigem 3 cotações acima de certo valor, etc.). Conhecer o padrão te permite entender as customizações como desvios dele.</div></div>
+
+    <h2>1.4 · Geração automática de demanda</h2>
+    <p>Solicitações não são só manuais. Elas podem nascer de:</p>
+    <ul class="bullet-list">
+      <li><strong>Ponto de pedido</strong> — quando o estoque de um item cai abaixo do mínimo.</li>
+      <li><strong>MRP</strong> — planejamento de necessidades a partir da produção/vendas.</li>
+      <li><strong>Empenho de projetos/obras</strong> — demanda vinculada a um projeto.</li>
+    </ul>
+
+    <h2>1.5 · O conceito de saldo de pedido</h2>
+    <p>Um pedido de compra de 100 unidades pode ser entregue em partes. O Protheus controla o <strong>saldo do pedido</strong>: quanto já foi recebido e quanto falta. Esse controle (campos de quantidade entregue vs pedida) é central e fonte de muita lógica.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 01</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Sequência</h4></div>
+      <p>Coloque na ordem correta: Pedido, Recebimento, Solicitação, Cotação.</p>
+      <details><summary>Ver resposta</summary><p>Solicitação (SC1) → Cotação (SC8) → Pedido (SC7) → Recebimento (NF entrada). Cada etapa gera o documento da próxima.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Origem da demanda</h4></div>
+      <p>Cite 3 formas de uma solicitação de compra nascer automaticamente.</p>
+      <details><summary>Ver resposta</summary><p>Ponto de pedido (estoque abaixo do mínimo), MRP (planejamento de necessidades), e empenho de projeto/obra.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste pedidos de compra em aberto (com saldo a receber) da filial 01.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C7_NUM, C7_FORNECE, C7_PRODUTO,
+       C7_QUANT, C7_QUJE, (C7_QUANT - C7_QUJE) AS SALDO
+FROM SC7010
+WHERE C7_FILIAL = '01'
+  AND C7_QUANT &gt; C7_QUJE
+  AND C7_RESIDUO &lt;&gt; 'S'
+  AND D_E_L_E_T_ = ' '
+ORDER BY C7_NUM;</code></pre><p>C7_QUJE = quantidade já recebida; o saldo é a diferença.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod1">
+    <h2 class="section-title">Quiz · Módulo 01</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod2">Avançar para Módulo 02 →</button>
+  </div>
+</section>
+
+<section id="mod2" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 02 · Solicitação de Compra</div>
+    <h1 class="module-title">Solicitação de Compra — a tabela SC1</h1>
+    <p class="module-lede">A solicitação é o ponto de partida. Ela formaliza &#x27;eu preciso disso&#x27; e dispara o resto do ciclo. Entender sua estrutura e o fluxo de aprovação é o primeiro passo prático.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>2.1 · Estrutura da SC1</h2>
+    <p>Cada item solicitado é uma linha em SC1. Campos principais:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>C1_NUM</td><td>Número da solicitação</td></tr>
+        <tr><td>C1_ITEM</td><td>Item dentro da solicitação</td></tr>
+        <tr><td>C1_PRODUTO</td><td>Produto solicitado (FK SB1)</td></tr>
+        <tr><td>C1_QUANT</td><td>Quantidade solicitada</td></tr>
+        <tr><td>C1_DATPRF</td><td>Data de necessidade</td></tr>
+        <tr><td>C1_LOCAL</td><td>Armazém/local de destino</td></tr>
+        <tr><td>C1_CC</td><td>Centro de custo</td></tr>
+        <tr><td>C1_SOLICIT</td><td>Solicitante</td></tr>
+        <tr><td>C1_APROV</td><td>Status de aprovação</td></tr>
+        <tr><td>C1_QUJE</td><td>Quantidade já atendida (virou pedido)</td></tr>
+        <tr><td>C1_PEDIDO</td><td>Pedido gerado a partir dela</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2.2 · Manual vs automática</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Manual (MATA110)</h4><p>Um usuário digita a necessidade. Comum para itens não recorrentes, serviços, ativos.</p></div>
+      <div class="col-card"><h4>Automática</h4><p>Gerada por ponto de pedido, MRP ou empenho. Comum para insumos de produção e estoque de reposição.</p></div>
+    </div>
+
+    <h2>2.3 · Aprovação de solicitações</h2>
+    <p>Antes de virar cotação ou pedido, a solicitação geralmente passa por aprovação. O Protheus tem o conceito de <strong>alçadas de aprovação</strong>: dependendo do valor, centro de custo ou grupo, diferentes aprovadores precisam liberar. O fluxo de aprovação (workflow) é altamente configurável e customizado.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>As alçadas usam o cadastro de aprovadores e grupos. Em customizações, é comum integrar com e-mail ou portais de aprovação. O status em C1_APROV reflete o estágio: bloqueado, liberado, rejeitado.</div></div>
+
+    <h2>2.4 · Da solicitação ao pedido</h2>
+    <p>Uma solicitação aprovada pode virar:</p>
+    <ul class="bullet-list">
+      <li>Uma <strong>cotação</strong> (se precisa pesquisar preço).</li>
+      <li>Direto um <strong>pedido</strong> (se o fornecedor/preço já é conhecido).</li>
+    </ul>
+    <p>O campo C1_QUJE controla quanto da solicitação já foi atendido — uma solicitação de 100 pode gerar pedidos parciais.</p>
+
+    <h2>2.5 · Solicitação de serviços</h2>
+    <p>Nem tudo que se compra é produto físico. Serviços (manutenção, consultoria, fretes) também passam por solicitação, mas com particularidades: não afetam estoque, têm tratamento fiscal diferente (ISS), e muitas vezes vinculam-se a contratos.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 02</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Atendimento parcial</h4></div>
+      <p>Uma SC de 100 unidades gerou um pedido de 60. Qual o C1_QUJE e quanto ainda pode virar pedido?</p>
+      <details><summary>Ver resposta</summary><p>C1_QUJE = 60. Ainda restam 40 unidades que podem gerar novos pedidos. A solicitação só é totalmente atendida quando C1_QUJE = C1_QUANT.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Alçada</h4></div>
+      <p>Por que existem alçadas de aprovação por valor?</p>
+      <details><summary>Ver resposta</summary><p>Controle financeiro e governança: compras pequenas podem ser liberadas por gestores locais; compras grandes exigem aprovação de níveis superiores. Evita gastos não autorizados e distribui responsabilidade conforme o impacto.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste solicitações ainda não atendidas (sem pedido) e aprovadas.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C1_NUM, C1_ITEM, C1_PRODUTO, C1_QUANT, C1_QUJE
+FROM SC1010
+WHERE C1_FILIAL = '01'
+  AND C1_QUANT &gt; C1_QUJE
+  AND C1_APROV = 'L'   -- L = Liberado/aprovado
+  AND D_E_L_E_T_ = ' '
+ORDER BY C1_DATPRF;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod2">
+    <h2 class="section-title">Quiz · Módulo 02</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod3">Avançar para Módulo 03 →</button>
+  </div>
+</section>
+
+<section id="mod3" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 03 · Cotação</div>
+    <h1 class="module-title">Cotação — pesquisando o melhor preço</h1>
+    <p class="module-lede">A cotação é onde compras agrega valor: pesquisar fornecedores, comparar preços e condições, e escolher a melhor opção. A tabela SC8 guarda essa pesquisa.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>3.1 · O que é uma cotação</h2>
+    <p>A partir de uma ou mais solicitações, compras monta uma cotação: envia a vários fornecedores um pedido de preço para os mesmos itens, recebe as propostas, e compara.</p>
+
+    <h2>3.2 · Estrutura da SC8</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>C8_NUM</td><td>Número da cotação</td></tr>
+        <tr><td>C8_FORNECE / C8_LOJA</td><td>Fornecedor cotado</td></tr>
+        <tr><td>C8_PRODUTO</td><td>Produto</td></tr>
+        <tr><td>C8_QUANT</td><td>Quantidade</td></tr>
+        <tr><td>C8_PRECO</td><td>Preço cotado pelo fornecedor</td></tr>
+        <tr><td>C8_COND</td><td>Condição de pagamento</td></tr>
+        <tr><td>C8_PRAZO</td><td>Prazo de entrega</td></tr>
+        <tr><td>C8_NUMSC</td><td>Solicitação de origem</td></tr>
+        <tr><td>C8_VENCER</td><td>Vencedor? (escolhido)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3.3 · Comparação de propostas</h2>
+    <p>O Protheus oferece o "quadro comparativo" — uma visão lado a lado das propostas dos fornecedores para os mesmos itens. A escolha não é só preço: considera prazo de entrega, condição de pagamento, qualidade, histórico do fornecedor.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>O critério de escolha pode ser automatizado (menor preço, melhor prazo) ou manual. Muitas empresas customizam a lógica de seleção do vencedor com regras próprias (peso para preço, prazo e qualidade).</div></div>
+
+    <h2>3.4 · Da cotação ao pedido</h2>
+    <p>Escolhido o vencedor (C8_VENCER), a cotação gera o pedido de compra (SC7) com o fornecedor, preço e condições da proposta vencedora. O vínculo com a solicitação de origem é mantido.</p>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Quadro comparativo</div>
+      <table class="ledger">
+        <thead><tr><th>Fornecedor</th><th>Preço unit.</th><th>Prazo</th><th>Cond. pgto</th></tr></thead>
+        <tbody>
+          <tr><td>Fornecedor A</td><td>10,00</td><td>15 dias</td><td>30 dias</td></tr>
+          <tr><td>Fornecedor B</td><td>9,50</td><td>30 dias</td><td>à vista</td></tr>
+          <tr><td>Fornecedor C</td><td>10,20</td><td>5 dias</td><td>45 dias</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">O B é mais barato, mas exige pagamento à vista e demora mais. O C é mais caro mas entrega rápido e com prazo melhor. A escolha depende da prioridade do momento — preço, caixa ou urgência.</p>
+    </div>
+
+    <h2>3.5 · Quando se pula a cotação</h2>
+    <p>Itens recorrentes com fornecedor homologado, contratos de fornecimento, ou compras urgentes de baixo valor frequentemente pulam a cotação. Empresas configuram regras (ex: cotação obrigatória acima de R$ X, ou mínimo de 3 propostas).</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 03</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Critério</h4></div>
+      <p>No quadro comparativo do exemplo, se a prioridade é preservar caixa, qual fornecedor evitar?</p>
+      <details><summary>Ver resposta</summary><p>O Fornecedor B — embora mais barato, exige pagamento à vista, o que consome caixa imediatamente. Para preservar caixa, A ou C (com prazo de 30/45 dias) seriam melhores, mesmo a preço um pouco maior.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Multicritério</h4></div>
+      <p>Por que a escolha do vencedor de uma cotação raramente é só pelo menor preço?</p>
+      <details><summary>Ver resposta</summary><p>Porque prazo de entrega, condição de pagamento, qualidade, confiabilidade e histórico do fornecedor também importam. Um preço baixo com entrega que atrasa pode parar a produção; um preço baixo à vista pode apertar o caixa.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste as propostas vencedoras de uma cotação específica.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C8_NUM, C8_FORNECE, C8_PRODUTO, C8_PRECO, C8_PRAZO
+FROM SC8010
+WHERE C8_FILIAL = '01'
+  AND C8_NUM = '000001'
+  AND C8_VENCER = 'S'
+  AND D_E_L_E_T_ = ' ';</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod3">
+    <h2 class="section-title">Quiz · Módulo 03</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod4">Avançar para Módulo 04 →</button>
+  </div>
+</section>
+
+<section id="mod4" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 04 · Pedido de Compra</div>
+    <h1 class="module-title">Pedido de Compra — a tabela SC7</h1>
+    <p class="module-lede">O pedido formaliza o compromisso de compra: &#x27;compro X de você, neste preço, com esta entrega&#x27;. É o documento central do módulo e o que será baixado no recebimento.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>4.1 · Estrutura da SC7</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>C7_NUM</td><td>Número do pedido</td></tr>
+        <tr><td>C7_ITEM</td><td>Item do pedido</td></tr>
+        <tr><td>C7_FORNECE / C7_LOJA</td><td>Fornecedor</td></tr>
+        <tr><td>C7_PRODUTO</td><td>Produto</td></tr>
+        <tr><td>C7_QUANT</td><td>Quantidade pedida</td></tr>
+        <tr><td>C7_QUJE</td><td>Quantidade já recebida</td></tr>
+        <tr><td>C7_PRECO</td><td>Preço unitário</td></tr>
+        <tr><td>C7_TOTAL</td><td>Valor total do item</td></tr>
+        <tr><td>C7_DATPRF</td><td>Data prevista de entrega</td></tr>
+        <tr><td>C7_LOCAL</td><td>Armazém de destino</td></tr>
+        <tr><td>C7_CC</td><td>Centro de custo</td></tr>
+        <tr><td>C7_RESIDUO</td><td>Pedido com saldo eliminado?</td></tr>
+        <tr><td>C7_ENCAR</td><td>Encerrado?</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4.2 · O saldo do pedido</h2>
+    <p>O coração do controle: <strong>C7_QUANT − C7_QUJE = saldo a receber</strong>. Um pedido de 100 que já recebeu 60 tem saldo de 40. Quando QUJE atinge QUANT, o pedido está totalmente atendido.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Cuidado com "resíduo": se o fornecedor entregou 95 de 100 e os 5 restantes não virão, encerra-se o saldo (C7_RESIDUO='S') para o pedido não ficar eternamente "aberto". Isso é diferente de cancelar — o que foi recebido permanece.</div></div>
+
+    <h2>4.3 · Aprovação do pedido (SC9)</h2>
+    <p>Como a solicitação, o pedido passa por alçadas. Um pedido aprovado é "liberado" e registrado em SC9 (pedidos liberados/autorização de entrega). Só pedidos liberados deveriam receber mercadoria.</p>
+
+    <h2>4.4 · Status do pedido</h2>
+    <div class="nature-grid">
+      <div class="nature-card nature-credit"><h4>Em aberto</h4><ul><li>QUJE &lt; QUANT</li><li>Ainda há saldo a receber</li><li>Aguardando entrega</li></ul></div>
+      <div class="nature-card nature-debit"><h4>Encerrado</h4><ul><li>QUJE = QUANT (atendido)</li><li>ou resíduo eliminado</li><li>ou pedido cancelado</li></ul></div>
+    </div>
+
+    <h2>4.5 · Tipos de pedido</h2>
+    <p>Pedidos podem ser de material (estoque), de serviço, de imobilizado (ativo fixo), ou de beneficiamento. Cada tipo tem tratamento fiscal e de estoque diferente. O campo de tipo de pedido controla esse comportamento.</p>
+
+    <h2>4.6 · Entregas programadas</h2>
+    <p>Um pedido pode ter entregas parceladas — 100 unidades em 4 entregas de 25 ao longo de meses. Isso afeta o fluxo de caixa (saídas previstas) e o planejamento de estoque. O Protheus controla as datas de cada entrega.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 04</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Saldo</h4></div>
+      <p>Pedido de 200 unidades, C7_QUJE = 150. Qual o saldo e o status?</p>
+      <details><summary>Ver resposta</summary><p>Saldo = 200 − 150 = <strong>50 unidades</strong>. Status: em aberto, aguardando a entrega das 50 restantes.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Resíduo</h4></div>
+      <p>Qual a diferença entre encerrar o resíduo de um pedido e cancelar o pedido?</p>
+      <details><summary>Ver resposta</summary><p>Encerrar resíduo: o que foi recebido permanece válido; apenas o saldo não entregue é eliminado para o pedido não ficar aberto. Cancelar: anula o pedido inteiro (só faz sentido se nada foi recebido). Resíduo preserva o histórico do recebido parcial.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste pedidos em aberto com data de entrega já vencida.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C7_NUM, C7_FORNECE, C7_PRODUTO,
+       (C7_QUANT - C7_QUJE) AS SALDO, C7_DATPRF
+FROM SC7010
+WHERE C7_FILIAL = '01'
+  AND C7_QUANT &gt; C7_QUJE
+  AND C7_RESIDUO &lt;&gt; 'S'
+  AND C7_ENCAR &lt;&gt; 'E'
+  AND C7_DATPRF &lt; CONVERT(char(8), GETDATE(), 112)
+  AND D_E_L_E_T_ = ' '
+ORDER BY C7_DATPRF;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod4">
+    <h2 class="section-title">Quiz · Módulo 04</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod5">Avançar para Módulo 05 →</button>
+  </div>
+</section>
+
+<section id="mod5" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 05 · Recebimento</div>
+    <h1 class="module-title">Recebimento e NF de entrada</h1>
+    <p class="module-lede">O material chegou. Agora é conferir, dar entrada fiscal e baixar o pedido. É a etapa que conecta compras com estoque, financeiro e fiscal de uma vez só.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>5.1 · As duas dimensões do recebimento</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Recebimento físico</h4><p>O material chega, é conferido (quantidade, qualidade), e entra no estoque. Pode haver inspeção/quarentena.</p></div>
+      <div class="col-card"><h4>Recebimento fiscal</h4><p>A nota fiscal do fornecedor é registrada, com impostos, gerando obrigações fiscais e o título a pagar.</p></div>
+    </div>
+    <p>Em muitas empresas, físico e fiscal são separados no tempo: o material chega e entra fisicamente; depois a nota é processada. O Protheus suporta ambos os fluxos.</p>
+
+    <h2>5.2 · O documento de entrada</h2>
+    <p>A NF de entrada é registrada via rotina de documento de entrada (MATA140). Ela gera:</p>
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">NF de Entrada<br><span>MATA140</span></div>
+      <div class="flow-arrow">→ ao confirmar, gera →</div>
+      <div class="flow-box flow-ctb">SF1/SD1 (nota)<br>→ baixa SC7 (pedido)<br>→ atualiza SB2 (estoque)<br>→ gera SE2 (a pagar)<br>→ contabiliza CT2</div>
+    </div>
+
+    <h2>5.3 · Como a NF baixa o pedido</h2>
+    <p>Ao dar entrada referenciando o pedido, o sistema:</p>
+    <ol class="numbered-list">
+      <li>Confere a quantidade recebida contra o saldo do pedido.</li>
+      <li>Atualiza C7_QUJE (quantidade já recebida).</li>
+      <li>Cria os itens da nota (SD1) vinculados ao pedido.</li>
+      <li>Movimenta o estoque (SB2/SD3) — entrada no armazém.</li>
+      <li>Recalcula o custo médio do produto (impacto importante!).</li>
+      <li>Gera o título a pagar (SE2) e as retenções.</li>
+      <li>Contabiliza (LPs de compra: 501, 502, 504...).</li>
+    </ol>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>A entrada recalcula o <strong>custo médio</strong> do produto. Um preço de entrada errado contamina o custo de todo o estoque daquele item. É um dos erros mais caros de corrigir — afeta CMV, margem e contabilidade.</div></div>
+
+    <h2>5.4 · Conferência e divergências</h2>
+    <p>O que chega nem sempre bate com o pedido: quantidade a menos, preço diferente, item trocado. O recebimento precisa tratar essas divergências — aceitar, recusar, ou registrar diferença. Cada decisão tem impacto fiscal e financeiro.</p>
+
+    <h2>5.5 · Impostos na entrada</h2>
+    <p>A NF de entrada traz ICMS, IPI, PIS/COFINS, ICMS-ST, e pode gerar créditos tributários (impostos a recuperar). O cálculo respeita a TES (Tipo de Entrada/Saída) e a regra fiscal. Isso conecta compras ao fiscal — tópico denso que merece estudo próprio.</p>
+
+    <h2>5.6 · A TES (Tipo de Entrada e Saída)</h2>
+    <p>A TES é o "cérebro fiscal" do movimento: define se gera crédito de imposto, se atualiza estoque, se gera financeiro, qual CFOP usar. Toda entrada tem uma TES, e entender a TES é entender o comportamento da operação.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 05</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Cadeia</h4></div>
+      <p>Ao confirmar uma NF de entrada referenciando um pedido, cite 4 tabelas afetadas.</p>
+      <details><summary>Ver resposta</summary><p>SF1/SD1 (a nota e itens), SC7 (baixa do pedido via C7_QUJE), SB2/SD3 (movimento de estoque), SE2 (título a pagar). E ainda CT2 (contabilização).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Custo médio</h4></div>
+      <p>Por que um preço de entrada errado é tão perigoso?</p>
+      <details><summary>Ver resposta</summary><p>Porque a entrada recalcula o custo médio do produto, que é a base do CMV. Um preço errado contamina o custo de todo o saldo em estoque daquele item, distorcendo margem, resultado e contabilidade. Corrigir exige estornar e reprocessar, afetando vários movimentos posteriores.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · TES</h4></div>
+      <p>O que a TES define numa entrada? Cite 3 comportamentos.</p>
+      <details><summary>Ver resposta</summary><p>Se gera crédito de imposto (ICMS/IPI/PIS/COFINS), se atualiza estoque, se gera título financeiro, qual CFOP aplicar, e o tratamento contábil. É o parâmetro que determina como a operação se comporta fiscal e operacionalmente.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod5">
+    <h2 class="section-title">Quiz · Módulo 05</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod6">Avançar para Módulo 06 →</button>
+  </div>
+</section>
+
+<section id="mod6" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 06 · Cadastros de Apoio</div>
+    <h1 class="module-title">Cadastros que sustentam as compras</h1>
+    <p class="module-lede">Compras depende de dados mestres bem cadastrados: fornecedores, produtos, condições de pagamento, aprovadores. Dados ruins aqui geram problemas em todo o ciclo. O dev precisa conhecer essas tabelas.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>6.1 · Fornecedores (SA2)</h2>
+    <p>O cadastro de fornecedores é base de tudo no contas a pagar e compras. Campos relevantes:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>A2_COD / A2_LOJA</td><td>Código e loja do fornecedor</td></tr>
+        <tr><td>A2_NOME / A2_NREDUZ</td><td>Razão social / nome reduzido</td></tr>
+        <tr><td>A2_CGC</td><td>CNPJ/CPF</td></tr>
+        <tr><td>A2_EST / A2_MUN</td><td>UF e município (importa para o ICMS!)</td></tr>
+        <tr><td>A2_CONTA</td><td>Conta contábil do fornecedor</td></tr>
+        <tr><td>A2_NATUREZ</td><td>Natureza financeira padrão</td></tr>
+        <tr><td>A2_TIPO</td><td>Tipo (fornecedor, transportadora...)</td></tr>
+        <tr><td>A2_CALCINSS / A2_CALCIRF</td><td>Sujeito a retenções?</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>O A2_CONTA é a conta contábil usada quando esse fornecedor entra na contabilização (lembra do POSICIONE no LP de pagamento?). O A2_EST determina o ICMS interestadual. Cadastro errado = imposto e contabilização errados.</div></div>
+
+    <h2>6.2 · Produtos (SB1)</h2>
+    <p>O cadastro de produtos é compartilhado com estoque, faturamento e produção. Para compras, importam:</p>
+    <ul class="bullet-list">
+      <li><strong>B1_COD</strong> — código do produto</li>
+      <li><strong>B1_TIPO</strong> — tipo (MP, PA, PI, MC...) que define comportamento</li>
+      <li><strong>B1_UM</strong> — unidade de medida (e segunda unidade)</li>
+      <li><strong>B1_GRUPO</strong> — agrupamento</li>
+      <li><strong>B1_LOCPAD</strong> — armazém padrão</li>
+      <li><strong>B1_PE</strong> — ponto de pedido (gera solicitação automática)</li>
+      <li><strong>B1_EMIN</strong> — estoque mínimo</li>
+      <li><strong>B1_CONTA</strong> — conta contábil do estoque</li>
+    </ul>
+
+    <h2>6.3 · Condições de pagamento (SE4)</h2>
+    <p>Definem como o pagamento será parcelado: à vista, 30/60/90, entrada + parcelas. A condição determina os vencimentos dos títulos gerados. Compras usa para o pedido; o financeiro herda na geração do título.</p>
+
+    <h2>6.4 · Grupos e aprovadores</h2>
+    <p>O fluxo de aprovação se apoia em cadastros de grupos de aprovação e alçadas. Definem quem aprova o quê, até que valor, para qual centro de custo. Estrutura customizada em quase toda implantação.</p>
+
+    <h2>6.5 · Tabela genérica (SX5)</h2>
+    <p>Muitos "tipos" e classificações no Protheus vivem na SX5 — uma tabela de tabelas. Tipos de título, tipos de pedido, motivos, e dezenas de outras listas controladas. Saber consultar a SX5 é essencial para entender os códigos que aparecem nos campos.</p>
+
+    <h2>6.6 · O impacto de dados mestres ruins</h2>
+    <div class="warning-grid">
+      <div class="warn-card"><h4>Fornecedor sem conta contábil</h4><p>A contabilização da compra falha ou cai em conta errada.</p></div>
+      <div class="warn-card"><h4>UF do fornecedor errada</h4><p>ICMS calculado errado — problema fiscal.</p></div>
+      <div class="warn-card"><h4>Produto sem TES adequada</h4><p>Entrada não credita imposto ou não atualiza estoque corretamente.</p></div>
+      <div class="warn-card"><h4>Condição de pagamento errada</h4><p>Títulos com vencimentos incorretos — atritos com o fornecedor.</p></div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 06</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Impacto</h4></div>
+      <p>Por que o campo A2_EST (UF do fornecedor) é crítico?</p>
+      <details><summary>Ver resposta</summary><p>Porque a alíquota de ICMS depende da UF de origem e destino (operação interna vs interestadual). UF errada gera cálculo de imposto incorreto na entrada — problema fiscal direto.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · SX5</h4></div>
+      <p>Para que serve a tabela SX5 e por que o dev precisa conhecê-la?</p>
+      <details><summary>Ver resposta</summary><p>É a "tabela de tabelas" — guarda listas genéricas (tipos de título, tipos de pedido, motivos, etc.) por grupo e chave. O dev precisa para traduzir os códigos que aparecem nos campos (ex: descobrir o que significa o tipo de pedido 'X') e para validar valores em customizações.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste fornecedores de SP sujeitos a retenção de IRRF.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT A2_COD, A2_LOJA, A2_NOME, A2_EST
+FROM SA2010
+WHERE A2_EST = 'SP'
+  AND A2_CALCIRF = '1'   -- sujeito a IRRF
+  AND D_E_L_E_T_ = ' '
+ORDER BY A2_NOME;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod6">
+    <h2 class="section-title">Quiz · Módulo 06</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod7">Avançar para Módulo 07 →</button>
+  </div>
+</section>
+
+<section id="mod7" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 07 · Integrações</div>
+    <h1 class="module-title">Como compras se integra</h1>
+    <p class="module-lede">O recebimento é o momento em que compras toca todos os outros módulos de uma vez: estoque, financeiro, fiscal e contábil. Entender essa teia é o que torna o dev capaz de rastrear qualquer efeito de uma compra.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>7.1 · Compras → Estoque</h2>
+    <p>Ao receber, o material entra no estoque: cria-se movimento (SD3), atualiza-se o saldo (SB2), e recalcula-se o custo médio (SB1). É a integração mais imediata e a de maior impacto no custo.</p>
+
+    <h2>7.2 · Compras → Financeiro</h2>
+    <p>A NF de entrada gera o título a pagar (SE2) ao fornecedor, mais as retenções. O vencimento vem da condição de pagamento do pedido. O fornecedor entra no fluxo de caixa como saída prevista.</p>
+
+    <h2>7.3 · Compras → Fiscal</h2>
+    <p>A entrada apura impostos (ICMS, IPI, PIS/COFINS), gera créditos tributários quando aplicável, e alimenta os livros fiscais e o SPED Fiscal. A TES e o CFOP comandam esse comportamento.</p>
+
+    <h2>7.4 · Compras → Contábil</h2>
+    <p>A entrada contabiliza via LPs de compra:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>LP</th><th>Evento</th></tr></thead>
+      <tbody>
+        <tr><td>501</td><td>Compra para revenda/estoque</td></tr>
+        <tr><td>502</td><td>ICMS a recuperar</td></tr>
+        <tr><td>503</td><td>PIS/COFINS a recuperar</td></tr>
+        <tr><td>504</td><td>Duplicata a pagar (fornecedor)</td></tr>
+        <tr><td>510</td><td>Compra de imobilizado</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">NF de Entrada<br><span>SIGACOM/EST</span></div>
+      <div class="flow-arrow">→ ao confirmar →</div>
+      <div class="flow-box flow-ctb">Estoque (SB2/SD3) + custo<br>Financeiro (SE2)<br>Fiscal (livros/SPED)<br>Contábil (CT2)</div>
+    </div>
+
+    <h2>7.5 · Compras → Ativo Fixo</h2>
+    <p>Compra de imobilizado gera, além do título e da contabilização, o cadastro do bem no ativo fixo (SIGAATF), que passará a depreciar. O vínculo entre a NF de entrada e o bem é importante para auditoria.</p>
+
+    <h2>7.6 · Rastreando os efeitos de uma compra</h2>
+    <p>Diante de "essa compra gerou o quê?", o dev segue a trilha:</p>
+    <ol class="numbered-list">
+      <li>SC7 — o pedido (e sua origem em SC1/SC8).</li>
+      <li>SF1/SD1 — a nota de entrada e itens.</li>
+      <li>SD3 — os movimentos de estoque gerados.</li>
+      <li>SE2 — os títulos a pagar (principal + retenções).</li>
+      <li>CT2 — os lançamentos contábeis.</li>
+      <li>SFT/SFx — os registros fiscais.</li>
+    </ol>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>Como tudo se origina do mesmo documento, os campos de chave (filial, doc, série, fornecedor) costumam permitir amarrar uma ponta à outra. Dominar esses vínculos é o que faz você resolver chamados de "sumiu o título" ou "o estoque não bateu" rapidamente.</div></div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 07</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Efeitos</h4></div>
+      <p>Uma NF de entrada de matéria-prima a prazo gera efeitos em quais 4 áreas?</p>
+      <details><summary>Ver resposta</summary><p>Estoque (entrada + custo médio), Financeiro (título a pagar SE2), Fiscal (créditos de imposto, livros), e Contábil (lançamentos via LPs 501/502/504).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Imobilizado</h4></div>
+      <p>O que a compra de uma máquina gera além do título e da contabilização?</p>
+      <details><summary>Ver resposta</summary><p>O cadastro do bem no Ativo Fixo (SIGAATF), que passará a depreciar mensalmente. A NF de entrada vincula-se ao bem para rastreabilidade.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Rastreio</h4></div>
+      <p>Dado o número de uma NF de entrada, como achar o título a pagar gerado?</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E2_NUM, E2_PREFIXO, E2_PARCELA, E2_FORNECE, E2_VALOR
+FROM SE2010
+WHERE E2_FILIAL = '01'
+  AND E2_NUM = '000123'    -- número da NF
+  AND E2_TIPO = 'NF'
+  AND D_E_L_E_T_ = ' ';</code></pre><p>O número/prefixo do título normalmente espelha a NF de origem.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod7">
+    <h2 class="section-title">Quiz · Módulo 07</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod8">Avançar para Módulo 08 →</button>
+  </div>
+</section>
+
+<section id="mod8" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 08 · Customização AdvPL</div>
+    <h1 class="module-title">Customizando compras em AdvPL</h1>
+    <p class="module-lede">A parte do dev: pontos de entrada do ciclo de compras, geração de documentos via ExecAuto, customização de aprovações, e boas práticas para não quebrar a teia de integrações.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>8.1 · Pontos de entrada principais</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>PE</th><th>Quando dispara</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td>MT110... (MATA110)</td><td>Solicitação de compra</td><td>Validar/alterar a SC</td></tr>
+        <tr><td>MT120... / MTA120</td><td>Pedido de compra</td><td>Regras no pedido</td></tr>
+        <tr><td>MT140... (MATA140)</td><td>Documento de entrada</td><td>Validar/alterar a entrada</td></tr>
+        <tr><td>MT100GRV</td><td>Gravação da NF de entrada</td><td>Manipular dados na gravação</td></tr>
+        <tr><td>A120... (alçadas)</td><td>Aprovação</td><td>Lógica de liberação customizada</td></tr>
+        <tr><td>MTA140NTC</td><td>Validações na nota de entrada</td><td>Conferências custom</td></tr>
+      </tbody>
+    </table></div>
+    <p>Os nomes exatos variam por versão. O padrão TOTVS é prefixar o ponto com o código da rotina (MT110, MT120, MT140) seguido do momento (TOK, GRV, OK, etc.).</p>
+
+    <h2>8.2 · Gerando pedido via ExecAuto</h2>
+    <pre><code>#INCLUDE "PROTHEUS.CH"
+
+User Function GeraPedCom()
+    Local aCab   := {}
+    Local aItens := {}
+    Private lMsErroAuto := .F.
+
+    aCab := { ;
+        {"C7_NUM",     GetSx8Num("SC7","C7_NUM"), Nil}, ;
+        {"C7_EMISSAO", dDataBase,                 Nil}, ;
+        {"C7_FORNECE", "000001",                  Nil}, ;
+        {"C7_LOJA",    "01",                      Nil}, ;
+        {"C7_COND",    "001",                     Nil}  ;
+    }
+
+    aItens := { { ;
+        {"C7_ITEM",    "0001",   Nil}, ;
+        {"C7_PRODUTO", "PROD001",Nil}, ;
+        {"C7_QUANT",   100,      Nil}, ;
+        {"C7_PRECO",   12.50,    Nil}, ;
+        {"C7_LOCAL",   "01",     Nil}  ;
+    } }
+
+    MSExecAuto({|x,y,z| MATA120(1,x,y,z)}, aCab, aItens, 3)  // 3 = inclusão
+
+    If lMsErroAuto
+        MostraErro()
+    Else
+        ConfirmSx8()
+    EndIf
+Return</code></pre>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Note o uso de <code>GetSx8Num</code>/<code>ConfirmSx8</code> para o numerador automático. Se o ExecAuto falhar, faça <code>RollBackSx8()</code> para não "queimar" o número. E sempre cheque <code>lMsErroAuto</code>.</div></div>
+
+    <h2>8.3 · Customizando aprovações</h2>
+    <p>As alçadas são um dos pontos mais customizados. Cenários comuns: aprovação por e-mail, integração com portal web, regras de valor por centro de custo, aprovação em níveis. Tudo isso se apoia nos cadastros de grupos/aprovadores e em pontos de entrada do fluxo de liberação.</p>
+
+    <h2>8.4 · Boas práticas</h2>
+    <ol class="numbered-list">
+      <li><strong>Nunca</strong> faça INSERT/UPDATE/DELETE direto em SC1/SC7/SD1/SB2 via SQL. Você quebra saldos, estoque e custo médio.</li>
+      <li>Use ExecAuto (MATA110/120/140) para gerar documentos — eles disparam toda a cadeia de integração corretamente.</li>
+      <li>Ao mexer no preço de entrada via PE, lembre que está afetando o custo médio de todo o estoque do item.</li>
+      <li>Trate <code>lMsErroAuto</code> e o numerador (SX8) sempre.</li>
+      <li>Valide fornecedor, produto, TES e condição antes de gravar.</li>
+      <li>Considere o impacto fiscal — alterações em entrada podem afetar SPED.</li>
+    </ol>
+
+    <h2>8.5 · Sinais de problema</h2>
+    <div class="warning-grid">
+      <div class="warn-card"><h4>Estoque divergente após entrada</h4><p>Movimento gerado fora da rotina ou PE mal feito. Solução: usar ExecAuto, reprocessar custo.</p></div>
+      <div class="warn-card"><h4>Saldo de pedido errado (C7_QUJE)</h4><p>Baixa manual ou DELETE direto. Solução: estornar a entrada pela rotina.</p></div>
+      <div class="warn-card"><h4>Custo médio contaminado</h4><p>Preço de entrada errado. Solução: estornar entrada, corrigir, reprocessar custo médio.</p></div>
+      <div class="warn-card"><h4>Número de pedido "queimado"</h4><p>ExecAuto falhou sem RollBackSx8. Solução: tratar SX8 corretamente no código.</p></div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 08</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 1 · SX8</h4></div>
+      <p>Por que usar GetSx8Num/ConfirmSx8/RollBackSx8 ao gerar pedido via ExecAuto?</p>
+      <details><summary>Ver resposta</summary><p>Para controlar o numerador automático. GetSx8Num pega o próximo número; ConfirmSx8 confirma o uso (se deu certo); RollBackSx8 devolve o número (se falhou), evitando "queimar" sequências e criar buracos na numeração.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 2 · Análise crítica</h4></div>
+      <p>Um colega "corrige" o saldo de um pedido fazendo UPDATE em C7_QUJE. Por que é perigoso?</p>
+      <details><summary>Ver resposta</summary><p>C7_QUJE é atualizado pela cadeia de recebimento. Mudá-lo na mão dessincroniza com os movimentos de estoque (SD3), com a NF (SD1) e com o custo. O saldo passa a mentir; um estorno ou reprocessamento futuro fica inconsistente. O certo é estornar a entrada pela rotina.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">desafio</span><h4>Ex 3 · Caso real</h4></div>
+      <p>A empresa quer bloquear a entrada de NF cujo preço unitário diverge mais de 10% do preço do pedido. Como implementar?</p>
+      <details><summary>Ver resposta</summary><p>Num ponto de entrada de validação da entrada (ex: MT140 antes da gravação), para cada item, posicionar no pedido (SC7) referenciado, comparar o preço da NF com C7_PRECO. Se a divergência &gt; 10%, retornar erro/bloqueio com mensagem clara. Parametrizar o percentual (não hardcode). Permitir exceção via aprovação se a regra de negócio exigir.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod8">
+    <h2 class="section-title">Quiz · Módulo 08</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para concluir o curso.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="cert">Ver certificado →</button>
+  </div>
+</section>
+
+<section id="cert" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Conclusão</div>
+    <h1 class="module-title">Você chegou ao final do curso.</h1>
+    <p class="module-lede">Você agora domina o ciclo de compras do Protheus: da solicitação à cotação, do pedido ao recebimento, e como customizar cada etapa respeitando estoque, financeiro e fiscal.</p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <div class="cert-border">
+      <div class="cert-inner">
+        <div class="cert-tag">Certificado de Conclusão</div>
+        <h2 class="cert-title">Compras<br>SIGACOM<br>para devs AdvPL</h2>
+        <div class="cert-name-label">Concedido a</div>
+        <div class="cert-name" id="certName">_______________________________</div>
+        <button class="cert-edit" onclick="editCertName()">editar nome</button>
+        <div class="cert-modules">
+          <div class="cert-mod" data-mod="mod1">01 Fundamentos</div>
+          <div class="cert-mod" data-mod="mod2">02 Solicitação (SC1)</div>
+          <div class="cert-mod" data-mod="mod3">03 Cotação (SC8)</div>
+          <div class="cert-mod" data-mod="mod4">04 Pedido (SC7)</div>
+          <div class="cert-mod" data-mod="mod5">05 Recebimento</div>
+          <div class="cert-mod" data-mod="mod6">06 Cadastros</div>
+          <div class="cert-mod" data-mod="mod7">07 Integrações</div>
+          <div class="cert-mod" data-mod="mod8">08 Customização</div>
+        </div>
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">curso interno · 8 módulos · ~12 semanas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h2 class="section-title">Próximos passos</h2>
+    <p>Este curso é a base. A partir daqui, recomendo:</p>
+    <ul class="bullet-list">
+      <li>Mapear o fluxo de aprovação (alçadas) configurado na sua empresa.</li>
+      <li>Acompanhar uma compra real do SC1 ao recebimento, observando cada tabela.</li>
+      <li>Ler os pontos de entrada ativos em MATA120 (pedido) e MATA140 (entrada).</li>
+      <li>Estudar a integração com estoque e o impacto no custo médio.</li>
+      <li>Aprofundar em contratos de parceria e medições (se a empresa usa).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

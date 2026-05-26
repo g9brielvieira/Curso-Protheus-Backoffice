@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro (SIGAFIN) para Devs AdvPL · Curso Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<style></style>
+</head>
+<body data-course-id="financeiro">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">$</div>
+      <div class="brand-text">
+        <span class="brand-title">Financeiro</span>
+        <span class="brand-sub">SIGAFIN · devs AdvPL</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher menu">‹</button>
+  </div>
+
+  <div class="progress-overview">
+    <div class="progress-label"><span>Seu progresso</span><span id="progressPercent">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetProgress" title="Reiniciar progresso">↻ reiniciar</button>
+  </div>
+
+  <nav class="module-nav">
+    <a href="#inicio" class="module-link active" data-module="inicio">
+      <span class="m-num">00</span>
+      <span class="m-info"><span class="m-title">Início</span><span class="m-sub">Bem-vindo ao curso</span></span>
+    </a>
+    <a href="#mod1" class="module-link" data-module="mod1">
+      <span class="m-num">01</span>
+      <span class="m-info"><span class="m-title">Fundamentos</span><span class="m-sub">O que o financeiro resolve</span></span>
+    </a>
+    <a href="#mod2" class="module-link" data-module="mod2">
+      <span class="m-num">02</span>
+      <span class="m-info"><span class="m-title">Contas a Receber</span><span class="m-sub">SE1 em detalhe</span></span>
+    </a>
+    <a href="#mod3" class="module-link" data-module="mod3">
+      <span class="m-num">03</span>
+      <span class="m-info"><span class="m-title">Contas a Pagar</span><span class="m-sub">SE2 e bordereaux</span></span>
+    </a>
+    <a href="#mod4" class="module-link" data-module="mod4">
+      <span class="m-num">04</span>
+      <span class="m-info"><span class="m-title">Movimento Bancário</span><span class="m-sub">SE5, SE8, cheques</span></span>
+    </a>
+    <a href="#mod5" class="module-link" data-module="mod5">
+      <span class="m-num">05</span>
+      <span class="m-info"><span class="m-title">Baixas</span><span class="m-sub">O motor SEA</span></span>
+    </a>
+    <a href="#mod6" class="module-link" data-module="mod6">
+      <span class="m-num">06</span>
+      <span class="m-info"><span class="m-title">Fluxo de Caixa</span><span class="m-sub">Projeção e posição</span></span>
+    </a>
+    <a href="#mod7" class="module-link" data-module="mod7">
+      <span class="m-num">07</span>
+      <span class="m-info"><span class="m-title">Integrações</span><span class="m-sub">FAT, COM, CTB</span></span>
+    </a>
+    <a href="#mod8" class="module-link" data-module="mod8">
+      <span class="m-num">08</span>
+      <span class="m-info"><span class="m-title">Customização</span><span class="m-sub">PEs e ExecAuto</span></span>
+    </a>
+    <a href="#cert" class="module-link" data-module="cert">
+      <span class="m-num">✓</span>
+      <span class="m-info"><span class="m-title">Certificado</span><span class="m-sub">Conclusão</span></span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span><a href="../index.html" style="color:inherit;text-decoration:underline;">‹ todos os cursos</a> · ~12 semanas</span>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+
+<main class="content">
+
+<section id="inicio" class="module module-active">
+  <div class="hero">
+    <div class="hero-tag">curso · 8 módulos · ~12 semanas</div>
+    <h1 class="hero-title">O <em>fluxo do dinheiro</em> no Protheus, do título à baixa.</h1>
+    <p class="hero-lede">O SIGAFIN é o coração transacional da empresa: tudo que envolve receber e pagar passa por aqui. Este curso ensina o dev AdvPL a dominar SE1, SE2, SE5, SEA, baixas, e os pontos de entrada que permitem customizar o ciclo financeiro sem quebrar a contabilidade.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">módulos progressivos</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">exercícios práticos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">quizzes de fixação</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">consulta vitalícia</div></div>
+    </div>
+
+    <button class="cta-primary" onclick="navigateTo('mod1')">Começar o módulo 01 →</button>
+  </div>
+
+  <div class="syllabus">
+    <h2 class="section-title">Como o curso evolui</h2>
+    <p class="section-lede">Cada módulo desbloqueia conceitos do anterior. Você só avança quando passa no quiz (acerto mínimo de 70%). A linha do tempo abaixo é o caminho recomendado.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-week">sem 01</div>
+        <div class="t-card">
+          <h3>Fundamentos do Financeiro</h3>
+          <p>O que o módulo resolve, o ciclo a pagar/receber, principais tabelas (SE1, SE2, SE5, SEA), e como o financeiro conversa com contábil e fiscal.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 02–03</div>
+        <div class="t-card">
+          <h3>Contas a Receber (SE1)</h3>
+          <p>Geração de títulos, prefixo/número/parcela, tipos, natureza, status. Régua de cobrança e a anatomia completa do SE1.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 04–05</div>
+        <div class="t-card">
+          <h3>Contas a Pagar (SE2)</h3>
+          <p>Títulos a pagar, bordereaux, agendamento, impostos retidos, e a estrutura do SE2 espelhando o SE1.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 06</div>
+        <div class="t-card">
+          <h3>Movimento Bancário (SE5/SE8)</h3>
+          <p>Como cada baixa gera um movimento bancário, conciliação, saldos de conta corrente, cheques.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 07</div>
+        <div class="t-card">
+          <h3>Baixas e a tabela SEA</h3>
+          <p>O motor de baixas: parcial, total, multi-título. Como SEA registra a baixa e o que acontece com SE1/SE2/SE5.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 08–09</div>
+        <div class="t-card">
+          <h3>Fluxo de Caixa</h3>
+          <p>Projeção, posição, naturezas, e como o Protheus monta o fluxo a partir de títulos e movimentos.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 10</div>
+        <div class="t-card">
+          <h3>Integrações</h3>
+          <p>Como faturamento, compras e contábil alimentam o financeiro. Geração automática de títulos, contabilização das baixas.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 11–12</div>
+        <div class="t-card">
+          <h3>Customização AdvPL</h3>
+          <p>Pontos de entrada do contas a pagar/receber, ExecAuto de FINA040/FINA050, gravação de títulos via rotina, e boas práticas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-to">
+    <h2 class="section-title">Como usar este site</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><h4>Leia o módulo</h4><p>Cada módulo combina teoria funcional com a prática no Protheus. Vá no seu ritmo.</p></div>
+      <div class="how-card"><div class="how-num">2</div><h4>Faça os exercícios</h4><p>Exercícios resolvidos e propostos. Tente antes de ver a resposta.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h4>Passe no quiz</h4><p>Ao final, um quiz. 70% libera o próximo módulo. Progresso salvo no navegador.</p></div>
+      <div class="how-card"><div class="how-num">4</div><h4>Conclua e revise</h4><p>Ao final, certificado interno e consulta vitalícia como referência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mod1" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 01 · Fundamentos</div>
+    <h1 class="module-title">O que o módulo financeiro resolve</h1>
+    <p class="module-lede">Antes das tabelas, é preciso entender o papel do financeiro: controlar todo o dinheiro que entra e sai, no tempo certo, com previsibilidade. É o módulo mais transacional do ERP.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>1.1 · O ciclo financeiro</h2>
+    <p>O financeiro existe para responder: <strong>quanto vou receber, quanto vou pagar, e quando</strong>. Toda venda a prazo vira um direito (contas a receber); toda compra a prazo vira uma obrigação (contas a pagar). O módulo gerencia esses títulos do nascimento à quitação.</p>
+    <div class="three-questions">
+      <div class="q-card"><div class="q-icon">①</div><h4>O que vou receber?</h4><p>Títulos em aberto no contas a receber (SE1). Clientes que devem.</p></div>
+      <div class="q-card"><div class="q-icon">②</div><h4>O que vou pagar?</h4><p>Títulos em aberto no contas a pagar (SE2). Fornecedores, impostos, salários.</p></div>
+      <div class="q-card"><div class="q-icon">③</div><h4>Qual minha posição?</h4><p>Saldo em bancos (SE8) + projeção (fluxo de caixa).</p></div>
+    </div>
+
+    <h2>1.2 · As tabelas-chave</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Tabela</th><th>Conteúdo</th><th>Sigla mental</th></tr></thead>
+      <tbody>
+        <tr><td>SE1</td><td>Contas a receber (títulos)</td><td>"clientes devem"</td></tr>
+        <tr><td>SE2</td><td>Contas a pagar (títulos)</td><td>"devemos"</td></tr>
+        <tr><td>SE5</td><td>Movimento bancário</td><td>"extrato interno"</td></tr>
+        <tr><td>SEA</td><td>Itens da baixa (borderô/cheque)</td><td>"como foi pago"</td></tr>
+        <tr><td>SE8</td><td>Saldos de bancos</td><td>"saldo conta"</td></tr>
+        <tr><td>SED</td><td>Naturezas financeiras</td><td>"classificação"</td></tr>
+        <tr><td>SEF</td><td>Cheques</td><td>"papel"</td></tr>
+        <tr><td>FK*/FT*</td><td>Movimentação financeira (versões novas)</td><td>"razão fin."</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1.3 · Natureza financeira (SED)</h2>
+    <p>Cada título e cada movimento tem uma <strong>natureza</strong> — uma classificação que diz "que tipo de dinheiro é esse". É a ponte com a contabilidade: a natureza carrega as contas contábeis de débito e crédito (campos <code>ED_DEBITO</code>, <code>ED_CREDIT</code>).</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> Quando um título não contabiliza corretamente, o primeiro lugar para olhar é a natureza (SED) — é dela que saem as contas usadas no LP. Natureza sem conta = lançamento órfão.</div></div>
+
+    <h2>1.4 · Tipos de título</h2>
+    <p>O campo <code>E1_TIPO</code> / <code>E2_TIPO</code> classifica o documento. Tipos comuns (cadastrados na tabela SX5, grupo 05):</p>
+    <ul class="bullet-list">
+      <li><strong>NF</strong> — Nota Fiscal (gerada pelo faturamento/compras)</li>
+      <li><strong>DP</strong> — Duplicata</li>
+      <li><strong>BOL</strong> — Boleto</li>
+      <li><strong>NDF</strong> — Nota de débito de fornecedor</li>
+      <li><strong>RA</strong> — Recibo de adiantamento</li>
+      <li><strong>TX / JR / MUL</strong> — Taxas, juros, multas (títulos acessórios)</li>
+      <li><strong>PA</strong> — Provisão (apenas para fluxo, não fiscal)</li>
+    </ul>
+
+    <h2>1.5 · Status de um título</h2>
+    <p>Um título nasce em aberto e caminha até a baixa. O campo <code>E1_SALDO</code> / <code>E2_SALDO</code> indica quanto ainda falta receber/pagar. Quando zera, o título está quitado. O campo <code>E1_BAIXA</code> / <code>E2_BAIXA</code> guarda a data da última baixa.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Um título com <code>E1_SALDO = 0</code> mas ainda presente na tabela é <strong>baixado, não deletado</strong>. O financeiro preserva o histórico. Nunca confunda "saldo zero" com "registro inexistente" nas suas queries.</div></div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 01</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Classificação</h4></div>
+      <p>Para cada item, indique se gera título em SE1 (receber) ou SE2 (pagar):</p>
+      <ul class="ex-list"><li>NF de venda a prazo</li><li>NF de compra de matéria-prima</li><li>Salários do mês</li><li>Cliente paga adiantado</li></ul>
+      <details><summary>Ver resposta</summary><p>NF de venda → <strong>SE1</strong>. NF de compra → <strong>SE2</strong>. Salários → <strong>SE2</strong>. Adiantamento de cliente → <strong>SE1</strong> (título tipo RA, natureza de adiantamento).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Natureza</h4></div>
+      <p>Por que a natureza financeira (SED) é tão importante para a integração contábil?</p>
+      <details><summary>Ver resposta</summary><p>Porque é a SED que carrega as contas contábeis (ED_DEBITO/ED_CREDIT) usadas nos LPs de contabilização. Sem natureza corretamente configurada, o título não sabe em qual conta contábil lançar.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Escreva um SELECT que liste todos os títulos a receber em aberto (com saldo) da filial 01.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E1_PREFIXO, E1_NUM, E1_PARCELA, E1_CLIENTE,
+       E1_VALOR, E1_SALDO, E1_VENCREA
+FROM SE1010
+WHERE E1_FILIAL = '01'
+  AND E1_SALDO &gt; 0
+  AND D_E_L_E_T_ = ' '
+ORDER BY E1_VENCREA;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod1">
+    <h2 class="section-title">Quiz · Módulo 01</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod2">Avançar para Módulo 02 →</button>
+  </div>
+</section>
+
+<section id="mod2" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 02 · Contas a Receber</div>
+    <h1 class="module-title">Contas a Receber — a tabela SE1</h1>
+    <p class="module-lede">O contas a receber controla tudo que a empresa tem para receber. Cada título é identificado por uma chave composta e percorre um ciclo de vida que o dev precisa conhecer linha a linha.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>2.1 · A chave de um título</h2>
+    <p>Um título de SE1 é identificado unicamente por:</p>
+    <div class="anatomy">
+      <div class="anatomy-item"><strong>E1_FILIAL</strong><span>filial</span></div>
+      <div class="anatomy-item"><strong>E1_PREFIXO</strong><span>prefixo/série</span></div>
+      <div class="anatomy-item"><strong>E1_NUM</strong><span>número do título</span></div>
+      <div class="anatomy-item"><strong>E1_PARCELA</strong><span>parcela</span></div>
+      <div class="anatomy-item"><strong>E1_TIPO</strong><span>tipo (NF, DP...)</span></div>
+      <div class="anatomy-item"><strong>E1_CLIENTE+LOJA</strong><span>cliente</span></div>
+    </div>
+    <p>Essa combinação (prefixo + número + parcela + tipo) é o que distingue, por exemplo, as 3 parcelas de uma mesma nota: mesmo número, parcelas 01, 02 e 03.</p>
+
+    <h2>2.2 · Campos essenciais do SE1</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>E1_VALOR</td><td>Valor original do título</td></tr>
+        <tr><td>E1_SALDO</td><td>Saldo em aberto (quanto falta receber)</td></tr>
+        <tr><td>E1_VENCTO</td><td>Vencimento original</td></tr>
+        <tr><td>E1_VENCREA</td><td>Vencimento real (ajustado por dias não úteis)</td></tr>
+        <tr><td>E1_EMISSAO</td><td>Data de emissão</td></tr>
+        <tr><td>E1_NATUREZ</td><td>Natureza financeira (FK SED)</td></tr>
+        <tr><td>E1_BAIXA</td><td>Data da última baixa</td></tr>
+        <tr><td>E1_HIST</td><td>Histórico</td></tr>
+        <tr><td>E1_PORTADO</td><td>Banco portador / carteira</td></tr>
+        <tr><td>E1_SITUACA</td><td>Situação na cobrança</td></tr>
+        <tr><td>E1_VLCRUZ</td><td>Valor em outra moeda (se multimoeda)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2.3 · Como nascem os títulos</h2>
+    <p>Títulos em SE1 raramente são digitados. Eles nascem de:</p>
+    <ul class="bullet-list">
+      <li><strong>Faturamento</strong> — ao emitir NF de venda a prazo, o sistema gera automaticamente os títulos (uma parcela por vencimento).</li>
+      <li><strong>Inclusão manual</strong> — rotina FINA040, para casos avulsos.</li>
+      <li><strong>Geração por contrato/recorrência</strong> — módulos de gestão de contratos.</li>
+    </ul>
+
+    <h2>2.4 · A régua de cobrança</h2>
+    <p>O Protheus tem uma régua de cobrança que classifica os títulos por estágio de atraso e dispara ações (carta, e-mail, bloqueio). O campo <code>E1_SITUACA</code> reflete o estágio. Isso é configurável e muito customizado.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>Multas e juros por atraso podem ser calculados na baixa (config no cadastro do cliente / parâmetros) ou via título acessório. Entender de onde vem o juros é vital para depurar diferenças de valor recebido.</div></div>
+
+    <h2>2.5 · Adiantamentos (RA)</h2>
+    <p>Quando um cliente paga antes de existir a nota, gera-se um título de adiantamento (tipo RA). Depois, na emissão da NF, o adiantamento é "compensado" contra o título real. Esse processo de compensação é fonte clássica de dúvidas e bugs em customizações.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 02</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Chave</h4></div>
+      <p>Uma NF nº 000123, série 1, foi vendida em 3x. Como ficam as chaves dos títulos?</p>
+      <details><summary>Ver resposta</summary><p>Prefixo "1", Número "000123", Tipo "NF", e parcelas: <strong>01, 02 e 03</strong>. Três registros distintos em SE1 com mesmo número e parcelas diferentes.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Vencimentos</h4></div>
+      <p>Qual a diferença entre E1_VENCTO e E1_VENCREA?</p>
+      <details><summary>Ver resposta</summary><p>E1_VENCTO é o vencimento original calculado; E1_VENCREA é o vencimento "real", ajustado para o próximo dia útil quando o original cai em fim de semana ou feriado. As baixas e a régua de cobrança usam o VENCREA.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query de inadimplência</h4></div>
+      <p>Liste títulos vencidos há mais de 30 dias ainda em aberto.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E1_CLIENTE, E1_NUM, E1_PARCELA, E1_SALDO, E1_VENCREA
+FROM SE1010
+WHERE E1_FILIAL = '01'
+  AND E1_SALDO &gt; 0
+  AND E1_VENCREA &lt; CONVERT(char(8), DATEADD(day,-30,GETDATE()), 112)
+  AND D_E_L_E_T_ = ' '
+ORDER BY E1_VENCREA;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod2">
+    <h2 class="section-title">Quiz · Módulo 02</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod3">Avançar para Módulo 03 →</button>
+  </div>
+</section>
+
+<section id="mod3" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 03 · Contas a Pagar</div>
+    <h1 class="module-title">Contas a Pagar — a tabela SE2</h1>
+    <p class="module-lede">O SE2 espelha o SE1, mas do lado das obrigações. Aqui mora tudo que a empresa deve: fornecedores, impostos, salários. O dev precisa dominar a estrutura e o processo de pagamento em lote.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>3.1 · SE2: o espelho do SE1</h2>
+    <p>A estrutura do SE2 é quase idêntica à do SE1, trocando "cliente" por "fornecedor". A chave é prefixo + número + parcela + tipo + fornecedor + loja.</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo SE2</th><th>Equivalente SE1</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>E2_FORNECE</td><td>E1_CLIENTE</td><td>Código do fornecedor</td></tr>
+        <tr><td>E2_LOJA</td><td>E1_LOJA</td><td>Loja</td></tr>
+        <tr><td>E2_VALOR</td><td>E1_VALOR</td><td>Valor original</td></tr>
+        <tr><td>E2_SALDO</td><td>E1_SALDO</td><td>Saldo a pagar</td></tr>
+        <tr><td>E2_VENCREA</td><td>E1_VENCREA</td><td>Vencimento real</td></tr>
+        <tr><td>E2_NATUREZ</td><td>E1_NATUREZ</td><td>Natureza financeira</td></tr>
+        <tr><td>E2_LA</td><td>E1_LA</td><td>Flag de contabilização ('S'=lançado)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3.2 · Impostos retidos</h2>
+    <p>Diferente do SE1, o contas a pagar lida muito com <strong>retenções</strong>: IRRF, INSS, ISS, PIS/COFINS/CSLL. Quando você paga um fornecedor de serviço, parte do valor é retida e vira um título a pagar para o governo. O Protheus gera esses títulos acessórios automaticamente, com tipos específicos.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> As retenções têm regras fiscais complexas (valor mínimo, acumulação mensal, alíquotas por natureza de serviço). Os parâmetros e a tabela de serviços controlam isso. Customizar retenção exige cuidado redobrado — erro vira problema fiscal.</div></div>
+
+    <h2>3.3 · Pagamento em lote (Bordereaux)</h2>
+    <p>Pagar título a título é inviável em escala. O Protheus usa o conceito de <strong>borderô</strong>: você seleciona vários títulos, gera um lote de pagamento, e processa todos juntos — inclusive enviando ao banco via CNAB.</p>
+    <ol class="big-steps">
+      <li><strong>Seleção</strong><p>Filtrar títulos por vencimento, fornecedor, banco. Marcar os que entram no borderô.</p></li>
+      <li><strong>Geração do borderô</strong><p>Cria o agrupamento; reserva os títulos.</p></li>
+      <li><strong>Envio ao banco</strong><p>Gera arquivo CNAB de remessa (pagamentos).</p></li>
+      <li><strong>Confirmação / retorno</strong><p>Banco retorna arquivo; sistema baixa os títulos efetivamente pagos.</p></li>
+    </ol>
+
+    <h2>3.4 · Agendamento e previsão</h2>
+    <p>Títulos a pagar alimentam a projeção de saída do fluxo de caixa. O campo de vencimento e a natureza determinam quando e como o desembolso aparece na projeção.</p>
+
+    <h2>3.5 · Contabilização do contas a pagar</h2>
+    <p>A inclusão de um título a pagar pode contabilizar (provisão) e a baixa contabiliza o pagamento. O LP 550 (pagamento) é o mais conhecido. O flag <code>E2_LA</code> indica se o título já foi contabilizado.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 03</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Retenção</h4></div>
+      <p>Empresa contrata serviço de R$ 10.000 com IRRF de 1,5%. Quanto o fornecedor recebe e o que vira título a pagar para o governo?</p>
+      <details><summary>Ver resposta</summary><p>IRRF = R$ 150. O fornecedor recebe R$ 9.850 e gera-se um título a pagar de R$ 150 para a Receita Federal (recolhimento via DARF). O Protheus cria o título acessório automaticamente.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Borderô</h4></div>
+      <p>Por que pagar via borderô é melhor que baixar título a título?</p>
+      <details><summary>Ver resposta</summary><p>Eficiência (centenas de títulos de uma vez), integração bancária via CNAB (remessa/retorno automáticos), rastreabilidade (lote único), e segurança (aprovação em bloco antes de enviar ao banco).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste títulos a pagar não contabilizados da filial 01.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E2_PREFIXO, E2_NUM, E2_PARCELA, E2_FORNECE,
+       E2_VALOR, E2_VENCREA
+FROM SE2010
+WHERE E2_FILIAL = '01'
+  AND E2_LA &lt;&gt; 'S'
+  AND D_E_L_E_T_ = ' '
+ORDER BY E2_VENCREA;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod3">
+    <h2 class="section-title">Quiz · Módulo 03</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod4">Avançar para Módulo 04 →</button>
+  </div>
+</section>
+
+<section id="mod4" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 04 · Bancos</div>
+    <h1 class="module-title">Movimento bancário e saldos</h1>
+    <p class="module-lede">Toda baixa toca o caixa ou o banco. A tabela SE5 é o extrato interno da empresa; a SE8 guarda os saldos. Entender essa mecânica é essencial para conciliação e para depurar diferenças de saldo.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>4.1 · A tabela SE5 — movimento bancário</h2>
+    <p>Cada vez que dinheiro entra ou sai (uma baixa de SE1 ou SE2, uma transferência, um pagamento de tarifa), gera-se um registro em SE5. É o "extrato interno" — a visão da empresa sobre cada conta.</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo SE5</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>E5_DATA</td><td>Data do movimento</td></tr>
+        <tr><td>E5_BANCO / E5_AGENCIA / E5_CONTA</td><td>Conta corrente movimentada</td></tr>
+        <tr><td>E5_VALOR</td><td>Valor do movimento</td></tr>
+        <tr><td>E5_RECPAG</td><td>R = recebimento, P = pagamento</td></tr>
+        <tr><td>E5_TIPODOC</td><td>Tipo de documento do movimento</td></tr>
+        <tr><td>E5_NUMERO</td><td>Título relacionado</td></tr>
+        <tr><td>E5_NATUREZ</td><td>Natureza</td></tr>
+        <tr><td>E5_SITUACA</td><td>Situação (conciliado?)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4.2 · SE8 — saldos de bancos</h2>
+    <p>Enquanto SE5 é o detalhe (cada movimento), SE8 guarda o <strong>saldo consolidado</strong> de cada conta. É a SE8 que responde "quanto tenho no banco X agora". Assim como CT3 na contabilidade, é uma tabela de saldo materializada.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Se você fizer DELETE direto em SE5, a SE8 fica dessincronizada — saldo errado. Sempre use as rotinas (estorno de baixa, exclusão de movimento) que mantêm SE8 coerente.</div></div>
+
+    <h2>4.3 · O campo E5_RECPAG</h2>
+    <p>Este é o campo-chave para entender a direção do dinheiro:</p>
+    <div class="nature-grid">
+      <div class="nature-card nature-credit"><h4>R = Recebimento</h4><ul><li>Entra dinheiro na conta</li><li>Origem: baixa de SE1 (cliente pagou)</li><li>Aumenta o saldo SE8</li></ul></div>
+      <div class="nature-card nature-debit"><h4>P = Pagamento</h4><ul><li>Sai dinheiro da conta</li><li>Origem: baixa de SE2 (pagamos)</li><li>Reduz o saldo SE8</li></ul></div>
+    </div>
+
+    <h2>4.4 · Conciliação bancária</h2>
+    <p>Conciliar é comparar o extrato interno (SE5) com o extrato real do banco. Diferenças surgem de: tarifas não lançadas, cheques não compensados, recebimentos não baixados, débitos automáticos. O Protheus tem rotina de conciliação (manual ou via CNAB de extrato).</p>
+
+    <h2>4.5 · Cheques (SEF)</h2>
+    <p>Cheques emitidos e recebidos têm vida própria: são emitidos, podem ser pré-datados, compensados, devolvidos, repassados. A tabela SEF guarda esse controle. Em empresas que ainda usam cheque, é uma área cheia de customização.</p>
+
+    <h2>4.6 · Transferências entre contas</h2>
+    <p>Mover dinheiro do banco A para o banco B gera dois movimentos em SE5: um P na origem e um R no destino, com a mesma data e valor, ligados. Saber identificar transferências evita contar o mesmo dinheiro duas vezes em relatórios.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 04</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Direção</h4></div>
+      <p>Um cliente pagou um boleto. Que registro aparece em SE5 e qual o E5_RECPAG?</p>
+      <details><summary>Ver resposta</summary><p>Um movimento de entrada na conta corrente, <strong>E5_RECPAG = 'R'</strong> (recebimento), aumentando o saldo em SE8. Origem: baixa do título em SE1.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Conciliação</h4></div>
+      <p>O extrato do banco mostra saldo R$ 50.000; a SE8 mostra R$ 53.500. Cite 3 causas prováveis.</p>
+      <details><summary>Ver resposta</summary><p>Cheques emitidos ainda não compensados (R$ 3.500 a sair que o banco ainda não debitou); tarifas/débitos automáticos do banco não lançados na SE5; recebimentos lançados na SE5 que o banco ainda não creditou.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Some entradas e saídas por conta no mês 01/2026.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E5_BANCO, E5_AGENCIA, E5_CONTA,
+  SUM(CASE WHEN E5_RECPAG='R' THEN E5_VALOR ELSE 0 END) AS ENTRADAS,
+  SUM(CASE WHEN E5_RECPAG='P' THEN E5_VALOR ELSE 0 END) AS SAIDAS
+FROM SE5010
+WHERE E5_FILIAL='01'
+  AND E5_DATA BETWEEN '20260101' AND '20260131'
+  AND D_E_L_E_T_=' '
+GROUP BY E5_BANCO, E5_AGENCIA, E5_CONTA;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod4">
+    <h2 class="section-title">Quiz · Módulo 04</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod5">Avançar para Módulo 05 →</button>
+  </div>
+</section>
+
+<section id="mod5" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 05 · Baixas</div>
+    <h1 class="module-title">Baixas — o coração do financeiro</h1>
+    <p class="module-lede">Baixar um título é registrar que ele foi pago/recebido. É a operação mais frequente do financeiro e a que mais gera dúvidas. Entender o que acontece em SE1/SE2/SE5/SEA durante a baixa é o que separa quem suporta de quem só observa.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>5.1 · O que acontece numa baixa</h2>
+    <p>Quando você baixa um título, várias coisas acontecem em cadeia:</p>
+    <ol class="numbered-list">
+      <li>O saldo do título (E1_SALDO ou E2_SALDO) é reduzido pelo valor baixado.</li>
+      <li>Gera-se um movimento em SE5 (entrada se receber, saída se pagar).</li>
+      <li>Atualiza-se o saldo do banco em SE8.</li>
+      <li>Registra-se a baixa em SEA (detalhe de como foi baixado).</li>
+      <li>Se contabilização online, gera-se o lançamento em CT2.</li>
+    </ol>
+
+    <h2>5.2 · Tipos de baixa</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Baixa Total</h4><p>O título é quitado inteiramente. E1_SALDO vai a zero. O caso mais comum.</p></div>
+      <div class="col-card"><h4>Baixa Parcial</h4><p>Recebe-se só parte. O saldo diminui mas o título continua aberto pelo restante.</p></div>
+    </div>
+    <p>Há ainda baixas com acréscimos (juros, multa) e decréscimos (desconto, abatimento) — que mudam o valor efetivamente movimentado em relação ao valor do título.</p>
+
+    <h2>5.3 · A tabela SEA</h2>
+    <p>A SEA detalha <strong>como</strong> a baixa foi composta: qual valor de juros, multa, desconto, qual banco, qual cheque. Um título baixado com juros tem o valor principal + os acréscimos registrados na SEA. É onde você investiga "por que recebi mais/menos que o valor do título".</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>Em versões mais recentes, a movimentação financeira foi reorganizada em tabelas FK (FK1/FK2/FK5/FK7) que dão uma visão de "razão financeiro" mais robusta. Os conceitos são os mesmos; a estrutura física evoluiu.</div></div>
+
+    <h2>5.4 · Juros, multa e desconto</h2>
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Baixa com juros</div>
+      <p>Título de R$ 1.000 vencido, recebido com R$ 50 de juros e R$ 20 de multa.</p>
+      <table class="ledger">
+        <thead><tr><th>Componente</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Principal (baixa do título)</td><td>1.000,00</td></tr>
+          <tr><td>Juros (receita financeira)</td><td>50,00</td></tr>
+          <tr><td>Multa (receita)</td><td>20,00</td></tr>
+          <tr><td><strong>Total recebido no banco</strong></td><td><strong>1.070,00</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">O título baixa R$ 1.000 (some o saldo), mas o movimento bancário (SE5) é R$ 1.070. A diferença (juros+multa) vira receita financeira na contabilização. Por isso SE5 e o saldo do título nem sempre batem 1:1.</p>
+    </div>
+
+    <h2>5.5 · Estorno de baixa</h2>
+    <p>Errou na baixa? Estorna. O estorno reverte tudo: devolve o saldo ao título, gera movimento contrário em SE5, ajusta SE8, e estorna o lançamento contábil. Como na contabilidade, <strong>nunca</strong> se conserta baixa com DELETE — sempre com estorno.</p>
+
+    <h2>5.6 · Baixa por compensação</h2>
+    <p>Quando há um adiantamento, a baixa pode ser por compensação: o título a receber é "pago" pelo adiantamento existente, sem movimento bancário. É um caso especial que confunde quem está aprendendo — não houve dinheiro entrando agora, ele já tinha entrado antes.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 05</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Composição</h4></div>
+      <p>Título de R$ 2.000, recebido com R$ 80 de juros. Quanto baixa do saldo do título e quanto entra no banco?</p>
+      <details><summary>Ver resposta</summary><p>Baixa <strong>R$ 2.000</strong> do saldo do título (E1_SALDO vai a zero). Entra <strong>R$ 2.080</strong> no banco (SE5). Os R$ 80 são receita financeira de juros.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Parcial</h4></div>
+      <p>Título de R$ 5.000, cliente paga R$ 3.000. Qual o E1_SALDO depois?</p>
+      <details><summary>Ver resposta</summary><p>E1_SALDO = R$ 2.000. O título continua aberto pelo restante. Foi uma baixa parcial.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Diagnóstico</h4></div>
+      <p>O cliente reclama que pagou, mas o título aparece em aberto. Cite 4 verificações.</p>
+      <details><summary>Ver resposta</summary><ol><li>Verificar se a baixa foi feita (existe registro em SEA para esse título?).</li><li>Conferir se foi baixa parcial (E1_SALDO ainda &gt; 0).</li><li>Verificar se o pagamento entrou em outra parcela/título.</li><li>Conferir se houve estorno acidental da baixa.</li></ol></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod5">
+    <h2 class="section-title">Quiz · Módulo 05</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod6">Avançar para Módulo 06 →</button>
+  </div>
+</section>
+
+<section id="mod6" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 06 · Fluxo de Caixa</div>
+    <h1 class="module-title">Fluxo de caixa — prevendo o futuro</h1>
+    <p class="module-lede">O fluxo de caixa responde a pergunta que tira o sono do financeiro: vou ter dinheiro para pagar as contas? O Protheus monta a projeção a partir de títulos, movimentos e provisões.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>6.1 · O conceito</h2>
+    <p>Fluxo de caixa é a projeção de entradas e saídas ao longo do tempo. Parte do saldo atual e soma/subtrai o que está previsto para receber e pagar, dia a dia ou período a período.</p>
+    <div class="equation"><span class="eq-term">Saldo Final</span><span class="eq-op">=</span><span class="eq-term">Saldo Inicial</span><span class="eq-op">+</span><span class="eq-term">Entradas</span><span class="eq-op">−</span><span class="eq-term">Saídas</span></div>
+
+    <h2>6.2 · De onde vêm os dados</h2>
+    <p>O Protheus monta o fluxo combinando várias fontes:</p>
+    <ul class="bullet-list">
+      <li><strong>Saldo em bancos (SE8)</strong> — o ponto de partida (realizado).</li>
+      <li><strong>Títulos a receber (SE1)</strong> — entradas previstas pelos vencimentos.</li>
+      <li><strong>Títulos a pagar (SE2)</strong> — saídas previstas.</li>
+      <li><strong>Pedidos de venda/compra</strong> — entradas/saídas ainda não faturadas (previsão mais distante).</li>
+      <li><strong>Provisões manuais (tipo PA)</strong> — despesas/receitas previstas sem título ainda.</li>
+      <li><strong>Folha de pagamento</strong> — projeção de salários.</li>
+    </ul>
+
+    <h2>6.3 · Realizado vs Previsto</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Realizado</h4><p>O que já aconteceu: saldo em conta, baixas efetuadas. Certeza.</p></div>
+      <div class="col-card"><h4>Previsto</h4><p>O que deve acontecer: títulos a vencer, pedidos, provisões. Estimativa.</p></div>
+    </div>
+    <p>A qualidade da projeção depende da qualidade dos dados — vencimentos corretos, provisões atualizadas, pedidos realistas.</p>
+
+    <h2>6.4 · Naturezas no fluxo</h2>
+    <p>As naturezas (SED) classificam as linhas do fluxo de caixa, permitindo ver o caixa por categoria: quanto vem de vendas, quanto sai de salários, de impostos, de fornecedores. Uma estrutura de naturezas bem desenhada é o que torna o fluxo gerencialmente útil.</p>
+
+    <h2>6.5 · A rotina de fluxo de caixa</h2>
+    <p>O Protheus oferece o fluxo de caixa em diferentes visões (FINA150 e correlatas): por dia, por período, por natureza, por banco. Tem também o "fluxo de caixa realizado" (só o que efetivamente entrou/saiu) e o "projetado".</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> Pedidos de relatório customizado de fluxo são comuns. Você vai precisar entender quais tabelas entram em cada cenário (só SE1/SE2, ou também SC5/SC7 de pedidos) e respeitar as naturezas. Cuidado para não contar duas vezes (ex: pedido já faturado que virou título).</div></div>
+
+    <h2>6.6 · Posição financeira consolidada</h2>
+    <p>Além do fluxo no tempo, o financeiro fornece uma foto: total a receber, total a pagar, saldo em bancos, posição líquida. É o "raio-x" que a diretoria pede toda segunda-feira.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 06</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Projeção</h4></div>
+      <p>Saldo hoje: R$ 100k. Próximos 30 dias: receber R$ 180k, pagar R$ 220k. Qual o saldo projetado?</p>
+      <details><summary>Ver resposta</summary><p>100 + 180 − 220 = <strong>R$ 60k</strong>. Positivo, mas o financeiro deve atentar: a folga caiu, e qualquer atraso de recebimento pode gerar aperto.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Fontes</h4></div>
+      <p>Por que incluir pedidos de venda (ainda não faturados) no fluxo torna a projeção mais útil mas menos confiável?</p>
+      <details><summary>Ver resposta</summary><p>Mais útil porque amplia o horizonte (vê dinheiro que ainda virá). Menos confiável porque pedido pode ser cancelado, alterado ou não virar nota. É previsão de previsão. Por isso o fluxo costuma separar os horizontes por grau de certeza.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Cuidado de query</h4></div>
+      <p>Ao montar um fluxo custom incluindo SE2 e SC7 (pedidos de compra), que erro pode ocorrer?</p>
+      <details><summary>Ver resposta</summary><p>Dupla contagem: um pedido de compra (SC7) que já gerou NF de entrada já tem título em SE2. Se você somar os dois, conta o mesmo desembolso duas vezes. É preciso filtrar pedidos já faturados ou usar o resíduo do pedido.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod6">
+    <h2 class="section-title">Quiz · Módulo 06</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod7">Avançar para Módulo 07 →</button>
+  </div>
+</section>
+
+<section id="mod7" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 07 · Integrações</div>
+    <h1 class="module-title">Como o financeiro se integra</h1>
+    <p class="module-lede">O financeiro quase nunca trabalha sozinho. Faturamento gera contas a receber, compras gera contas a pagar, e cada baixa alimenta a contabilidade. Entender essas pontes é essencial para rastrear a origem de qualquer título.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>7.1 · Faturamento → Contas a Receber</h2>
+    <p>Ao emitir uma NF de venda a prazo (módulo SIGAFAT), o sistema gera automaticamente os títulos em SE1, um por parcela/vencimento. O título carrega referência à nota de origem (campos de NF, série). O vínculo permite rastrear "este título veio de qual nota".</p>
+
+    <h2>7.2 · Compras/NF Entrada → Contas a Pagar</h2>
+    <p>Ao dar entrada numa NF de compra a prazo (SIGACOM/SIGAEST), gera-se o título em SE2 para o fornecedor, mais os títulos acessórios de impostos retidos. O vínculo com o documento de entrada é mantido.</p>
+
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">SIGAFAT<br><span>NF de saída</span></div>
+      <div class="flow-box flow-mod">SIGACOM<br><span>NF de entrada</span></div>
+      <div class="flow-box flow-mod">SIGAGPE<br><span>Folha</span></div>
+      <div class="flow-arrow">→ geram títulos em →</div>
+      <div class="flow-box flow-ctb">SE1 (receber) / SE2 (pagar)<br>→ baixas → SE5/SE8<br>→ contabilização → CT2</div>
+    </div>
+
+    <h2>7.3 · Financeiro → Contabilidade</h2>
+    <p>Tanto a inclusão de títulos (provisão) quanto as baixas podem contabilizar. Os LPs principais:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>LP</th><th>Evento</th></tr></thead>
+      <tbody>
+        <tr><td>540</td><td>Recebimento de cliente (baixa SE1)</td></tr>
+        <tr><td>550</td><td>Pagamento de fornecedor (baixa SE2)</td></tr>
+        <tr><td>545 / 555</td><td>Juros recebidos / pagos</td></tr>
+        <tr><td>590 / 591</td><td>Descontos concedidos / obtidos</td></tr>
+      </tbody>
+    </table></div>
+    <p>A natureza (SED) fornece as contas; o LP monta as partidas. O modo (online/offline) é controlado por parâmetros como <code>MV_CTBONLI</code>.</p>
+
+    <h2>7.4 · Folha → Contas a Pagar</h2>
+    <p>O fechamento da folha (SIGAGPE) gera títulos a pagar: líquido dos funcionários, INSS, FGTS, IRRF, benefícios. Cada um com sua natureza e vencimento legal.</p>
+
+    <h2>7.5 · Rastreando a origem de um título</h2>
+    <p>Diante de um título "misterioso", o dev deve olhar:</p>
+    <ol class="numbered-list">
+      <li>O tipo (E1_TIPO/E2_TIPO) — indica a natureza do documento.</li>
+      <li>O prefixo e número — costumam espelhar a NF de origem.</li>
+      <li>A natureza (E1_NATUREZ) — diz a categoria.</li>
+      <li>Campos de origem/módulo — vinculam ao documento gerador.</li>
+      <li>O histórico (E1_HIST) — frequentemente traz a referência textual.</li>
+    </ol>
+
+    <h2>7.6 · Multimoeda</h2>
+    <p>Empresas com operações em moeda estrangeira lidam com títulos em dólar/euro. O Protheus mantém o valor na moeda original e o equivalente em reais, com variação cambial reconhecida na baixa. É um tópico avançado que aparece em exportadoras/importadoras.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 07</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Origem</h4></div>
+      <p>Você vê um título em SE2 com tipo "NF" e número espelhando uma nota de entrada. De onde ele veio?</p>
+      <details><summary>Ver resposta</summary><p>Da entrada de uma NF de compra a prazo no módulo de Compras/Estoque (SIGACOM/SIGAEST). O título a pagar foi gerado automaticamente para o fornecedor.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · LP</h4></div>
+      <p>Um lançamento contábil tem CT2_LP='540' e CT2_ORIGEM='FIN'. Que evento financeiro foi?</p>
+      <details><summary>Ver resposta</summary><p>Recebimento de cliente — a baixa de um título a receber (SE1). Tipicamente D banco / C duplicatas a receber.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Conciliação</h4></div>
+      <p>O contador diz que o saldo de "duplicatas a receber" na contabilidade (CT3) não bate com a soma de SE1. Cite causas.</p>
+      <details><summary>Ver resposta</summary><p>Títulos sem contabilização (E1_LA ≠ 'S'); baixas contabilizadas mas título ainda aberto por erro; lançamentos manuais na conta contábil sem título correspondente; aglutinação de LP escondendo linhas; defasagem de contabilização offline ainda não processada.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod7">
+    <h2 class="section-title">Quiz · Módulo 07</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod8">Avançar para Módulo 08 →</button>
+  </div>
+</section>
+
+<section id="mod8" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 08 · Customização AdvPL</div>
+    <h1 class="module-title">Customizando o financeiro em AdvPL</h1>
+    <p class="module-lede">Agora a parte do dev: pontos de entrada do contas a pagar e receber, geração de títulos via ExecAuto, validações e boas práticas para customizar sem quebrar a integração financeiro-contábil.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>8.1 · Pontos de entrada principais</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>PE</th><th>Quando dispara</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td>FA040VLD</td><td>Validação na inclusão de contas a pagar</td><td>Regras de negócio na gravação</td></tr>
+        <tr><td>FA050GRV / FINA050</td><td>Gravação no contas a pagar</td><td>Manipular o título antes de gravar</td></tr>
+        <tr><td>FA070BX</td><td>Baixa de título</td><td>Customizar cálculo de juros/multa/desconto</td></tr>
+        <tr><td>F040VENC</td><td>Cálculo de vencimento</td><td>Alterar a regra de vencimento real</td></tr>
+        <tr><td>FINA040 / FINA050</td><td>Rotinas de receber / pagar</td><td>Base para ExecAuto</td></tr>
+        <tr><td>FA340 / FA341</td><td>Borderô</td><td>Customizar pagamento em lote</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>8.2 · Gerando título via ExecAuto</h2>
+    <p>Para incluir títulos programaticamente, usa-se ExecAuto da rotina FINA040 (receber) ou FINA050 (pagar). Exemplo simplificado de inclusão a pagar:</p>
+    <pre><code>#INCLUDE "PROTHEUS.CH"
+
+User Function GeraTitPag()
+    Local aCab := {}
+    Local aItens := {}
+    Local lOk := .T.
+
+    Private lMsErroAuto := .F.
+
+    aCab := {  ;
+        {"E2_PREFIXO", "PRE",     Nil}, ;
+        {"E2_NUM",     "0001234", Nil}, ;
+        {"E2_PARCELA", "",        Nil}, ;
+        {"E2_TIPO",    "NF",      Nil}, ;
+        {"E2_NATUREZ", "100001",  Nil}, ;
+        {"E2_FORNECE", "000001",  Nil}, ;
+        {"E2_LOJA",    "01",      Nil}, ;
+        {"E2_EMISSAO", dDataBase, Nil}, ;
+        {"E2_VENCTO",  dDataBase + 30, Nil}, ;
+        {"E2_VALOR",   1500.00,   Nil}  ;
+    }
+
+    MSExecAuto({|x,y| FINA050(x,y)}, aCab, 3)  // 3 = inclusão
+
+    If lMsErroAuto
+        MostraErro()
+        lOk := .F.
+    EndIf
+Return lOk</code></pre>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Sempre declare <code>Private lMsErroAuto</code> e cheque após o ExecAuto. Sem isso, erros passam silenciosos e você grava lixo. Em produção, valide a natureza, o fornecedor e os campos obrigatórios antes de chamar.</div></div>
+
+    <h2>8.3 · Customizando a baixa (FA070BX)</h2>
+    <p>O ponto de entrada de baixa permite alterar o cálculo de juros, multa e desconto. Cuidado: o que você muda aqui reflete direto no valor recebido/pago e na contabilização. Mantenha a coerência entre o que baixa do título e o que move no banco.</p>
+
+    <h2>8.4 · Boas práticas</h2>
+    <ol class="numbered-list">
+      <li><strong>Nunca</strong> faça INSERT/UPDATE/DELETE direto em SE1/SE2/SE5/SE8 via SQL. Use ExecAuto ou as rotinas. Você quebra saldos e contabilização.</li>
+      <li>Valide natureza e suas contas contábeis antes de gravar um título — natureza órfã = lançamento contábil quebrado.</li>
+      <li>Em customização de baixa, mantenha a equação: valor baixado do título + acréscimos − decréscimos = valor movimentado no banco.</li>
+      <li>Trate <code>lMsErroAuto</code> sempre. ExecAuto silencioso é receita de desastre.</li>
+      <li>Considere o modo de contabilização (online/offline) ao customizar — sua alteração precisa funcionar nos dois.</li>
+      <li>Logue alterações relevantes para auditoria posterior.</li>
+    </ol>
+
+    <h2>8.5 · Sinais de problema</h2>
+    <div class="warning-grid">
+      <div class="warn-card"><h4>Saldo de banco (SE8) errado</h4><p>Movimento gravado em SE5 sem atualizar SE8, ou DELETE direto. Solução: usar rotinas, rodar recálculo de saldo bancário.</p></div>
+      <div class="warn-card"><h4>Título não contabiliza</h4><p>Natureza sem conta contábil (SED incompleta). Solução: completar ED_DEBITO/ED_CREDIT.</p></div>
+      <div class="warn-card"><h4>Valor recebido ≠ esperado</h4><p>Juros/multa/desconto calculados de forma inesperada num PE de baixa. Solução: revisar FA070BX e parâmetros de juros.</p></div>
+      <div class="warn-card"><h4>ExecAuto grava lixo</h4><p>lMsErroAuto não tratado. Solução: sempre checar e MostraErro após o ExecAuto.</p></div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 08</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 1 · ExecAuto</h4></div>
+      <p>Por que declarar <code>Private lMsErroAuto := .F.</code> antes de chamar o ExecAuto?</p>
+      <details><summary>Ver resposta</summary><p>Porque é a variável que o ExecAuto preenche com .T. caso ocorra erro na validação. Sem declará-la e checá-la depois, você não sabe se a operação falhou, e pode gravar dados parciais ou seguir o fluxo como se tivesse dado certo.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 2 · Análise crítica</h4></div>
+      <p>Um colega corrige saldo de banco fazendo UPDATE direto em SE8. Por que é perigoso?</p>
+      <details><summary>Ver resposta</summary><p>SE8 é saldo materializado da SE5. O UPDATE direto não tem movimento (SE5) que o justifique; qualquer recálculo de saldo bancário reverte a "correção"; quebra a conciliação; e some a rastreabilidade. O certo é lançar/estornar movimento pela rotina.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">desafio</span><h4>Ex 3 · Caso real</h4></div>
+      <p>A controladoria quer que todo título a pagar acima de R$ 50.000 exija aprovação antes de entrar no borderô. Como abordaria?</p>
+      <details><summary>Ver resposta</summary><p>Adicionar um campo de status de aprovação no SE2 (via dicionário). Num PE de inclusão (FA050GRV) ou validação, marcar como "pendente de aprovação" se valor &gt; 50k. Criar uma rotina/tela de aprovação que muda o status. No PE do borderô (FA340), filtrar apenas títulos aprovados. Documentar e parametrizar o limite para não ficar hardcoded.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod8">
+    <h2 class="section-title">Quiz · Módulo 08</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para concluir o curso.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="cert">Ver certificado →</button>
+  </div>
+</section>
+
+<section id="cert" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Conclusão</div>
+    <h1 class="module-title">Você chegou ao final do curso.</h1>
+    <p class="module-lede">Você agora entende o ciclo financeiro completo do Protheus: contas a pagar e receber, bancos, baixas, fluxo de caixa, e como customizar cada etapa respeitando a integração com a contabilidade.</p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <div class="cert-border">
+      <div class="cert-inner">
+        <div class="cert-tag">Certificado de Conclusão</div>
+        <h2 class="cert-title">Financeiro<br>SIGAFIN<br>para devs AdvPL</h2>
+        <div class="cert-name-label">Concedido a</div>
+        <div class="cert-name" id="certName">_______________________________</div>
+        <button class="cert-edit" onclick="editCertName()">editar nome</button>
+        <div class="cert-modules">
+          <div class="cert-mod" data-mod="mod1">01 Fundamentos</div>
+          <div class="cert-mod" data-mod="mod2">02 Receber (SE1)</div>
+          <div class="cert-mod" data-mod="mod3">03 Pagar (SE2)</div>
+          <div class="cert-mod" data-mod="mod4">04 Bancos (SE5)</div>
+          <div class="cert-mod" data-mod="mod5">05 Baixas (SEA)</div>
+          <div class="cert-mod" data-mod="mod6">06 Fluxo de Caixa</div>
+          <div class="cert-mod" data-mod="mod7">07 Integrações</div>
+          <div class="cert-mod" data-mod="mod8">08 Customização</div>
+        </div>
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">curso interno · 8 módulos · ~12 semanas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h2 class="section-title">Próximos passos</h2>
+    <p>Este curso é a base. A partir daqui, recomendo:</p>
+    <ul class="bullet-list">
+      <li>Mapear todos os tipos de título (SX5 tabela 05) usados na sua empresa e o que cada um significa.</li>
+      <li>Acompanhar uma rotina de pagamento em lote (bordereaux) do início ao fim.</li>
+      <li>Ler os pontos de entrada ativos em FINA040/FINA050 — quase toda empresa tem customizações aqui.</li>
+      <li>Estudar a integração bancária (CNAB, pagamentos eletrônicos, conciliação automática).</li>
+      <li>Aprofundar no fluxo de caixa e nas naturezas financeiras (SED).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

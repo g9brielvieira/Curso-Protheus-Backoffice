@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contabilidade para Devs AdvPL · Curso Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =========================================================
+     SIDEBAR / NAVIGATION
+     ========================================================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">∑</div>
+      <div class="brand-text">
+        <span class="brand-title">Contabilidade</span>
+        <span class="brand-sub">para devs AdvPL</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher menu">‹</button>
+  </div>
+
+  <div class="progress-overview">
+    <div class="progress-label">
+      <span>Seu progresso</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetProgress" title="Reiniciar progresso">↻ reiniciar</button>
+  </div>
+
+  <nav class="module-nav">
+    <a href="#inicio" class="module-link active" data-module="inicio">
+      <span class="m-num">00</span>
+      <span class="m-info">
+        <span class="m-title">Início</span>
+        <span class="m-sub">Bem-vindo ao curso</span>
+      </span>
+    </a>
+    <a href="#mod1" class="module-link" data-module="mod1">
+      <span class="m-num">01</span>
+      <span class="m-info">
+        <span class="m-title">Fundamentos</span>
+        <span class="m-sub">O que é contabilidade</span>
+      </span>
+    </a>
+    <a href="#mod2" class="module-link" data-module="mod2">
+      <span class="m-num">02</span>
+      <span class="m-info">
+        <span class="m-title">Débito e Crédito</span>
+        <span class="m-sub">O método das partidas dobradas</span>
+      </span>
+    </a>
+    <a href="#mod3" class="module-link" data-module="mod3">
+      <span class="m-num">03</span>
+      <span class="m-info">
+        <span class="m-title">Plano de Contas</span>
+        <span class="m-sub">CT1 e estrutura no Protheus</span>
+      </span>
+    </a>
+    <a href="#mod4" class="module-link" data-module="mod4">
+      <span class="m-num">04</span>
+      <span class="m-info">
+        <span class="m-title">Lançamentos</span>
+        <span class="m-sub">CT2 e Lançamentos Padrão (LPs)</span>
+      </span>
+    </a>
+    <a href="#mod5" class="module-link" data-module="mod5">
+      <span class="m-num">05</span>
+      <span class="m-info">
+        <span class="m-title">Integrações</span>
+        <span class="m-sub">Módulos x Contabilidade</span>
+      </span>
+    </a>
+    <a href="#mod6" class="module-link" data-module="mod6">
+      <span class="m-num">06</span>
+      <span class="m-info">
+        <span class="m-title">Demonstrativos</span>
+        <span class="m-sub">DRE, Balanço, Razão, Diário</span>
+      </span>
+    </a>
+    <a href="#mod7" class="module-link" data-module="mod7">
+      <span class="m-num">07</span>
+      <span class="m-info">
+        <span class="m-title">Encerramento</span>
+        <span class="m-sub">Apuração e fechamento</span>
+      </span>
+    </a>
+    <a href="#mod8" class="module-link" data-module="mod8">
+      <span class="m-num">08</span>
+      <span class="m-info">
+        <span class="m-title">Customização</span>
+        <span class="m-sub">AdvPL na contabilidade</span>
+      </span>
+    </a>
+    <a href="#cert" class="module-link" data-module="cert">
+      <span class="m-num">✓</span>
+      <span class="m-info">
+        <span class="m-title">Certificado</span>
+        <span class="m-sub">Conclusão</span>
+      </span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span>~ 12 semanas · do zero ao avançado</span>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+
+<!-- =========================================================
+     MAIN CONTENT
+     ========================================================= -->
+<main class="content">
+
+<!-- ============ HERO / INÍCIO ============ -->
+<section id="inicio" class="module module-active">
+  <div class="hero">
+    <div class="hero-tag">curso · 8 módulos · ~12 semanas</div>
+    <h1 class="hero-title">
+      Contabilidade <em>para quem programa</em> no Protheus.
+    </h1>
+    <p class="hero-lede">
+      Um curso desenhado para desenvolvedores AdvPL/TLPP que precisam parar de tratar
+      o módulo contábil como caixa-preta. Do conceito de débito e crédito ao desenho
+      de Lançamentos Padrão e customizações na CT2.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">módulos progressivos</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">exercícios práticos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">quizzes de fixação</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">consulta vitalícia</div></div>
+    </div>
+
+    <button class="cta-primary" onclick="navigateTo('mod1')">Começar o módulo 01 →</button>
+  </div>
+
+  <div class="syllabus">
+    <h2 class="section-title">Como o curso evolui</h2>
+    <p class="section-lede">
+      Cada módulo desbloqueia conceitos do anterior. Você só avança quando passa no quiz
+      (acerto mínimo de 70%). A linha do tempo abaixo é o caminho recomendado.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-week">sem 01–02</div>
+        <div class="t-card">
+          <h3>Fundamentos da Contabilidade</h3>
+          <p>O que é patrimônio, ativo, passivo, receita, despesa. A equação fundamental. Por que existem contadores e por que o ERP existe.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 03</div>
+        <div class="t-card">
+          <h3>Débito e Crédito</h3>
+          <p>O método das partidas dobradas. Mecânica de natureza das contas. Saldos devedor e credor. A regra que tudo precisa fechar.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 04</div>
+        <div class="t-card">
+          <h3>Plano de Contas no Protheus</h3>
+          <p>Tabela CT1, código reduzido, máscara, classificação, contas analíticas vs sintéticas. Centro de custo (CTT), item contábil (CTD), classe de valor (CTH).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 05–06</div>
+        <div class="t-card">
+          <h3>Lançamentos e LPs</h3>
+          <p>Tabela CT2, cabeçalho e partidas. Lançamentos Padrão (CT5/CTK), regras de chamada, fórmulas, sequências, gatilhos.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 07–08</div>
+        <div class="t-card">
+          <h3>Integração com módulos</h3>
+          <p>Como SIGAFIN, SIGAFAT, SIGACOM, SIGAEST, SIGAGPE entram na contabilidade. Online vs offline. Estorno e reprocessamento.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 09</div>
+        <div class="t-card">
+          <h3>Relatórios e demonstrativos</h3>
+          <p>Razão, Diário, Balancete, Balanço Patrimonial, DRE. Quem alimenta o quê. Como o Protheus monta os relatórios oficiais.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 10</div>
+        <div class="t-card">
+          <h3>Encerramento</h3>
+          <p>Apuração de resultado, fechamento mensal e anual, zeramento de contas de resultado, SPED Contábil.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 11–12</div>
+        <div class="t-card">
+          <h3>Customização AdvPL</h3>
+          <p>Pontos de entrada CT100TOK, CT100GRV, gatilhos de LP, geração de partidas via CTBContabiliza/CT100Pad, debugando contabilizações.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-to">
+    <h2 class="section-title">Como usar este site</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h4>Leia o módulo</h4>
+        <p>Cada módulo combina teoria contábil com o equivalente prático no Protheus. Vá no seu ritmo.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h4>Faça os exercícios</h4>
+        <p>Exercícios resolvidos e propostos. Tente antes de ver a resposta — é onde o conceito gruda.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h4>Passe no quiz</h4>
+        <p>Ao final, um quiz de fixação. 70% libera o próximo módulo. Seu progresso fica salvo no navegador.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">4</div>
+        <h4>Conclua e revise</h4>
+        <p>Ao final, você ganha um certificado interno e pode voltar a qualquer módulo como referência.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 1 ============ -->
+<section id="mod1" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 01 · Fundamentos</div>
+    <h1 class="module-title">O que é contabilidade, afinal?</h1>
+    <p class="module-lede">
+      Antes de uma única linha de AdvPL, é preciso entender o que o módulo contábil
+      está modelando. Contabilidade é a linguagem oficial da empresa para descrever
+      seu patrimônio e seu desempenho ao longo do tempo.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>1.1 · A definição prática</h2>
+    <p>
+      Contabilidade é o sistema que <strong>registra, classifica e resume</strong>
+      todos os fatos econômicos da empresa. Cada compra, venda, pagamento, salário,
+      depreciação — tudo é traduzido em registros que respeitam uma estrutura única.
+      O objetivo é responder, a qualquer momento, três perguntas:
+    </p>
+    <div class="three-questions">
+      <div class="q-card">
+        <div class="q-icon">①</div>
+        <h4>O que a empresa tem?</h4>
+        <p>Bens e direitos. Caixa, estoque, clientes a receber, máquinas, marcas.</p>
+      </div>
+      <div class="q-card">
+        <div class="q-icon">②</div>
+        <h4>O que a empresa deve?</h4>
+        <p>Obrigações. Fornecedores a pagar, salários, impostos, empréstimos.</p>
+      </div>
+      <div class="q-card">
+        <div class="q-icon">③</div>
+        <h4>Quanto ela ganhou ou perdeu?</h4>
+        <p>Resultado do período. Receitas menos despesas.</p>
+      </div>
+    </div>
+
+    <h2>1.2 · O conceito de patrimônio</h2>
+    <p>
+      Patrimônio é o conjunto de tudo que a empresa <em>tem</em> menos tudo que ela
+      <em>deve</em>. O que sobra pertence aos sócios. Essa é a <strong>equação
+      fundamental da contabilidade</strong>:
+    </p>
+
+    <div class="equation">
+      <span class="eq-term">Ativo</span>
+      <span class="eq-op">=</span>
+      <span class="eq-term">Passivo</span>
+      <span class="eq-op">+</span>
+      <span class="eq-term">Patrimônio Líquido</span>
+    </div>
+
+    <p>
+      Reorganizando, fica claro o que sobra para o dono:
+    </p>
+
+    <div class="equation equation-alt">
+      <span class="eq-term">Patrimônio Líquido</span>
+      <span class="eq-op">=</span>
+      <span class="eq-term">Ativo</span>
+      <span class="eq-op">−</span>
+      <span class="eq-term">Passivo</span>
+    </div>
+
+    <p>
+      Essa equação <strong>nunca</strong> pode ficar desbalanceada. Se você fizer
+      qualquer customização AdvPL que toque CT2 e ela desbalancear, o módulo
+      contábil recusa o registro. A integridade dessa equação é a lei número um.
+    </p>
+
+    <h2>1.3 · Ativo, Passivo, Receita e Despesa</h2>
+    <p>
+      Toda conta contábil pertence a um destes quatro grupos macro (mais o PL):
+    </p>
+
+    <div class="account-types">
+      <div class="acc-card acc-ativo">
+        <div class="acc-tag">ATIVO</div>
+        <h4>Bens e direitos</h4>
+        <p>Tudo que a empresa controla e pode gerar benefício futuro.</p>
+        <ul>
+          <li>Caixa, bancos, aplicações</li>
+          <li>Estoque de mercadorias</li>
+          <li>Duplicatas a receber (clientes)</li>
+          <li>Veículos, máquinas, terrenos</li>
+          <li>Marcas, softwares</li>
+        </ul>
+      </div>
+      <div class="acc-card acc-passivo">
+        <div class="acc-tag">PASSIVO</div>
+        <h4>Obrigações com terceiros</h4>
+        <p>Tudo que a empresa deve a alguém de fora.</p>
+        <ul>
+          <li>Fornecedores a pagar</li>
+          <li>Salários e encargos a pagar</li>
+          <li>Impostos a recolher</li>
+          <li>Empréstimos e financiamentos</li>
+          <li>Adiantamentos de clientes</li>
+        </ul>
+      </div>
+      <div class="acc-card acc-pl">
+        <div class="acc-tag">PATRIMÔNIO LÍQUIDO</div>
+        <h4>O que pertence aos sócios</h4>
+        <p>Recursos próprios da empresa.</p>
+        <ul>
+          <li>Capital social</li>
+          <li>Reservas de lucro</li>
+          <li>Lucros/prejuízos acumulados</li>
+          <li>Ajustes de avaliação patrimonial</li>
+        </ul>
+      </div>
+      <div class="acc-card acc-receita">
+        <div class="acc-tag">RECEITA</div>
+        <h4>Entradas que aumentam o PL</h4>
+        <p>Ganhos do período pela atividade.</p>
+        <ul>
+          <li>Receita de vendas</li>
+          <li>Receita de serviços</li>
+          <li>Receitas financeiras (juros recebidos)</li>
+          <li>Outras receitas operacionais</li>
+        </ul>
+      </div>
+      <div class="acc-card acc-despesa">
+        <div class="acc-tag">DESPESA</div>
+        <h4>Saídas que reduzem o PL</h4>
+        <p>Sacrifícios para gerar receita.</p>
+        <ul>
+          <li>Custo da mercadoria vendida (CMV)</li>
+          <li>Salários e encargos</li>
+          <li>Aluguel, energia, telefone</li>
+          <li>Despesas financeiras (juros pagos)</li>
+          <li>Tributos sobre vendas</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>1.4 · Regime de competência vs regime de caixa</h2>
+    <p>
+      Conceito que confunde quem vem da TI: o lançamento contábil <strong>não
+      depende do pagamento</strong>. Se a empresa vendeu hoje a prazo, a receita já
+      foi reconhecida hoje, mesmo que o dinheiro entre só daqui a 60 dias. Isso se
+      chama <em>regime de competência</em>.
+    </p>
+    <div class="callout callout-info">
+      <div class="callout-icon">i</div>
+      <div>
+        <strong>Por que isso importa para o dev?</strong>
+        Quando você desenha um LP no Protheus, vai precisar entender em que momento
+        a receita ou despesa deve ser reconhecida — na emissão da NF, no recebimento,
+        na contabilização do título. Isso muda totalmente a chamada do CTBContabiliza.
+      </div>
+    </div>
+
+    <h2>1.5 · Onde isso vive no Protheus</h2>
+    <p>
+      O módulo contábil oficial é o <strong>SIGACTB</strong>. Ele se apoia em
+      um conjunto pequeno de tabelas-chave que você precisa decorar:
+    </p>
+
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead>
+          <tr><th>Tabela</th><th>Conteúdo</th><th>Sigla mental</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CT1</td><td>Plano de contas</td><td>"contas"</td></tr>
+          <tr><td>CT2</td><td>Lançamentos contábeis (movimentos)</td><td>"transações"</td></tr>
+          <tr><td>CT3</td><td>Saldos contábeis por período</td><td>"saldos"</td></tr>
+          <tr><td>CT5</td><td>Lançamentos Padrão (cabeçalho)</td><td>"LP header"</td></tr>
+          <tr><td>CTK</td><td>Partidas dos LPs</td><td>"LP linhas"</td></tr>
+          <tr><td>CTT</td><td>Centros de custo</td><td>"onde gastou"</td></tr>
+          <tr><td>CTD</td><td>Itens contábeis</td><td>"projeto/categoria"</td></tr>
+          <tr><td>CTH</td><td>Classes de valor</td><td>"qualifica o valor"</td></tr>
+          <tr><td>CTO</td><td>Histórico padrão</td><td>"texto"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Não decore tudo agora. Vamos dissecar cada uma nos próximos módulos. Por ora,
+      saiba que <strong>tudo termina virando um registro em CT2</strong>.
+    </p>
+  </article>
+
+  <!-- EXERCÍCIOS -->
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 01</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Classificação</h4></div>
+      <p><strong>Enunciado:</strong> Classifique como Ativo (A), Passivo (P), PL, Receita (R) ou Despesa (D):</p>
+      <ul class="ex-list">
+        <li>Duplicatas a receber de clientes</li>
+        <li>Capital social</li>
+        <li>Energia elétrica do mês</li>
+        <li>Estoque de matéria-prima</li>
+        <li>Empréstimo bancário a pagar</li>
+        <li>Venda de serviços</li>
+      </ul>
+      <details><summary>Ver resposta</summary>
+        <p>Duplicatas a receber → <strong>Ativo</strong> (direito a receber).<br>
+        Capital social → <strong>PL</strong>.<br>
+        Energia elétrica → <strong>Despesa</strong>.<br>
+        Estoque → <strong>Ativo</strong> (bem).<br>
+        Empréstimo a pagar → <strong>Passivo</strong> (obrigação).<br>
+        Venda de serviços → <strong>Receita</strong>.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Equação patrimonial</h4></div>
+      <p>Uma empresa tem Ativo de R$ 850.000 e Passivo de R$ 320.000. Qual o PL?</p>
+      <details><summary>Ver resposta</summary>
+        <p>PL = Ativo − Passivo = 850.000 − 320.000 = <strong>R$ 530.000</strong>.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 3 · Competência</h4></div>
+      <p>A empresa emite NF de venda em 31/01 com prazo de pagamento de 60 dias.
+      Em qual mês a receita é reconhecida contabilmente?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Em <strong>janeiro</strong>. Pelo regime de competência, a receita é
+        reconhecida no momento do fato gerador (a venda), independente do recebimento.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 4 · Identificação de tabela</h4></div>
+      <p>Você precisa consultar quais centros de custo estão cadastrados.
+      Em qual tabela faria o SELECT?</p>
+      <details><summary>Ver resposta</summary>
+        <p><strong>CTT</strong>. SELECT * FROM CTT010 WHERE D_E_L_E_T_ = ' ' (substitua o sufixo pela empresa/filial).</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- QUIZ MOD 1 -->
+  <div class="quiz" data-quiz="mod1">
+    <h2 class="section-title">Quiz · Módulo 01</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod2">Avançar para Módulo 02 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 2 ============ -->
+<section id="mod2" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 02 · Mecânica</div>
+    <h1 class="module-title">Débito e Crédito — o método das partidas dobradas</h1>
+    <p class="module-lede">
+      Aqui está o coração da contabilidade. Toda movimentação tem dois lados.
+      Toda alteração no patrimônio é registrada simultaneamente em pelo menos
+      duas contas, com valores iguais. Sem isso, a equação não fecha.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>2.1 · A regra de ouro</h2>
+    <p>
+      A contabilidade moderna usa o <strong>método das partidas dobradas</strong>,
+      formalizado por Luca Pacioli em 1494. A regra é simples:
+    </p>
+    <div class="golden-rule">
+      <p>Não existe débito sem crédito. Não existe crédito sem débito.</p>
+      <p class="rule-sub">A soma dos débitos = a soma dos créditos. Sempre.</p>
+    </div>
+
+    <p>
+      "Débito" e "crédito" aqui <strong>não significam</strong> entrada e saída de
+      dinheiro. São apenas os nomes dos dois lados de um lançamento. O lado esquerdo
+      se chama débito; o lado direito se chama crédito. É convenção, herança do
+      Pacioli. Aceite e siga em frente.
+    </p>
+
+    <h2>2.2 · Natureza das contas</h2>
+    <p>
+      Cada grupo de conta tem uma <em>natureza</em> — ou seja, qual lado faz a conta
+      crescer:
+    </p>
+
+    <div class="nature-grid">
+      <div class="nature-card nature-debit">
+        <h4>Aumentam por DÉBITO</h4>
+        <ul>
+          <li><strong>Ativo</strong> — quando entra dinheiro no caixa, debita</li>
+          <li><strong>Despesa</strong> — quando reconheço uma despesa, debita</li>
+        </ul>
+        <p class="nature-tip">Mnemônico: "AD" → Ativo e Despesa, débito.</p>
+      </div>
+      <div class="nature-card nature-credit">
+        <h4>Aumentam por CRÉDITO</h4>
+        <ul>
+          <li><strong>Passivo</strong> — quando contraio uma dívida, credita</li>
+          <li><strong>PL</strong> — quando aumenta capital, credita</li>
+          <li><strong>Receita</strong> — quando vendo, credita</li>
+        </ul>
+        <p class="nature-tip">Mnemônico: "PPR" → Passivo, PL, Receita, crédito.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">!</div>
+      <div>
+        <strong>Pegadinha clássica:</strong> No extrato bancário, "crédito" significa
+        dinheiro entrando. Mas contabilmente, quando o dinheiro entra no banco, o
+        banco (ativo) <strong>debita</strong>. O extrato é a visão do banco, não da
+        sua empresa. Inverta sempre.
+      </div>
+    </div>
+
+    <h2>2.3 · Anatomia de um lançamento</h2>
+    <p>
+      Um lançamento contábil completo tem estes elementos:
+    </p>
+    <div class="anatomy">
+      <div class="anatomy-item"><strong>Data</strong><span>quando o fato aconteceu</span></div>
+      <div class="anatomy-item"><strong>Conta debitada</strong><span>lado esquerdo</span></div>
+      <div class="anatomy-item"><strong>Conta creditada</strong><span>lado direito</span></div>
+      <div class="anatomy-item"><strong>Valor</strong><span>igual em ambos os lados</span></div>
+      <div class="anatomy-item"><strong>Histórico</strong><span>descrição do fato</span></div>
+      <div class="anatomy-item"><strong>Documento</strong><span>NF, recibo, contrato</span></div>
+    </div>
+
+    <h2>2.4 · Exemplos comentados</h2>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo 1 · Compra à vista em dinheiro</div>
+      <p>Empresa compra mercadoria por R$ 1.000 e paga em dinheiro.</p>
+      <table class="ledger">
+        <thead><tr><th>Data</th><th>Histórico</th><th>D</th><th>C</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>15/01</td><td>Compra de mercadoria</td><td>Estoque (Ativo)</td><td>Caixa (Ativo)</td><td>1.000,00</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">
+        O estoque aumentou (Ativo, débito). O caixa diminuiu (Ativo, crédito, porque o
+        que aumenta o ativo é débito; o que diminui é crédito).
+      </p>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo 2 · Venda a prazo</div>
+      <p>Empresa vende serviço por R$ 5.000 a receber em 30 dias.</p>
+      <table class="ledger">
+        <thead><tr><th>Data</th><th>Histórico</th><th>D</th><th>C</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>20/01</td><td>Venda de serviço</td><td>Duplicatas a Receber (Ativo)</td><td>Receita de Serviços (Receita)</td><td>5.000,00</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">
+        Surgiu um direito (duplicata a receber, Ativo, débito). Reconheço uma
+        receita (crédito). Note: o caixa <strong>não foi tocado</strong> — é
+        competência, não caixa.
+      </p>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo 3 · Pagamento de salários</div>
+      <p>Empresa paga salários do mês de R$ 30.000 via banco.</p>
+      <table class="ledger">
+        <thead><tr><th>Data</th><th>Histórico</th><th>D</th><th>C</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>05/02</td><td>Pgto. salários jan/26</td><td>Salários a Pagar (Passivo)</td><td>Banco (Ativo)</td><td>30.000,00</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">
+        A obrigação (passivo) sai — passivo diminui por débito. O banco diminui
+        (ativo cai por crédito). Aqui já estamos pagando, não reconhecendo a despesa
+        (que foi reconhecida no fechamento da folha do mês anterior).
+      </p>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo 4 · Lançamento composto (mais de duas contas)</div>
+      <p>Empresa vende mercadoria por R$ 10.000 com ICMS de R$ 1.800, recebe em dinheiro.</p>
+      <table class="ledger ledger-multi">
+        <thead><tr><th>Data</th><th>Histórico</th><th>D</th><th>C</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>22/01</td><td>Venda à vista</td><td>Caixa</td><td>—</td><td>10.000,00</td></tr>
+          <tr><td>22/01</td><td>Venda à vista</td><td>ICMS sobre vendas</td><td>—</td><td>1.800,00</td></tr>
+          <tr><td>22/01</td><td>Venda à vista</td><td>—</td><td>Receita de vendas</td><td>10.000,00</td></tr>
+          <tr><td>22/01</td><td>Venda à vista</td><td>—</td><td>ICMS a recolher</td><td>1.800,00</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">
+        Total débitos: 11.800. Total créditos: 11.800. <strong>Fecha.</strong>
+        Esse padrão é exatamente o que um LP de venda no Protheus monta automaticamente.
+      </p>
+    </div>
+
+    <h2>2.5 · Como o Protheus representa isso</h2>
+    <p>
+      Na tabela <strong>CT2</strong>, cada linha é uma <em>partida</em>. Um lançamento
+      composto vira N linhas em CT2 que compartilham o mesmo <code>CT2_LOTE</code>
+      e <code>CT2_DOC</code>. Os campos essenciais são:
+    </p>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>CT2_DATA</td><td>Data do lançamento</td></tr>
+          <tr><td>CT2_LOTE</td><td>Lote (agrupador)</td></tr>
+          <tr><td>CT2_SBLOTE</td><td>Sublote</td></tr>
+          <tr><td>CT2_DOC</td><td>Documento</td></tr>
+          <tr><td>CT2_DEBITO</td><td>Conta debitada (preenche um <em>ou</em> outro)</td></tr>
+          <tr><td>CT2_CREDIT</td><td>Conta creditada</td></tr>
+          <tr><td>CT2_VALOR</td><td>Valor da partida</td></tr>
+          <tr><td>CT2_HIST</td><td>Histórico</td></tr>
+          <tr><td>CT2_CCD / CT2_CCC</td><td>Centro de custo do débito / crédito</td></tr>
+          <tr><td>CT2_ITEMD / CT2_ITEMC</td><td>Item contábil débito / crédito</td></tr>
+          <tr><td>CT2_CLVLDB / CT2_CLVLCR</td><td>Classe de valor débito / crédito</td></tr>
+          <tr><td>CT2_LP</td><td>Código do LP que gerou a partida</td></tr>
+          <tr><td>CT2_ORIGEM</td><td>Módulo de origem (FIN, FAT, EST, GPE…)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-icon">i</div>
+      <div>
+        <strong>Para o dev AdvPL:</strong> Quando você dá um SELECT em CT2 procurando
+        "o lançamento daquela NF", lembre que pode haver várias linhas com o mesmo
+        <code>CT2_LOTE</code> + <code>CT2_DOC</code>. Cada linha é meia partida ou
+        partida simples; para ver o lançamento completo, agrupe.
+      </div>
+    </div>
+  </article>
+
+  <!-- EXERCÍCIOS -->
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 02</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Identifique D/C</h4></div>
+      <p>Para cada fato, indique qual conta é debitada e qual é creditada:</p>
+      <ul class="ex-list">
+        <li>(a) Compra de máquina por R$ 50.000 a prazo.</li>
+        <li>(b) Recebimento de duplicata de cliente R$ 8.000 no banco.</li>
+        <li>(c) Pagamento de aluguel R$ 4.000 em dinheiro.</li>
+      </ul>
+      <details><summary>Ver resposta</summary>
+        <p>(a) D: Máquinas (Ativo) / C: Fornecedores (Passivo).<br>
+        (b) D: Banco (Ativo) / C: Duplicatas a Receber (Ativo).<br>
+        (c) D: Despesa de Aluguel / C: Caixa (Ativo).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Lançamento composto</h4></div>
+      <p>Monte o lançamento: empresa vende R$ 20.000 com ICMS 18%, recebe metade
+      à vista em banco e metade em duplicata.</p>
+      <details><summary>Ver resposta</summary>
+        <p>D: Banco 10.000 · D: Duplicatas a Receber 10.000 · D: ICMS sobre vendas 3.600<br>
+        C: Receita de vendas 20.000 · C: ICMS a recolher 3.600<br>
+        Total D = Total C = 23.600. ✓</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query CT2</h4></div>
+      <p>Escreva um SELECT que retorne o total debitado e o total creditado
+      por documento no mês 01/2026, e mostre se está fechado.</p>
+      <details><summary>Ver resposta</summary>
+<pre><code>SELECT
+  CT2_DOC,
+  SUM(CASE WHEN CT2_DEBITO &lt;&gt; ' ' THEN CT2_VALOR ELSE 0 END) AS TOT_DEB,
+  SUM(CASE WHEN CT2_CREDIT &lt;&gt; ' ' THEN CT2_VALOR ELSE 0 END) AS TOT_CRD
+FROM CT2010
+WHERE CT2_FILIAL = '01'
+  AND CT2_DATA BETWEEN '20260101' AND '20260131'
+  AND D_E_L_E_T_ = ' '
+GROUP BY CT2_DOC
+HAVING SUM(CASE WHEN CT2_DEBITO &lt;&gt; ' ' THEN CT2_VALOR ELSE 0 END) &lt;&gt;
+       SUM(CASE WHEN CT2_CREDIT &lt;&gt; ' ' THEN CT2_VALOR ELSE 0 END);</code></pre>
+        <p>Esse HAVING retorna apenas lançamentos desbalanceados — ferramenta útil
+        em auditoria de integrações.</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- QUIZ MOD 2 -->
+  <div class="quiz" data-quiz="mod2">
+    <h2 class="section-title">Quiz · Módulo 02</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod3">Avançar para Módulo 03 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 3 ============ -->
+<section id="mod3" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 03 · Estrutura</div>
+    <h1 class="module-title">Plano de contas e estrutura contábil no Protheus</h1>
+    <p class="module-lede">
+      O plano de contas é o "schema" da contabilidade da empresa. Toda movimentação
+      precisa apontar para alguma conta deste catálogo. Entender CT1 e suas
+      tabelas-satélite é pré-requisito para qualquer customização que toque o módulo.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>3.1 · O que é o plano de contas</h2>
+    <p>
+      É a lista hierárquica de todas as contas que a empresa usa para registrar seus
+      fatos. Cada conta tem:
+    </p>
+    <ul class="bullet-list">
+      <li><strong>Código</strong> — identificador estruturado (ex: 1.1.01.001)</li>
+      <li><strong>Descrição</strong> — nome humano</li>
+      <li><strong>Natureza</strong> — débito ou crédito (a que faz crescer o saldo)</li>
+      <li><strong>Classificação</strong> — sintética (totalizadora) ou analítica (movimentável)</li>
+      <li><strong>Grupo</strong> — Ativo, Passivo, PL, Receita, Despesa, Custo, Resultado</li>
+    </ul>
+
+    <h2>3.2 · Sintética × Analítica</h2>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Conta Sintética</h4>
+        <p>Totalizadora. Não recebe lançamento direto — apenas soma as analíticas abaixo dela.</p>
+        <p class="ex-mini">Ex: <code>1.1.01</code> Disponibilidades</p>
+      </div>
+      <div class="col-card">
+        <h4>Conta Analítica</h4>
+        <p>Folha da árvore. É onde efetivamente acontece o lançamento na CT2.</p>
+        <p class="ex-mini">Ex: <code>1.1.01.001</code> Caixa Geral</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">!</div>
+      <div>
+        <strong>Erro comum de dev:</strong> Tentar contabilizar em conta sintética.
+        O Protheus recusa. Quando você fizer LP, certifique que a fórmula da conta
+        resolve sempre para uma analítica válida em CT1.
+      </div>
+    </div>
+
+    <h2>3.3 · Máscara do plano de contas</h2>
+    <p>
+      A máscara define quantos dígitos cada nível tem. É configurada uma vez na
+      implantação (parâmetro <code>MV_MASCARA</code>) e <strong>é eterna</strong> —
+      mudar dói muito. Exemplo de máscara <code>9.9.99.999</code>:
+    </p>
+    <div class="mask-illustration">
+      <div class="mask-level"><span class="lvl-code">1</span><span class="lvl-desc">Grupo · Ativo</span></div>
+      <div class="mask-level"><span class="lvl-code">1.1</span><span class="lvl-desc">Subgrupo · Ativo Circulante</span></div>
+      <div class="mask-level"><span class="lvl-code">1.1.01</span><span class="lvl-desc">Conta · Disponibilidades</span></div>
+      <div class="mask-level mask-leaf"><span class="lvl-code">1.1.01.001</span><span class="lvl-desc">Subconta · Caixa Geral (analítica)</span></div>
+    </div>
+
+    <h2>3.4 · CT1 em detalhe</h2>
+    <p>
+      Campos principais da tabela CT1 que você vai usar muito:
+    </p>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>Campo</th><th>Descrição</th><th>Valores</th></tr></thead>
+        <tbody>
+          <tr><td>CT1_CONTA</td><td>Código da conta</td><td>Estruturado pela máscara</td></tr>
+          <tr><td>CT1_DESC01</td><td>Descrição em PT</td><td>Texto livre</td></tr>
+          <tr><td>CT1_CLASSE</td><td>Tipo</td><td>1=Sintética · 2=Analítica</td></tr>
+          <tr><td>CT1_NORMAL</td><td>Natureza</td><td>1=Devedora · 2=Credora</td></tr>
+          <tr><td>CT1_BLOQ</td><td>Bloqueada?</td><td>1=Sim · 2=Não</td></tr>
+          <tr><td>CT1_RES</td><td>É conta de resultado?</td><td>S/N</td></tr>
+          <tr><td>CT1_CTASUP</td><td>Conta superior</td><td>Aponta hierarquia</td></tr>
+          <tr><td>CT1_TPSALD</td><td>Tipo de saldo</td><td>1=Mensal · 2=Anual etc.</td></tr>
+          <tr><td>CT1_CCOBRG</td><td>Centro de custo obrigatório?</td><td>S/N</td></tr>
+          <tr><td>CT1_ITOBRG</td><td>Item contábil obrigatório?</td><td>S/N</td></tr>
+          <tr><td>CT1_CLOBRG</td><td>Classe de valor obrigatória?</td><td>S/N</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3.5 · Tabelas-satélite</h2>
+    <p>
+      Uma conta sozinha muitas vezes não basta. O Protheus permite enriquecer cada
+      partida com até três "qualificadores":
+    </p>
+
+    <div class="satellite-grid">
+      <div class="sat-card">
+        <div class="sat-tag">CTT</div>
+        <h4>Centro de Custo</h4>
+        <p>Onde o gasto/receita aconteceu organizacionalmente. Diretoria, filial,
+        departamento. Permite olhar a empresa por unidade.</p>
+        <p class="sat-fields">Campos em CT2: <code>CT2_CCD</code>, <code>CT2_CCC</code></p>
+      </div>
+      <div class="sat-card">
+        <div class="sat-tag">CTD</div>
+        <h4>Item Contábil</h4>
+        <p>Projeto, obra, frota, contrato — uma segunda dimensão analítica. Útil
+        para custeio por projeto ou apropriação por item de negócio.</p>
+        <p class="sat-fields">Campos em CT2: <code>CT2_ITEMD</code>, <code>CT2_ITEMC</code></p>
+      </div>
+      <div class="sat-card">
+        <div class="sat-tag">CTH</div>
+        <h4>Classe de Valor</h4>
+        <p>Qualifica o valor: orçado, real, gerencial, fiscal. Permite múltiplas
+        visões do mesmo fato sem replicar a conta.</p>
+        <p class="sat-fields">Campos em CT2: <code>CT2_CLVLDB</code>, <code>CT2_CLVLCR</code></p>
+      </div>
+    </div>
+
+    <p>
+      A obrigatoriedade de cada um é controlada pelos campos <code>CT1_CCOBRG</code>,
+      <code>CT1_ITOBRG</code>, <code>CT1_CLOBRG</code> da conta. Quando você desenha
+      um LP, precisa respeitar essas obrigatoriedades — caso contrário o Protheus
+      recusa a contabilização e estoura um erro como
+      <em>"Centro de custo obrigatório"</em>.
+    </p>
+
+    <h2>3.6 · Conta reduzida</h2>
+    <p>
+      Por performance, o Protheus também trabalha com o conceito de <strong>conta
+      reduzida</strong> — um número sequencial interno que mapeia a conta completa.
+      Não é exibido para o usuário; existe nos índices e em algumas integrações
+      legadas. Você verá em queries antigas e em algumas integrações de módulos.
+    </p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 03</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Estrutura</h4></div>
+      <p>Dada a máscara <code>9.9.99.9999</code>, monte os 4 níveis de uma conta
+      "Fornecedores nacionais".</p>
+      <details><summary>Ver resposta</summary>
+        <p>2 (Passivo) · 2.1 (Passivo Circulante) · 2.1.01 (Fornecedores) · 2.1.01.0001 (Fornecedores Nacionais — analítica).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Query CT1</h4></div>
+      <p>Liste todas as contas analíticas de resultado que exigem centro de custo.</p>
+      <details><summary>Ver resposta</summary>
+<pre><code>SELECT CT1_CONTA, CT1_DESC01
+FROM CT1010
+WHERE CT1_CLASSE = '2'
+  AND CT1_RES    = 'S'
+  AND CT1_CCOBRG = 'S'
+  AND D_E_L_E_T_ = ' '
+ORDER BY CT1_CONTA;</code></pre>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 3 · Conceito</h4></div>
+      <p>Por que não se pode lançar diretamente em uma conta sintética?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Porque a sintética é apenas totalizadora — ela soma os saldos das analíticas
+        filhas. Lançar diretamente quebraria a totalização (haveria duplicidade ou
+        valores que não pertencem a nenhuma folha). O saldo da sintética em CT3 é
+        sempre calculado a partir das analíticas abaixo.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod3">
+    <h2 class="section-title">Quiz · Módulo 03</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod4">Avançar para Módulo 04 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 4 ============ -->
+<section id="mod4" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 04 · Mecânica Protheus</div>
+    <h1 class="module-title">Lançamentos contábeis e LPs</h1>
+    <p class="module-lede">
+      Lançamento Padrão (LP) é a alma da contabilidade automatizada no Protheus.
+      Cada evento dos módulos operacionais aciona um LP que sabe quais contas
+      debitar e creditar. Dominar LP separa o dev funcional do dev assistente.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>4.1 · O que é um Lançamento Padrão</h2>
+    <p>
+      LP é uma <em>receita de bolo</em> contábil. Ele diz: "quando este evento
+      acontecer, gere estas partidas usando estas fórmulas". A receita fica em
+      duas tabelas:
+    </p>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>CT5 · Cabeçalho</h4>
+        <p>Código do LP, descrição, módulo de origem, tipo de operação.</p>
+      </div>
+      <div class="col-card">
+        <h4>CTK · Partidas</h4>
+        <p>Cada linha do LP — sequência, fórmula da conta débito, conta crédito,
+        valor, histórico, CC, item, classe.</p>
+      </div>
+    </div>
+
+    <h2>4.2 · Anatomia de uma partida em CTK</h2>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>CTK_LP</td><td>Código do LP (FK para CT5)</td></tr>
+          <tr><td>CTK_SEQ</td><td>Sequência dentro do LP</td></tr>
+          <tr><td>CTK_DEBITO</td><td>Fórmula que resolve a conta de débito</td></tr>
+          <tr><td>CTK_CREDIT</td><td>Fórmula que resolve a conta de crédito</td></tr>
+          <tr><td>CTK_VALOR</td><td>Fórmula que resolve o valor</td></tr>
+          <tr><td>CTK_HP</td><td>Histórico padrão (CTO) ou texto direto</td></tr>
+          <tr><td>CTK_CCD / CTK_CCC</td><td>Fórmulas para CC débito e crédito</td></tr>
+          <tr><td>CTK_GERA</td><td>Condição para gerar essa partida (fórmula booleana)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4.3 · Fórmulas em LPs</h2>
+    <p>
+      As fórmulas dos campos <code>CTK_DEBITO</code>, <code>CTK_CREDIT</code>,
+      <code>CTK_VALOR</code> são expressões AdvPL avaliadas em tempo de execução.
+      Podem usar:
+    </p>
+    <ul class="bullet-list">
+      <li>Constantes — <code>"1101001"</code> retorna sempre a conta 1.1.01.001</li>
+      <li>Campos da tabela em contexto — <code>SE1->E1_VALOR</code></li>
+      <li>Funções AdvPL — <code>POSICIONE("SED",1,xFilial("SED")+SF1->F1_NATUREZ,"ED_DEBITO")</code></li>
+      <li>Funções específicas contábeis — <code>FBuscaCnt()</code>, <code>CTBContabiliza()</code></li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo · LP de pagamento de título (módulo financeiro)</div>
+      <p>Quando o financeiro baixa um título a pagar, o LP típico (550 no padrão Protheus) faz:</p>
+      <table class="ledger">
+        <thead><tr><th>Seq</th><th>Débito (fórmula)</th><th>Crédito (fórmula)</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>001</td>
+            <td>POSICIONE("SA2",1,xFilial("SA2")+SE2->E2_FORNECE+SE2->E2_LOJA,"A2_CONTA")</td>
+            <td>POSICIONE("SED",1,xFilial("SED")+SE2->E2_NATUREZ,"ED_CONTA")</td>
+            <td>SE2->E2_VALOR</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">
+        Debita a conta cadastrada no fornecedor (passivo a pagar, baixa por débito);
+        credita a conta da natureza financeira (geralmente banco). Valor sai direto
+        do título.
+      </p>
+    </div>
+
+    <h2>4.4 · Online × Offline</h2>
+    <p>
+      Cada módulo do Protheus pode contabilizar de duas formas:
+    </p>
+    <div class="online-offline">
+      <div class="oo-card oo-online">
+        <h4>Online</h4>
+        <p>A contabilização acontece <strong>no mesmo instante</strong> da operação.
+        Emitiu a NF → CT2 já gravou. Controlado por parâmetros como
+        <code>MV_CTBONLI</code>, <code>MV_CTBAONL</code>.</p>
+        <p class="oo-tradeoff"><strong>Vantagem:</strong> CT2 sempre espelha o operacional.<br>
+        <strong>Custo:</strong> mais transação sob commit, performance crítica.</p>
+      </div>
+      <div class="oo-card oo-offline">
+        <h4>Offline (em lote)</h4>
+        <p>A operação grava primeiro nas tabelas operacionais; depois um job de
+        contabilização varre os movimentos e gera CT2. Rotinas como
+        <code>CTBA005</code> (financeiro), <code>MATA950</code> (faturamento).</p>
+        <p class="oo-tradeoff"><strong>Vantagem:</strong> operação rápida.<br>
+        <strong>Custo:</strong> defasagem; precisa rodar e validar.</p>
+      </div>
+    </div>
+
+    <h2>4.5 · Lote, sublote e documento</h2>
+    <p>
+      Cada lançamento em CT2 é organizado por:
+    </p>
+    <ul class="bullet-list">
+      <li><strong>Lote</strong> (<code>CT2_LOTE</code>) — agrupador grande, geralmente por origem (ex: 9999 = digitação manual, lotes específicos por módulo)</li>
+      <li><strong>Sublote</strong> (<code>CT2_SBLOTE</code>) — subgrupo dentro do lote</li>
+      <li><strong>Documento</strong> (<code>CT2_DOC</code>) — número do lançamento, agrupa as partidas que pertencem ao mesmo fato</li>
+    </ul>
+    <p>
+      Esses três campos juntos formam a chave lógica que permite estornar ou
+      reprocessar uma contabilização específica.
+    </p>
+
+    <h2>4.6 · Estorno de lançamento</h2>
+    <p>
+      Não se "apaga" um lançamento contábil — ele é estornado, gerando partidas
+      inversas que zeram o efeito. O Protheus marca o original como estornado
+      (<code>CT2_ORIGLA</code> e relacionados) e cria a contrapartida. Isso preserva
+      a auditoria — princípio fundamental.
+    </p>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">!</div>
+      <div>
+        <strong>Nunca</strong> faça DELETE direto em CT2 via SQL. Você quebra:
+        rastreabilidade, saldos em CT3, integridade com módulos de origem, e
+        SPED Contábil já enviado. Sempre use as rotinas de estorno ou CTBA105.
+      </div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 04</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Leitura de fórmula</h4></div>
+      <p>O que faz a fórmula <code>POSICIONE("SED",1,xFilial("SED")+SF1->F1_NATUREZ,"ED_DEBITO")</code>?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Posiciona na tabela SED (Naturezas Financeiras), índice 1, chave
+        filial+natureza vinda do cabeçalho da NF de entrada. Retorna o campo
+        <code>ED_DEBITO</code> — a conta contábil de débito cadastrada para
+        aquela natureza. Padrão usado em LPs de NF de entrada.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Desenho de LP</h4></div>
+      <p>Desenhe (apenas as fórmulas conceituais) um LP para venda de mercadoria:
+      reconhecer receita, débito em duplicata a receber, e separar ICMS sobre vendas.</p>
+      <details><summary>Ver resposta</summary>
+        <p>Seq 001: D = conta de duplicatas a receber do cliente · C = receita de
+        vendas · Valor = SF2-&gt;F2_VALMERC<br>
+        Seq 002: D = ICMS sobre vendas (despesa) · C = ICMS a recolher (passivo) ·
+        Valor = SF2-&gt;F2_VALICM<br>
+        Cada seq pode também receber CTK_GERA com condição (ex: só gera ICMS se F2_VALICM &gt; 0).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Investigação</h4></div>
+      <p>Você recebe um chamado: "o LP 550 não está contabilizando o pagamento
+      em conta corrente correta". Liste 5 verificações que faria.</p>
+      <details><summary>Ver resposta</summary>
+        <ol>
+          <li>Conferir CT5/CTK do LP 550 — qual fórmula está no CTK_CREDIT.</li>
+          <li>Verificar a natureza financeira do título (SED) — campo ED_CONTA está preenchido?</li>
+          <li>Conferir banco (SA6) — o campo A6_CONTA está correto?</li>
+          <li>Conferir se há ponto de entrada CT100GRV ativo que altere a partida.</li>
+          <li>Rodar o título em modo debug (logo do contabilizador) e ver qual conta foi resolvida.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod4">
+    <h2 class="section-title">Quiz · Módulo 04</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod5">Avançar para Módulo 05 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 5 ============ -->
+<section id="mod5" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 05 · Integrações</div>
+    <h1 class="module-title">Como os outros módulos alimentam a contabilidade</h1>
+    <p class="module-lede">
+      A CT2 raramente recebe lançamento digitado. 95% dos registros vêm dos módulos
+      operacionais. Entender quem manda o quê — e quando — é fundamental para
+      auditar uma diferença ou desenhar uma integração custom.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>5.1 · Visão geral do fluxo</h2>
+    <p>
+      Cada módulo possui rotinas próprias que disparam a contabilização —
+      ou chamam <code>CTBContabiliza()</code>, ou gravam em tabelas intermediárias
+      processadas por uma rotina contábil. O esquema abaixo é o padrão:
+    </p>
+
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">SIGAFAT<br><span>Faturamento</span></div>
+      <div class="flow-box flow-mod">SIGACOM<br><span>Compras / NF Entrada</span></div>
+      <div class="flow-box flow-mod">SIGAFIN<br><span>Financeiro</span></div>
+      <div class="flow-box flow-mod">SIGAEST<br><span>Estoque / Custos</span></div>
+      <div class="flow-box flow-mod">SIGAGPE<br><span>Folha</span></div>
+      <div class="flow-box flow-mod">SIGAATF<br><span>Ativo Fixo</span></div>
+      <div class="flow-arrow">→ chamam ou alimentam →</div>
+      <div class="flow-box flow-ctb">CTBContabiliza<br>→ CT2 (lançamentos)<br>→ CT3 (saldos)</div>
+    </div>
+
+    <h2>5.2 · Faturamento (SIGAFAT)</h2>
+    <p>
+      Quando uma NF de saída é emitida (rotina <code>MATA460A</code>) ou liberada,
+      ela gera contabilização (online ou via <code>MATA950</code>). LPs típicos:
+    </p>
+    <ul class="bullet-list">
+      <li>LP 580 — venda de mercadoria</li>
+      <li>LP 581 — venda de serviço</li>
+      <li>LP 582 — ICMS sobre venda</li>
+      <li>LP 583 — PIS/COFINS sobre venda</li>
+      <li>LP 584 — baixa de estoque (CMV) — pode estar no módulo de estoque</li>
+    </ul>
+
+    <h2>5.3 · NF de Entrada / Compras (SIGACOM)</h2>
+    <p>
+      A entrada gera contabilização da aquisição. LPs frequentes:
+    </p>
+    <ul class="bullet-list">
+      <li>LP 501 — compra para revenda (estoque)</li>
+      <li>LP 502 — ICMS recuperável</li>
+      <li>LP 503 — PIS/COFINS a recuperar</li>
+      <li>LP 504 — duplicata a pagar (fornecedor)</li>
+      <li>LP 510 — compra de imobilizado</li>
+    </ul>
+
+    <h2>5.4 · Financeiro (SIGAFIN)</h2>
+    <p>
+      Inclui contas a pagar (SE2), contas a receber (SE1), bancos (SE5),
+      adiantamentos, juros, multas. LPs principais:
+    </p>
+    <ul class="bullet-list">
+      <li>LP 540 — recebimento de cliente</li>
+      <li>LP 550 — pagamento de fornecedor</li>
+      <li>LP 545 — juros recebidos</li>
+      <li>LP 555 — juros pagos</li>
+      <li>LP 590/591 — descontos concedidos/obtidos</li>
+    </ul>
+
+    <h2>5.5 · Estoque e Custos (SIGAEST)</h2>
+    <p>
+      Movimentos de estoque (SD3, SB2) podem gerar CMV, baixas de produção,
+      perdas, ajustes de inventário. O custo médio recalculado mensalmente
+      (rotina <code>MATA330</code>) e o resultado entra na contabilização.
+    </p>
+
+    <h2>5.6 · Folha (SIGAGPE)</h2>
+    <p>
+      O fechamento da folha gera lançamentos de:
+    </p>
+    <ul class="bullet-list">
+      <li>Salários a pagar (passivo) × Despesa com salários</li>
+      <li>INSS empresa (despesa) × INSS a recolher (passivo)</li>
+      <li>FGTS, IRRF, contribuições, benefícios</li>
+      <li>Provisões de férias e 13º — competência mensal</li>
+    </ul>
+
+    <h2>5.7 · Ativo Fixo (SIGAATF)</h2>
+    <p>
+      Compras de imobilizado entram via NF, mas o módulo ATF gerencia depreciação
+      mensal e baixas. Cada cálculo de depreciação (<code>ATFA050</code>) gera
+      partidas: débito em despesa de depreciação, crédito em depreciação acumulada
+      (conta retificadora de ativo).
+    </p>
+
+    <h2>5.8 · Auditando uma diferença</h2>
+    <p>
+      Cenário clássico: contador diz "o saldo de fornecedores na CT2 não bate com
+      o SE2". Roteiro de investigação:
+    </p>
+    <ol class="numbered-list">
+      <li>Somar <code>SE2_SALDO</code> em SE2 por filial/data.</li>
+      <li>Somar saldo da conta de fornecedores em CT3 (mesma data, mesma filial).</li>
+      <li>Verificar se há títulos sem contabilização (campo <code>E2_LA</code> ou flag de contabilização).</li>
+      <li>Verificar lançamentos manuais (<code>CT2_LP</code> em branco ou LP manual) na conta.</li>
+      <li>Conferir se houve estorno parcial.</li>
+      <li>Conferir parâmetros <code>MV_CTBONLI</code> e <code>MV_AGLLP</code> (aglutinação pode esconder linhas).</li>
+    </ol>
+
+    <h2>5.9 · O parâmetro de aglutinação</h2>
+    <p>
+      <code>MV_AGLLP</code> e relacionados podem aglutinar múltiplas partidas
+      iguais em uma só. Útil para reduzir volume na CT2, péssimo para rastrear
+      caso a caso. Saber qual modo a empresa usa muda toda a estratégia de
+      conciliação.
+    </p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 05</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 1 · Identificação de LP</h4></div>
+      <p>Em uma CT2, você vê um lançamento com <code>CT2_LP = '540'</code> e
+      <code>CT2_ORIGEM = 'FIN'</code>. Que fato ele representa?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Recebimento de cliente no módulo financeiro. Tipicamente: D banco / C duplicatas a receber.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Diagnóstico</h4></div>
+      <p>O saldo de banco em CT3 está R$ 12.500 maior que o extrato real.
+      Que tipos de causas você investigaria primeiro?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Lançamentos manuais duplicados; estornos não processados; cheques
+        pendentes; débitos do banco ainda não conciliados; LP de baixa apontando
+        para a conta errada; recebimentos sem baixa correspondente; problema em
+        ponto de entrada CT100GRV.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query de conciliação</h4></div>
+      <p>Escreva SQL que liste títulos a pagar (SE2) não contabilizados ainda.</p>
+      <details><summary>Ver resposta</summary>
+<pre><code>SELECT E2_PREFIXO, E2_NUM, E2_FORNECE, E2_VALOR, E2_LA
+FROM SE2010
+WHERE E2_FILIAL = '01'
+  AND E2_LA &lt;&gt; 'S'
+  AND D_E_L_E_T_ = ' ';</code></pre>
+        <p>O campo <code>E2_LA</code> ('S' = lançado) é o flag clássico de
+        contabilização do financeiro. Pode variar por versão.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod5">
+    <h2 class="section-title">Quiz · Módulo 05</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod6">Avançar para Módulo 06 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 6 ============ -->
+<section id="mod6" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 06 · Relatórios</div>
+    <h1 class="module-title">Demonstrativos contábeis</h1>
+    <p class="module-lede">
+      Toda a movimentação que estudamos até aqui existe para alimentar relatórios.
+      Razão, Diário, Balancete, Balanço Patrimonial e DRE são as saídas-fim.
+      Entender o que cada um responde — e como o Protheus os monta — fecha o ciclo.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>6.1 · A pirâmide dos relatórios</h2>
+    <div class="pyramid">
+      <div class="pyr-level pyr-3">DRE · Balanço · DFC</div>
+      <div class="pyr-level pyr-2">Balancete</div>
+      <div class="pyr-level pyr-1">Razão</div>
+      <div class="pyr-level pyr-0">Diário</div>
+      <p class="pyr-caption">Do mais detalhado (Diário) ao mais sintético (Demonstrações). Cada nível agrega o anterior.</p>
+    </div>
+
+    <h2>6.2 · Livro Diário</h2>
+    <p>
+      Lista <strong>cronológica</strong> de todos os lançamentos. Cada fato aparece
+      uma vez, com todas as partidas. É a fotografia bruta da CT2 ordenada por data.
+    </p>
+    <p>
+      No Protheus: rotina <code>CTBR040</code>. Saída exigida pela legislação,
+      compõe o SPED Contábil.
+    </p>
+
+    <h2>6.3 · Livro Razão</h2>
+    <p>
+      Mesma informação, <strong>organizada por conta</strong>. Cada conta tem seu
+      próprio extrato — saldo inicial, todos os débitos, todos os créditos do
+      período, saldo final.
+    </p>
+    <p>
+      No Protheus: rotina <code>CTBR030</code>. O Razão é a ferramenta número um
+      do contador para investigar saldos.
+    </p>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Razão da conta Caixa em janeiro</div>
+      <table class="ledger">
+        <thead><tr><th>Data</th><th>Histórico</th><th>Débito</th><th>Crédito</th><th>Saldo</th></tr></thead>
+        <tbody>
+          <tr><td>01/01</td><td>Saldo inicial</td><td>—</td><td>—</td><td>5.000,00 D</td></tr>
+          <tr><td>05/01</td><td>Recebimento cliente A</td><td>3.000</td><td>—</td><td>8.000,00 D</td></tr>
+          <tr><td>10/01</td><td>Pgto fornecedor X</td><td>—</td><td>1.500</td><td>6.500,00 D</td></tr>
+          <tr><td>22/01</td><td>Venda à vista</td><td>2.000</td><td>—</td><td>8.500,00 D</td></tr>
+          <tr><td>31/01</td><td>Saldo final</td><td>—</td><td>—</td><td>8.500,00 D</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6.4 · Balancete de Verificação</h2>
+    <p>
+      Resumo: cada conta com seu saldo inicial, total débito, total crédito, saldo
+      final. <strong>Soma dos débitos = soma dos créditos</strong> — se não bater,
+      tem algo errado na CT2.
+    </p>
+    <p>
+      No Protheus: <code>CTBR020</code>. É o relatório que o contador pede toda
+      manhã para validar o dia anterior.
+    </p>
+
+    <h2>6.5 · Balanço Patrimonial</h2>
+    <p>
+      A foto da empresa em uma data: <strong>Ativo de um lado, Passivo + PL do outro</strong>.
+      Por construção, os dois lados se igualam (lembre da equação fundamental).
+    </p>
+
+    <div class="balance-sheet">
+      <div class="bs-side">
+        <h4>ATIVO</h4>
+        <table>
+          <tr><td>Circulante</td><td>—</td></tr>
+          <tr><td class="bs-sub">Caixa e Bancos</td><td class="bs-val">120.000</td></tr>
+          <tr><td class="bs-sub">Duplicatas a receber</td><td class="bs-val">340.000</td></tr>
+          <tr><td class="bs-sub">Estoques</td><td class="bs-val">280.000</td></tr>
+          <tr><td>Não Circulante</td><td>—</td></tr>
+          <tr><td class="bs-sub">Imobilizado</td><td class="bs-val">450.000</td></tr>
+          <tr><td class="bs-sub">(–) Depreciação acumulada</td><td class="bs-val">(80.000)</td></tr>
+          <tr class="bs-total"><td>Total Ativo</td><td>1.110.000</td></tr>
+        </table>
+      </div>
+      <div class="bs-side">
+        <h4>PASSIVO + PL</h4>
+        <table>
+          <tr><td>Circulante</td><td>—</td></tr>
+          <tr><td class="bs-sub">Fornecedores</td><td class="bs-val">180.000</td></tr>
+          <tr><td class="bs-sub">Salários e encargos</td><td class="bs-val">70.000</td></tr>
+          <tr><td class="bs-sub">Impostos a recolher</td><td class="bs-val">45.000</td></tr>
+          <tr><td>Não Circulante</td><td>—</td></tr>
+          <tr><td class="bs-sub">Empréstimos LP</td><td class="bs-val">215.000</td></tr>
+          <tr><td>Patrimônio Líquido</td><td>—</td></tr>
+          <tr><td class="bs-sub">Capital social</td><td class="bs-val">400.000</td></tr>
+          <tr><td class="bs-sub">Lucros acumulados</td><td class="bs-val">200.000</td></tr>
+          <tr class="bs-total"><td>Total Passivo + PL</td><td>1.110.000</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2>6.6 · DRE — Demonstração do Resultado do Exercício</h2>
+    <p>
+      Mostra <strong>como a empresa chegou ao lucro/prejuízo</strong> do período.
+      É a montagem em cascata de receitas menos deduções, menos custos, menos
+      despesas, até chegar ao resultado líquido.
+    </p>
+
+    <div class="dre">
+      <div class="dre-row dre-pos"><span>Receita Bruta de Vendas</span><span>1.000.000</span></div>
+      <div class="dre-row dre-neg"><span>(–) Deduções (ICMS, PIS, COFINS, devoluções)</span><span>(180.000)</span></div>
+      <div class="dre-row dre-sub"><span>= Receita Líquida</span><span>820.000</span></div>
+      <div class="dre-row dre-neg"><span>(–) Custo da Mercadoria Vendida</span><span>(450.000)</span></div>
+      <div class="dre-row dre-sub"><span>= Lucro Bruto</span><span>370.000</span></div>
+      <div class="dre-row dre-neg"><span>(–) Despesas Administrativas</span><span>(140.000)</span></div>
+      <div class="dre-row dre-neg"><span>(–) Despesas Comerciais</span><span>(60.000)</span></div>
+      <div class="dre-row dre-neg"><span>(–) Despesas Financeiras Líquidas</span><span>(20.000)</span></div>
+      <div class="dre-row dre-sub"><span>= LAIR (Lucro Antes do IR)</span><span>150.000</span></div>
+      <div class="dre-row dre-neg"><span>(–) IRPJ e CSLL</span><span>(45.000)</span></div>
+      <div class="dre-row dre-final"><span>= Lucro Líquido do Exercício</span><span>105.000</span></div>
+    </div>
+
+    <p>
+      No Protheus, a DRE é montada a partir dos saldos de contas de resultado
+      em CT3, organizadas em uma <strong>configuração de demonstrativo</strong>
+      (CTC, CTB, dependendo da versão). Você define a fórmula de cada linha
+      apontando para grupos de contas — e o sistema soma.
+    </p>
+
+    <h2>6.7 · Outros demonstrativos</h2>
+    <ul class="bullet-list">
+      <li><strong>DLPA</strong> — Demonstração de Lucros ou Prejuízos Acumulados</li>
+      <li><strong>DMPL</strong> — Demonstração das Mutações do PL</li>
+      <li><strong>DFC</strong> — Demonstração do Fluxo de Caixa</li>
+      <li><strong>DVA</strong> — Demonstração do Valor Adicionado</li>
+      <li><strong>SPED ECD</strong> — Escrituração Contábil Digital (arquivo magnético entregue à Receita)</li>
+    </ul>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 06</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Cascata DRE</h4></div>
+      <p>Receita Bruta 800k, deduções 100k, CMV 400k, despesas operacionais 150k,
+      despesa financeira 30k, IR 36k. Qual o lucro líquido?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Líquida = 700k · Lucro Bruto = 300k · Operacional = 150k · LAIR = 120k ·
+        Lucro Líquido = <strong>84k</strong>.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Razão</h4></div>
+      <p>Saldo inicial de Bancos R$ 20.000. No mês: D 50.000, C 35.000.
+      Qual o saldo final?</p>
+      <details><summary>Ver resposta</summary>
+        <p>20.000 + 50.000 − 35.000 = <strong>R$ 35.000</strong>. Conta de natureza
+        devedora cresce por débito.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Conferência</h4></div>
+      <p>O Balanço fechou desbalanceado em R$ 0,02. O que provavelmente
+      aconteceu?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Arredondamento em algum LP — fórmula gerando valor com mais de duas
+        casas e arredondando inconsistentemente entre débito e crédito. Comum em
+        rateios de imposto. Procure linhas em CT2 onde D ≠ C dentro do mesmo
+        documento; ou pontos de entrada que recalculem valor sem ajustar a partida
+        contrária.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod6">
+    <h2 class="section-title">Quiz · Módulo 06</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod7">Avançar para Módulo 07 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 7 ============ -->
+<section id="mod7" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 07 · Fechamento</div>
+    <h1 class="module-title">Encerramento contábil — mensal e anual</h1>
+    <p class="module-lede">
+      Toda empresa fecha o mês e o exercício. O encerramento é a sequência de
+      validações, ajustes e rotinas que congela o período. Para o dev, é o momento
+      em que reprocessamentos, validações e relatórios travam: precisa entender
+      o fluxo para suportar ou customizar.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>7.1 · Encerramento mensal</h2>
+    <p>
+      Sequência típica que acontece nos primeiros dias do mês seguinte:
+    </p>
+    <ol class="big-steps">
+      <li><strong>Garantir que todos os movimentos operacionais do mês foram lançados</strong>
+        <p>NFs emitidas e recebidas, baixas financeiras, fechamento de folha,
+        depreciação de ATF, ajustes de estoque, custo médio recalculado.</p>
+      </li>
+      <li><strong>Rodar as contabilizações offline pendentes</strong>
+        <p>MATA950, CTBA005, GPEM640 e similares — cada módulo tem sua
+        contabilização em lote.</p>
+      </li>
+      <li><strong>Conferir balancete</strong>
+        <p>CTBR020. Verificar se todas as contas têm saldo coerente; se há saldo
+        em contas que deveriam estar zeradas; se débitos = créditos no período.</p>
+      </li>
+      <li><strong>Conciliar contas-chave</strong>
+        <p>Bancos (extrato vs CT3), fornecedores (SE2 vs CT3), clientes (SE1 vs CT3),
+        estoque (SB2 vs CT3), impostos (SFx vs CT3).</p>
+      </li>
+      <li><strong>Lançar ajustes manuais</strong>
+        <p>Provisões, reclassificações, lançamentos de competência (energia que
+        ainda não chegou, depreciação manual, etc.).</p>
+      </li>
+      <li><strong>Bloquear o período</strong>
+        <p>Parâmetro <code>MV_DATAFIM</code> ou data limite por filial impede
+        novos lançamentos com data anterior ao fechamento. Daqui pra frente,
+        qualquer ajuste precisa ser autorizado.</p>
+      </li>
+    </ol>
+
+    <h2>7.2 · Encerramento anual e apuração de resultado</h2>
+    <p>
+      Ao final do exercício (dezembro, geralmente), além do fechamento mensal,
+      acontece o <strong>encerramento das contas de resultado</strong>:
+    </p>
+    <div class="closure-flow">
+      <div class="cf-step">
+        <h4>1. Zerar receitas</h4>
+        <p>Toda conta de receita tem saldo credor. Você debita o valor total e
+        credita a conta "Apuração do Resultado".</p>
+      </div>
+      <div class="cf-step">
+        <h4>2. Zerar despesas e custos</h4>
+        <p>Toda conta de despesa/custo tem saldo devedor. Você credita o valor
+        total e debita a "Apuração do Resultado".</p>
+      </div>
+      <div class="cf-step">
+        <h4>3. Calcular o saldo da Apuração</h4>
+        <p>Se sobra crédito → lucro. Se sobra débito → prejuízo.</p>
+      </div>
+      <div class="cf-step">
+        <h4>4. Transferir para PL</h4>
+        <p>Lucro: D Apuração / C Lucros Acumulados. Prejuízo: o inverso.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-icon">i</div>
+      <div>
+        No Protheus, a apuração de resultado é feita pela rotina
+        <code>CTBA200</code> (apuração de resultado) e equivalentes. Ela gera
+        automaticamente os lançamentos de zeramento conforme o plano de contas
+        marcado como conta de resultado (<code>CT1_RES = 'S'</code>).
+      </div>
+    </div>
+
+    <h2>7.3 · Saldos: CT3 e tipos de saldo</h2>
+    <p>
+      A CT3 guarda os saldos consolidados por período. O dev precisa entender
+      que essa tabela é <strong>materializada</strong> — ou seja, é o agregado
+      pré-calculado da CT2. Existem rotinas de recálculo de saldo
+      (<code>CTBA111</code>) que reconstroem CT3 a partir da CT2 quando os
+      números ficam inconsistentes.
+    </p>
+    <p>
+      Tipos de saldo controlados pelo <code>CT3_TPSALD</code> e
+      <code>CT1_TPSALD</code>:
+    </p>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>Código</th><th>Tipo</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Saldo mensal</td><td>Padrão para contas patrimoniais</td></tr>
+          <tr><td>02</td><td>Saldo anual</td><td>Acumulado de janeiro até o período</td></tr>
+          <tr><td>03</td><td>Saldo periódico</td><td>Para empresas com exercício diferente</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>7.4 · SPED Contábil (ECD)</h2>
+    <p>
+      Obrigação acessória federal. A empresa precisa entregar anualmente um
+      arquivo magnético com todos os lançamentos do exercício, plano de contas,
+      saldos, demonstrativos. No Protheus, a geração fica em <code>CTBS001</code>
+      ou módulos específicos do SPED.
+    </p>
+    <p>
+      Para o dev, três coisas importam:
+    </p>
+    <ul class="bullet-list">
+      <li>Nenhum DELETE em CT1/CT2/CT3 depois do SPED enviado — vira inconsistência fiscal.</li>
+      <li>Mudanças no plano de contas no meio do ano precisam ser históricas (vigência).</li>
+      <li>Customizações que gerem partidas extras (ex: rateios via PE) precisam respeitar a estrutura SPED.</li>
+    </ul>
+
+    <h2>7.5 · Reprocessamento</h2>
+    <p>
+      Quando algo dá errado, muitas vezes é mais seguro reprocessar do que
+      consertar à mão. Rotinas-chave:
+    </p>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>Rotina</th><th>Função</th></tr></thead>
+        <tbody>
+          <tr><td>CTBA111</td><td>Recálculo de saldos (rebuild CT3 a partir de CT2)</td></tr>
+          <tr><td>CTBA105</td><td>Exclusão de lançamentos (com lote/sublote)</td></tr>
+          <tr><td>MATA950</td><td>Recontabilização de notas fiscais</td></tr>
+          <tr><td>CTBA005</td><td>Recontabilização do financeiro</td></tr>
+          <tr><td>CTBA200</td><td>Apuração / encerramento de resultado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">!</div>
+      <div>
+        Reprocessar em produção é cirurgia. Sempre: backup, ambiente de homologação
+        primeiro, validação de período (não pegar dezembro se já fechou),
+        confirmar com o contador. O custo de uma recontabilização errada é
+        SPED retificador e auditoria.
+      </div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 07</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Apuração</h4></div>
+      <p>Receitas totais: 800.000. Despesas + custos totais: 620.000.
+      Monte os lançamentos de encerramento.</p>
+      <details><summary>Ver resposta</summary>
+        <p>1) D Receitas 800.000 / C Apuração 800.000<br>
+        2) D Apuração 620.000 / C Despesas 620.000<br>
+        Saldo Apuração: crédito 180.000 → lucro.<br>
+        3) D Apuração 180.000 / C Lucros Acumulados 180.000.<br>
+        Resultado: contas de resultado zeradas, lucro de 180k integrado ao PL.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Diagnóstico</h4></div>
+      <p>Após rodar a apuração, ainda restou saldo em uma conta de despesa.
+      O que pode ter acontecido?</p>
+      <details><summary>Ver resposta</summary>
+        <p>A conta provavelmente não está marcada como <code>CT1_RES = 'S'</code>;
+        ou está fora do range que a CTBA200 considera; ou foi criada após o
+        cadastro da configuração de apuração; ou há lançamento posterior ao
+        encerramento (data depois da apuração).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · CT3 inconsistente</h4></div>
+      <p>O Razão (que lê CT2) mostra um saldo; o Balancete (que lê CT3) mostra
+      outro. Como resolver?</p>
+      <details><summary>Ver resposta</summary>
+        <p>CT3 está dessincronizada com CT2 — algum lançamento foi
+        inserido/excluído sem atualizar saldos (clássico de delete direto via
+        SQL ou erro de transação). Rode <code>CTBA111</code> para o período
+        afetado para reconstruir CT3 a partir de CT2.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod7">
+    <h2 class="section-title">Quiz · Módulo 07</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod8">Avançar para Módulo 08 →</button>
+  </div>
+</section>
+
+<!-- ============ MÓDULO 8 ============ -->
+<section id="mod8" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 08 · Customização AdvPL</div>
+    <h1 class="module-title">Customizando a contabilidade em AdvPL</h1>
+    <p class="module-lede">
+      Agora você tem o vocabulário. Este módulo costura tudo com a linguagem do
+      dia a dia: pontos de entrada, funções utilitárias, chamada de contabilização
+      em rotinas custom, debug de LP. É aqui que o curso vira manual de bolso.
+    </p>
+  </div>
+
+  <article class="lesson">
+    <h2>8.1 · Pontos de entrada relevantes</h2>
+    <div class="table-wrapper">
+      <table class="protheus-table">
+        <thead><tr><th>PE</th><th>Quando dispara</th><th>Uso típico</th></tr></thead>
+        <tbody>
+          <tr><td>CT100TOK</td><td>Antes da gravação do lançamento manual</td><td>Validações custom</td></tr>
+          <tr><td>CT100GRV</td><td>Antes da gravação da CT2</td><td>Alterar partidas em tempo de execução</td></tr>
+          <tr><td>CT120GRV</td><td>Gravação do lote contábil</td><td>Manipular lote inteiro</td></tr>
+          <tr><td>CTBR040</td><td>Geração do diário</td><td>Customizar relatório</td></tr>
+          <tr><td>CTB105GR</td><td>Exclusão de lançamento</td><td>Validar permissão de estorno</td></tr>
+          <tr><td>FA040LP</td><td>Lançamento padrão do financeiro</td><td>Override por regra de negócio</td></tr>
+          <tr><td>M460LP</td><td>LP no faturamento</td><td>Mesma ideia, faturamento</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>8.2 · Função CTBContabiliza</h2>
+    <p>
+      É a função-padrão para contabilizar a partir de qualquer rotina custom.
+      Assinatura simplificada:
+    </p>
+    <pre><code>CTBContabiliza( cFilOrig, cLP, cArquivo, lShowProc, lAglutina, lExibeLan, cLote )</code></pre>
+    <p>
+      Parâmetros principais:
+    </p>
+    <ul class="bullet-list">
+      <li><code>cFilOrig</code> — filial de origem</li>
+      <li><code>cLP</code> — código do LP a executar</li>
+      <li><code>cArquivo</code> — tabela de contexto (alias) que o LP vai ler para suas fórmulas</li>
+      <li><code>lShowProc</code> — exibe régua de processamento</li>
+      <li><code>lAglutina</code> — aglutina partidas iguais</li>
+      <li><code>lExibeLan</code> — exibe o lançamento em tela</li>
+      <li><code>cLote</code> — código do lote</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Custom calling CTBContabiliza</div>
+<pre><code>// Em uma rotina custom que quer contabilizar manualmente após gravar SX1Q
+dbSelectArea("SX1Q")
+SX1Q->(dbGoTop())
+
+While !SX1Q->(Eof())
+    // Coloque a tabela de contexto que o LP espera (ex: SX1Q)
+    cLote := "9999"
+    CTBContabiliza(xFilial("SX1Q"), "X01", "SX1Q", .F., .F., .F., cLote)
+    SX1Q->(dbSkip())
+End</code></pre>
+    </div>
+
+    <h2>8.3 · Padrões para um PE bem comportado</h2>
+    <p>
+      Quando você customiza CT100GRV ou similar, siga estes mandamentos:
+    </p>
+    <ol class="numbered-list">
+      <li><strong>Não quebre a balança.</strong> Se alterar valor do débito, ajuste o crédito correspondente.</li>
+      <li><strong>Respeite a obrigatoriedade.</strong> Se trocar a conta, valide CT1 — pode ter virado obrigatório CC, item, classe.</li>
+      <li><strong>Trate analítica.</strong> Garanta que a nova conta é <code>CT1_CLASSE = '2'</code>.</li>
+      <li><strong>Idempotência.</strong> O PE pode ser chamado em reprocessamento — não duplique partidas.</li>
+      <li><strong>Log.</strong> Sempre logue a alteração (ConOut + ConsoleLog) para auditoria depois.</li>
+    </ol>
+
+    <h2>8.4 · Debug de LP — como descobrir por que a partida saiu errada</h2>
+    <ol class="numbered-list">
+      <li>Identificar o LP que foi disparado (campo <code>CT2_LP</code> na CT2 ou parâmetro do módulo).</li>
+      <li>Abrir CT5 + CTK e ler todas as sequências do LP.</li>
+      <li>Para cada CTK_DEBITO/CTK_CREDIT/CTK_VALOR, isolar a fórmula e avaliá-la na mão (ou em ambiente de teste com a tabela de contexto posicionada).</li>
+      <li>Verificar pontos de entrada ativos que possam alterar o lançamento (CT100GRV, FA040LP, M460LP).</li>
+      <li>Ativar o log de contabilização (parâmetro <code>MV_CTBLOG</code> ou similar) e refazer a operação em ambiente isolado.</li>
+      <li>Comparar a partida gerada com o esperado e localizar a divergência.</li>
+    </ol>
+
+    <h2>8.5 · Boas práticas de governança</h2>
+    <ul class="bullet-list">
+      <li>Toda alteração em LP / PE contábil exige aprovação do contador.</li>
+      <li>LPs custom devem ter um range próprio (ex: a partir de 900) para nunca colidir com o padrão.</li>
+      <li>Versione CT5/CTK como dado mestre — exporte e guarde em repositório.</li>
+      <li>Em customizações de demonstrativo (CTC/CTB), documente fórmulas. Em 6 meses ninguém lembra o porquê.</li>
+      <li>Antes de cada virada de ano, simule a apuração em ambiente de homologação.</li>
+      <li>Mantenha um catálogo interno: "evento de negócio X → LP Y → tabelas afetadas Z".</li>
+    </ul>
+
+    <h2>8.6 · Sinais de problema em customização contábil</h2>
+    <div class="warning-grid">
+      <div class="warn-card">
+        <h4>Saldos divergentes entre CT2 e CT3</h4>
+        <p>PE escrevendo direto em CT2 sem atualizar CT3. Solução: usar CTBContabiliza,
+        nunca INSERT direto.</p>
+      </div>
+      <div class="warn-card">
+        <h4>Lançamento sem partida correspondente</h4>
+        <p>Fórmula CTK_GERA aplicada inconsistentemente. Solução: revisar condições
+        de geração, garantir simetria D/C.</p>
+      </div>
+      <div class="warn-card">
+        <h4>Erro "Centro de custo obrigatório"</h4>
+        <p>Conta com CT1_CCOBRG=S e fórmula CTK_CCD não preenche. Solução: ajustar
+        o LP ou cadastrar CC padrão no parâmetro/PE.</p>
+      </div>
+      <div class="warn-card">
+        <h4>SPED rejeitado por inconsistência</h4>
+        <p>Lançamento deletado ou alterado fora da rotina. Solução: política de
+        bloqueio + auditoria; nunca DELETE direto.</p>
+      </div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 08</h2>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 1 · CT100GRV</h4></div>
+      <p>Escreva o esqueleto de um CT100GRV que: se o lançamento for da filial 02
+      e a conta de débito for 4.1.01.001, troque por 4.1.01.099.</p>
+      <details><summary>Ver resposta</summary>
+<pre><code>#INCLUDE "PROTHEUS.CH"
+
+User Function CT100GRV()
+    Local aArea := GetArea()
+
+    If cFilAnt == "02" .And. CT2->CT2_DEBITO == "41010001"
+        CT2->CT2_DEBITO := "41010099"
+        ConOut("[CT100GRV] Conta substituída para filial 02 - Doc " + CT2->CT2_DOC)
+    EndIf
+
+    RestArea(aArea)
+Return</code></pre>
+        <p>Em produção real, valide se a conta 4.1.01.099 existe, é analítica,
+        e respeita as mesmas obrigatoriedades (CC, item, classe).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 2 · Análise crítica</h4></div>
+      <p>Um colega escreveu um PE que faz UPDATE direto em CT3 para "corrigir
+      saldo". Por que isso é problemático?</p>
+      <details><summary>Ver resposta</summary>
+        <p>1) Quebra rastreabilidade — não há lançamento em CT2 que justifique
+        a alteração de saldo.<br>
+        2) SPED vai inconsistente — a Receita reconstrói saldos a partir dos
+        lançamentos; o saldo "corrigido" não vai bater.<br>
+        3) Próximo CTBA111 reverte a "correção" — a função recalcula CT3 a partir
+        de CT2.<br>
+        4) Auditoria interna/externa pega imediatamente.<br>
+        Correção correta: lançamento contábil de ajuste em CT2 via LP de ajuste,
+        com histórico, documento e aprovação contábil.</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header"><span class="ex-tag">desafio</span><h4>Ex 3 · Caso real</h4></div>
+      <p>A área de controladoria quer que toda venda da filial 05 acima de
+      R$ 100.000 gere um lançamento extra de reserva (D: Despesa de Reserva 50%
+      do valor / C: Conta Reserva 50% do valor). Como você implementaria isso
+      com a menor pegada possível?</p>
+      <details><summary>Ver resposta</summary>
+        <p>Opções, em ordem de "menor pegada":<br>
+        1) Criar um <strong>LP custom</strong> (ex: 901) e chamar via
+        CTBContabiliza no PE do faturamento (M460FIM ou similar), condicionado
+        à filial e ao valor. Vantagem: o lançamento extra fica isolado, tem
+        seu próprio CT2_LP e fica auditável.<br>
+        2) Adicionar uma sequência no LP padrão de venda com CTK_GERA filtrando
+        a regra. Vantagem: menos código. Desvantagem: mexer no LP padrão é
+        mais arriscado em upgrades.<br>
+        Recomendo a opção 1 com documentação e flag no parâmetro do sistema
+        para poder ligar/desligar.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz" data-quiz="mod8">
+    <h2 class="section-title">Quiz · Módulo 08</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para concluir o curso.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="cert">Ver certificado →</button>
+  </div>
+</section>
+
+<!-- ============ CERTIFICADO ============ -->
+<section id="cert" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Conclusão</div>
+    <h1 class="module-title">Você chegou ao final do curso.</h1>
+    <p class="module-lede">
+      Se você passou pelos 8 módulos, agora consegue: ler qualquer CT2 e entender
+      o que aconteceu, desenhar um LP do zero, debugar contabilizações, customizar
+      pontos de entrada respeitando a integridade contábil, e conversar com o
+      contador no idioma dele.
+    </p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <div class="cert-border">
+      <div class="cert-inner">
+        <div class="cert-tag">Certificado de Conclusão</div>
+        <h2 class="cert-title">Contabilidade aplicada<br>ao Protheus<br>para devs AdvPL</h2>
+        <div class="cert-name-label">Concedido a</div>
+        <div class="cert-name" id="certName">_______________________________</div>
+        <button class="cert-edit" onclick="editCertName()">editar nome</button>
+
+        <div class="cert-modules">
+          <div class="cert-mod" data-mod="mod1">01 Fundamentos</div>
+          <div class="cert-mod" data-mod="mod2">02 Débito/Crédito</div>
+          <div class="cert-mod" data-mod="mod3">03 Plano de Contas</div>
+          <div class="cert-mod" data-mod="mod4">04 Lançamentos</div>
+          <div class="cert-mod" data-mod="mod5">05 Integrações</div>
+          <div class="cert-mod" data-mod="mod6">06 Demonstrativos</div>
+          <div class="cert-mod" data-mod="mod7">07 Encerramento</div>
+          <div class="cert-mod" data-mod="mod8">08 Customização</div>
+        </div>
+
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-sig">
+            <div class="cert-line"></div>
+            <div class="cert-sig-label">curso interno · 8 módulos · ~12 semanas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h2 class="section-title">Próximos passos</h2>
+    <p>
+      Este curso é a base. A partir daqui, recomendo:
+    </p>
+    <ul class="bullet-list">
+      <li>Pegar um lançamento real da CT2 da empresa em produção e dissecar do começo ao fim.</li>
+      <li>Ler todos os LPs ativos do faturamento e do financeiro — você vai descobrir customizações que ninguém documentou.</li>
+      <li>Acompanhar um fechamento mensal completo lado a lado com o contador.</li>
+      <li>Estudar SPED ECD (leiaute, registros I, J, K) — é a próxima fronteira.</li>
+      <li>Aprofundar em IFRS / CPC se a empresa tem auditoria externa.</li>
+    </ul>
+  </div>
+
+  <div class="bibliography">
+    <h2 class="section-title">Referências para aprofundamento</h2>
+    <ul class="bullet-list">
+      <li>Iudícibus, S. — <em>Teoria da Contabilidade</em></li>
+      <li>Marion, J. C. — <em>Contabilidade Básica</em></li>
+      <li>Manual de Lançamentos Padrão · documentação TOTVS oficial (DEM Protheus)</li>
+      <li>TDN · base de conhecimento TOTVS sobre SIGACTB e integrações</li>
+      <li>Lei 6.404/76 (Sociedades por Ações) — base da contabilidade societária BR</li>
+      <li>Instruções Normativas RFB sobre SPED ECD</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

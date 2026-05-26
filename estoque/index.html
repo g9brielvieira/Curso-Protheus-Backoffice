@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estoque e Custos (SIGAEST) para Devs AdvPL · Curso Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<style></style>
+</head>
+<body data-course-id="estoque">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">▣</div>
+      <div class="brand-text">
+        <span class="brand-title">Estoque</span>
+        <span class="brand-sub">SIGAEST · devs AdvPL</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher menu">‹</button>
+  </div>
+
+  <div class="progress-overview">
+    <div class="progress-label"><span>Seu progresso</span><span id="progressPercent">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetProgress" title="Reiniciar progresso">↻ reiniciar</button>
+  </div>
+
+  <nav class="module-nav">
+    <a href="#inicio" class="module-link active" data-module="inicio">
+      <span class="m-num">00</span>
+      <span class="m-info"><span class="m-title">Início</span><span class="m-sub">Bem-vindo ao curso</span></span>
+    </a>
+    <a href="#mod1" class="module-link" data-module="mod1">
+      <span class="m-num">01</span>
+      <span class="m-info"><span class="m-title">Fundamentos</span><span class="m-sub">Saldo, movimento, custo</span></span>
+    </a>
+    <a href="#mod2" class="module-link" data-module="mod2">
+      <span class="m-num">02</span>
+      <span class="m-info"><span class="m-title">Produtos</span><span class="m-sub">SB1 em detalhe</span></span>
+    </a>
+    <a href="#mod3" class="module-link" data-module="mod3">
+      <span class="m-num">03</span>
+      <span class="m-info"><span class="m-title">Saldos e Armazéns</span><span class="m-sub">SB2 em detalhe</span></span>
+    </a>
+    <a href="#mod4" class="module-link" data-module="mod4">
+      <span class="m-num">04</span>
+      <span class="m-info"><span class="m-title">Movimentos</span><span class="m-sub">SD3 e TM</span></span>
+    </a>
+    <a href="#mod5" class="module-link" data-module="mod5">
+      <span class="m-num">05</span>
+      <span class="m-info"><span class="m-title">Custo Médio</span><span class="m-sub">A base do CMV</span></span>
+    </a>
+    <a href="#mod6" class="module-link" data-module="mod6">
+      <span class="m-num">06</span>
+      <span class="m-info"><span class="m-title">Inventário</span><span class="m-sub">Contagem e ajuste</span></span>
+    </a>
+    <a href="#mod7" class="module-link" data-module="mod7">
+      <span class="m-num">07</span>
+      <span class="m-info"><span class="m-title">Integrações</span><span class="m-sub">COM, FAT, PCP, CTB</span></span>
+    </a>
+    <a href="#mod8" class="module-link" data-module="mod8">
+      <span class="m-num">08</span>
+      <span class="m-info"><span class="m-title">Customização</span><span class="m-sub">PEs e ExecAuto</span></span>
+    </a>
+    <a href="#cert" class="module-link" data-module="cert">
+      <span class="m-num">✓</span>
+      <span class="m-info"><span class="m-title">Certificado</span><span class="m-sub">Conclusão</span></span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span><a href="../index.html" style="color:inherit;text-decoration:underline;">‹ todos os cursos</a> · ~12 semanas</span>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+
+<main class="content">
+
+<section id="inicio" class="module module-active">
+  <div class="hero">
+    <div class="hero-tag">curso · 8 módulos · ~12 semanas</div>
+    <h1 class="hero-title">O <em>saldo certo</em>, o custo certo, no lugar certo.</h1>
+    <p class="hero-lede">O SIGAEST controla o que a empresa tem, onde está e quanto custa. Este curso ensina o dev AdvPL a dominar SB1, SB2, SD3, o custo médio, armazéns, inventário, e os pontos de entrada do controle de estoque.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">módulos progressivos</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">exercícios práticos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">quizzes de fixação</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">consulta vitalícia</div></div>
+    </div>
+
+    <button class="cta-primary" onclick="navigateTo('mod1')">Começar o módulo 01 →</button>
+  </div>
+
+  <div class="syllabus">
+    <h2 class="section-title">Como o curso evolui</h2>
+    <p class="section-lede">Cada módulo desbloqueia conceitos do anterior. Você só avança quando passa no quiz (acerto mínimo de 70%). A linha do tempo abaixo é o caminho recomendado.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-week">sem 01</div>
+        <div class="t-card">
+          <h3>Fundamentos de Estoque</h3>
+          <p>O papel do módulo, o que é saldo, movimento e custo, e as tabelas-chave (SB1, SB2, SD3, SBM).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 02</div>
+        <div class="t-card">
+          <h3>Cadastro de Produtos (SB1)</h3>
+          <p>O dado mestre central. Tipos de produto, unidades, rastreabilidade, e campos que comandam o comportamento.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 03–04</div>
+        <div class="t-card">
+          <h3>Saldos e Armazéns (SB2)</h3>
+          <p>Saldo físico, empenhado, em poder de terceiros. Múltiplos armazéns, e como o saldo é mantido.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 05–06</div>
+        <div class="t-card">
+          <h3>Movimentos (SD3)</h3>
+          <p>Toda entrada e saída. Tipos de movimento (TM), documentos, e como cada movimento atualiza o saldo.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 07</div>
+        <div class="t-card">
+          <h3>Custo Médio</h3>
+          <p>O cálculo que define a base do CMV. Custo médio, recálculo, e por que um preço errado contamina tudo.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 08</div>
+        <div class="t-card">
+          <h3>Inventário</h3>
+          <p>Contagem física, ajustes, congelamento de saldo, e a conciliação entre o físico e o sistema.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 09–10</div>
+        <div class="t-card">
+          <h3>Integrações</h3>
+          <p>Como compras, faturamento e produção movimentam o estoque, e a contabilização dos movimentos.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 11–12</div>
+        <div class="t-card">
+          <h3>Customização AdvPL</h3>
+          <p>Pontos de entrada do estoque, ExecAuto de MATA240/MATA261, e boas práticas para não corromper saldo e custo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-to">
+    <h2 class="section-title">Como usar este site</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><h4>Leia o módulo</h4><p>Cada módulo combina teoria funcional com a prática no Protheus. Vá no seu ritmo.</p></div>
+      <div class="how-card"><div class="how-num">2</div><h4>Faça os exercícios</h4><p>Exercícios resolvidos e propostos. Tente antes de ver a resposta.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h4>Passe no quiz</h4><p>Ao final, um quiz. 70% libera o próximo módulo. Progresso salvo no navegador.</p></div>
+      <div class="how-card"><div class="how-num">4</div><h4>Conclua e revise</h4><p>Ao final, certificado interno e consulta vitalícia como referência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mod1" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 01 · Fundamentos</div>
+    <h1 class="module-title">O que o módulo de estoque resolve</h1>
+    <p class="module-lede">Estoque controla três coisas: o que a empresa tem, onde está, e quanto custa. Parece simples, mas é a base do custo dos produtos, do CMV, e de boa parte do resultado. Erro aqui propaga para todo lado.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>1.1 · As três perguntas do estoque</h2>
+    <div class="three-questions">
+      <div class="q-card"><div class="q-icon">①</div><h4>O que eu tenho?</h4><p>Quais produtos e quanto de cada — o saldo (SB2).</p></div>
+      <div class="q-card"><div class="q-icon">②</div><h4>Onde está?</h4><p>Em qual armazém/local — controle por armazém e localização.</p></div>
+      <div class="q-card"><div class="q-icon">③</div><h4>Quanto custa?</h4><p>O custo de cada item — custo médio, base do CMV.</p></div>
+    </div>
+
+    <h2>1.2 · Os três conceitos centrais</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Saldo</h4><p>Quanto existe de um produto num armazém, num momento. Materializado em SB2.</p></div>
+      <div class="col-card"><h4>Movimento</h4><p>Cada entrada ou saída que altera o saldo. Registrado em SD3.</p></div>
+    </div>
+    <p>E o terceiro: <strong>custo</strong> — o valor monetário do que está em estoque, recalculado a cada movimento de entrada.</p>
+
+    <h2>1.3 · As tabelas-chave</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Tabela</th><th>Conteúdo</th><th>Sigla mental</th></tr></thead>
+      <tbody>
+        <tr><td>SB1</td><td>Cadastro de produtos</td><td>"o que existe"</td></tr>
+        <tr><td>SB2</td><td>Saldos por produto/armazém</td><td>"quanto tem"</td></tr>
+        <tr><td>SD3</td><td>Movimentos de estoque</td><td>"o que mexeu"</td></tr>
+        <tr><td>SB9</td><td>Saldos por data (histórico)</td><td>"saldo no tempo"</td></tr>
+        <tr><td>SBM</td><td>Grupos de produtos</td><td>"famílias"</td></tr>
+        <tr><td>SBF</td><td>Saldo por endereço (WMS)</td><td>"onde exatamente"</td></tr>
+        <tr><td>SB5</td><td>Dados complementares do produto</td><td>"detalhes"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1.4 · Saldo é materializado</h2>
+    <p>Como CT3 (contábil) e SE8 (bancos), o saldo de estoque (SB2) é uma tabela <strong>materializada</strong> — o agregado dos movimentos (SD3). Cada movimento atualiza o saldo. Por isso DELETE direto em SD3 corrompe o SB2.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Regra de ouro do estoque: <strong>nunca</strong> mexa em SB2 ou SD3 via SQL. O saldo precisa sempre refletir a soma dos movimentos. Para corrigir, use as rotinas (movimento de ajuste) ou o recálculo.</div></div>
+
+    <h2>1.5 · Por que o custo é tão crítico</h2>
+    <p>O custo do estoque é a base do CMV (Custo da Mercadoria Vendida), que define a margem e o lucro. Um custo errado distorce o resultado da empresa inteira. Por isso o módulo de estoque é, na prática, também um módulo de custos — e conversa direto com a contabilidade.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 01</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Conceitos</h4></div>
+      <p>Diferencie saldo, movimento e custo.</p>
+      <details><summary>Ver resposta</summary><p>Saldo: quanto existe de um produto num armazém agora (SB2). Movimento: cada entrada/saída que altera o saldo (SD3). Custo: o valor monetário do estoque, recalculado nas entradas (base do CMV).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Materialização</h4></div>
+      <p>Por que não se pode dar DELETE direto em SD3?</p>
+      <details><summary>Ver resposta</summary><p>Porque SB2 (saldo) é a soma dos movimentos SD3. Apagar um movimento sem reverter pela rotina dessincroniza o saldo — o SB2 passa a não corresponder à realidade dos movimentos, e o custo também fica errado.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Mostre o saldo atual de um produto em todos os armazéns.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT B2_COD, B2_LOCAL, B2_QATU, B2_VATU1
+FROM SB2010
+WHERE B2_FILIAL = '01'
+  AND B2_COD = 'PROD001'
+  AND D_E_L_E_T_ = ' '
+ORDER BY B2_LOCAL;</code></pre><p>B2_QATU = quantidade atual; B2_VATU1 = valor atual (custo).</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod1">
+    <h2 class="section-title">Quiz · Módulo 01</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod2">Avançar para Módulo 02 →</button>
+  </div>
+</section>
+
+<section id="mod2" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 02 · Cadastro de Produtos</div>
+    <h1 class="module-title">Cadastro de Produtos — a tabela SB1</h1>
+    <p class="module-lede">O SB1 é o dado mestre mais compartilhado do ERP — usado por compras, faturamento, estoque, produção e fiscal. Seus campos comandam o comportamento do produto em todos os módulos. Cadastro ruim aqui gera problema em cascata.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>2.1 · Campos essenciais do SB1</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>B1_COD</td><td>Código do produto</td></tr>
+        <tr><td>B1_DESC</td><td>Descrição</td></tr>
+        <tr><td>B1_TIPO</td><td>Tipo (MP, PA, PI, ME, MC...)</td></tr>
+        <tr><td>B1_UM</td><td>Unidade de medida primária</td></tr>
+        <tr><td>B1_SEGUM</td><td>Segunda unidade de medida</td></tr>
+        <tr><td>B1_GRUPO</td><td>Grupo do produto (SBM)</td></tr>
+        <tr><td>B1_LOCPAD</td><td>Armazém padrão</td></tr>
+        <tr><td>B1_PE</td><td>Ponto de pedido</td></tr>
+        <tr><td>B1_EMIN</td><td>Estoque mínimo</td></tr>
+        <tr><td>B1_CUSTD</td><td>Custo standard</td></tr>
+        <tr><td>B1_RASTRO</td><td>Rastreabilidade (lote/série)</td></tr>
+        <tr><td>B1_LOCALIZ</td><td>Controla localização (WMS)?</td></tr>
+        <tr><td>B1_POSIPI / B1_ORIGEM</td><td>NCM e origem (fiscal)</td></tr>
+        <tr><td>B1_CONTA</td><td>Conta contábil do estoque</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2.2 · Tipos de produto (B1_TIPO)</h2>
+    <p>O tipo define o papel do produto e influencia comportamento em vários módulos:</p>
+    <ul class="bullet-list">
+      <li><strong>MP</strong> — Matéria-prima (entra na produção)</li>
+      <li><strong>PA</strong> — Produto acabado (sai para venda)</li>
+      <li><strong>PI</strong> — Produto intermediário (semielaborado)</li>
+      <li><strong>ME</strong> — Material de embalagem</li>
+      <li><strong>MC</strong> — Material de consumo (não revenda)</li>
+      <li><strong>SV</strong> — Serviço (não controla estoque físico)</li>
+    </ul>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> O tipo é frequentemente usado em filtros e regras. "Esse relatório só deve pegar PA" ou "MP não pode ser vendido" são regras que se apoiam em B1_TIPO. Conhecer os tipos da empresa é essencial.</div></div>
+
+    <h2>2.3 · Unidades de medida</h2>
+    <p>O produto tem uma unidade primária (B1_UM) e pode ter uma segunda (B1_SEGUM) com fator de conversão. Compra-se em caixa, controla-se em unidade; ou compra-se em kg, vende-se em unidade. A conversão entre as duas é fonte de muito cálculo e de bugs sutis.</p>
+
+    <h2>2.4 · Rastreabilidade</h2>
+    <p>O campo B1_RASTRO indica se o produto é controlado por lote ou número de série. Produtos com validade (alimentos, fármacos) usam lote; equipamentos usam número de série. Isso muda como os movimentos e saldos são tratados — cada lote/série tem seu próprio saldo.</p>
+
+    <h2>2.5 · Custo standard vs médio</h2>
+    <p>B1_CUSTD guarda o custo standard (padrão, definido), usado em alguns cálculos e na produção. O custo médio (em SB2) é o real, calculado a partir das entradas. Empresas industriais usam ambos; entender a diferença evita confusão.</p>
+
+    <h2>2.6 · O impacto fiscal do cadastro</h2>
+    <p>NCM (B1_POSIPI) e origem (B1_ORIGEM) são dados fiscais que comandam o cálculo de impostos. NCM errado = imposto errado = rejeição de NF-e. O cadastro de produto é, portanto, também responsabilidade fiscal.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 02</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Tipos</h4></div>
+      <p>Classifique: parafuso comprado para montar um produto; o produto montado para venda; graxa usada na manutenção da máquina.</p>
+      <details><summary>Ver resposta</summary><p>Parafuso (entra no produto) → <strong>MP</strong> (matéria-prima). Produto montado para venda → <strong>PA</strong> (produto acabado). Graxa de manutenção → <strong>MC</strong> (material de consumo, não compõe produto nem é revendido).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · NCM</h4></div>
+      <p>Por que o NCM (B1_POSIPI) é responsabilidade fiscal e não só um cadastro qualquer?</p>
+      <details><summary>Ver resposta</summary><p>Porque o NCM determina alíquotas de IPI, regras de ICMS-ST, e a classificação fiscal do produto. NCM errado gera cálculo de imposto incorreto e pode causar rejeição da NF-e na SEFAZ — é um erro com consequência fiscal direta.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste produtos acabados (PA) abaixo do estoque mínimo.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT B1.B1_COD, B1.B1_DESC, B1.B1_EMIN, B2.B2_QATU
+FROM SB1010 B1
+JOIN SB2010 B2 ON B2.B2_COD = B1.B1_COD
+              AND B2.B2_FILIAL = B1.B1_FILIAL
+              AND B2.D_E_L_E_T_ = ' '
+WHERE B1.B1_FILIAL = '01'
+  AND B1.B1_TIPO = 'PA'
+  AND B2.B2_QATU &lt; B1.B1_EMIN
+  AND B1.D_E_L_E_T_ = ' ';</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod2">
+    <h2 class="section-title">Quiz · Módulo 02</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod3">Avançar para Módulo 03 →</button>
+  </div>
+</section>
+
+<section id="mod3" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 03 · Saldos</div>
+    <h1 class="module-title">Saldos e armazéns — a tabela SB2</h1>
+    <p class="module-lede">O SB2 responde &#x27;quanto eu tenho&#x27;. Mas saldo é mais que um número: há saldo físico, empenhado, em poder de terceiros, por armazém. Entender essas camadas é o que separa quem lê o estoque de quem realmente o entende.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>3.1 · Os vários saldos</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Saldo</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>B2_QATU</td><td>Físico atual</td><td>O que está fisicamente no armazém</td></tr>
+        <tr><td>B2_QEMP</td><td>Empenhado</td><td>Reservado para pedidos de venda/produção</td></tr>
+        <tr><td>B2_QPEDVEN</td><td>Pedido de venda</td><td>Demanda de vendas em aberto</td></tr>
+        <tr><td>B2_SALPEDI</td><td>Pedido de compra</td><td>A receber de compras</td></tr>
+        <tr><td>B2_QTERC</td><td>Em poder de terceiros</td><td>Material nosso fora (beneficiamento)</td></tr>
+        <tr><td>B2_QNPT</td><td>Não disponível</td><td>Bloqueado/quarentena</td></tr>
+        <tr><td>B2_VATU1</td><td>Valor atual</td><td>Custo do saldo físico</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3.2 · O saldo disponível</h2>
+    <p>O número que importa para vender não é o físico, é o <strong>disponível</strong>:</p>
+    <div class="equation"><span class="eq-term">Disponível</span><span class="eq-op">=</span><span class="eq-term">Físico (B2_QATU)</span><span class="eq-op">−</span><span class="eq-term">Empenhado (B2_QEMP)</span></div>
+    <p>Pode haver 100 unidades físicas, mas se 80 estão empenhadas para outros pedidos, só 20 estão livres. Esse é o cálculo por trás de boa parte dos chamados "não consigo faturar".</p>
+
+    <h2>3.3 · Múltiplos armazéns</h2>
+    <p>O mesmo produto pode existir em vários armazéns (locais): almoxarifado, expedição, produção, quarentena. Cada combinação produto+armazém é um registro em SB2. Transferir entre armazéns é um movimento que reduz num e aumenta noutro, sem mudar o total.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>O campo B2_LOCAL identifica o armazém. Ao somar saldo de um produto, lembre de considerar todos os armazéns (ou filtrar o relevante). Esquecer disso gera relatórios com saldo "faltando".</div></div>
+
+    <h2>3.4 · Saldo no tempo (SB9)</h2>
+    <p>SB2 mostra o saldo <em>agora</em>. Para saber o saldo numa data passada, usa-se SB9 (saldos por data) — fundamental para inventário, balanço e relatórios retroativos. O Protheus mantém fotos do saldo ao longo do tempo.</p>
+
+    <h2>3.5 · Saldo em poder de terceiros</h2>
+    <p>Quando você manda material para um fornecedor beneficiar (industrializar), ele continua sendo seu — fica em "poder de terceiros" (B2_QTERC). Não está fisicamente com você, mas é seu ativo. Operações de remessa/retorno controlam esse saldo.</p>
+
+    <h2>3.6 · Saldo negativo</h2>
+    <p>Idealmente o saldo nunca fica negativo. Mas configurações que permitem "estoque negativo" (vender antes de dar entrada) podem gerar isso — e custo negativo, que bagunça o custo médio. Saber se a empresa permite negativo muda como você interpreta os números.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 03</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Disponível</h4></div>
+      <p>Produto com B2_QATU=150 e B2_QEMP=120. Quanto está disponível para novos pedidos?</p>
+      <details><summary>Ver resposta</summary><p>Disponível = 150 − 120 = <strong>30 unidades</strong>. Embora haja 150 físicas, 120 estão comprometidas com outros pedidos.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Armazéns</h4></div>
+      <p>Por que ao somar o saldo de um produto você precisa considerar B2_LOCAL?</p>
+      <details><summary>Ver resposta</summary><p>Porque o mesmo produto pode ter saldo em vários armazéns (cada produto+armazém é um registro SB2). Filtrar só um armazém ou esquecer de somar todos gera saldo incompleto. Dependendo do objetivo, soma-se todos ou filtra-se o relevante.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Some o saldo físico total de um produto somando todos os armazéns.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT B2_COD,
+       SUM(B2_QATU) AS FISICO_TOTAL,
+       SUM(B2_QEMP) AS EMPENHADO_TOTAL,
+       SUM(B2_QATU - B2_QEMP) AS DISPONIVEL_TOTAL
+FROM SB2010
+WHERE B2_FILIAL = '01'
+  AND B2_COD = 'PROD001'
+  AND D_E_L_E_T_ = ' '
+GROUP BY B2_COD;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod3">
+    <h2 class="section-title">Quiz · Módulo 03</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod4">Avançar para Módulo 04 →</button>
+  </div>
+</section>
+
+<section id="mod4" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 04 · Movimentos</div>
+    <h1 class="module-title">Movimentos de estoque — a tabela SD3</h1>
+    <p class="module-lede">Todo saldo é resultado de movimentos. SD3 registra cada entrada e saída. O Tipo de Movimento (TM) define se soma ou subtrai, e como o custo é afetado. É o motor do estoque.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>4.1 · O que é um movimento</h2>
+    <p>Cada vez que o estoque muda — entrada de compra, saída de venda, transferência, ajuste, requisição para produção — gera-se um registro em SD3. O movimento é a unidade atômica do estoque; o saldo (SB2) é a consequência.</p>
+
+    <h2>4.2 · Campos essenciais do SD3</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>D3_COD</td><td>Produto</td></tr>
+        <tr><td>D3_LOCAL</td><td>Armazém</td></tr>
+        <tr><td>D3_QUANT</td><td>Quantidade movimentada</td></tr>
+        <tr><td>D3_TM</td><td>Tipo de movimento (define entrada/saída)</td></tr>
+        <tr><td>D3_CF</td><td>CFO/natureza do movimento</td></tr>
+        <tr><td>D3_CUSTO1</td><td>Custo do movimento</td></tr>
+        <tr><td>D3_DOC</td><td>Documento de origem</td></tr>
+        <tr><td>D3_EMISSAO</td><td>Data</td></tr>
+        <tr><td>D3_ESTORNO</td><td>É estorno?</td></tr>
+        <tr><td>D3_CC</td><td>Centro de custo (requisições)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4.3 · O Tipo de Movimento (TM)</h2>
+    <p>O TM (D3_TM) é o "interruptor" do movimento. Por convenção:</p>
+    <div class="nature-grid">
+      <div class="nature-card nature-credit"><h4>TM 0xx → Entradas</h4><ul><li>Aumentam o saldo</li><li>Ex: 001 = entrada por compra</li><li>Afetam o custo médio</li></ul></div>
+      <div class="nature-card nature-debit"><h4>TM 5xx → Saídas</h4><ul><li>Reduzem o saldo</li><li>Ex: 501 = saída por venda</li><li>Usam o custo médio para o CMV</li></ul></div>
+    </div>
+    <p>A faixa exata dos TMs é configurável (tabela de tipos de movimento), mas a convenção entrada/saída por faixa é comum. O TM determina o sinal e o tratamento contábil.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> Ao investigar "por que o saldo subiu/desceu", o D3_TM é a primeira pista. Ele diz se foi entrada ou saída e por qual natureza. Conhecer os TMs da empresa é tão importante quanto conhecer os LPs na contabilidade.</div></div>
+
+    <h2>4.4 · Movimentos automáticos vs manuais</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Automáticos</h4><p>Gerados por outros módulos: NF de entrada (compra), NF de saída (venda), produção (requisição/apontamento). A maioria.</p></div>
+      <div class="col-card"><h4>Manuais</h4><p>Ajustes, requisições avulsas, transferências — via rotina de movimentações internas (MATA240).</p></div>
+    </div>
+
+    <h2>4.5 · Transferência entre armazéns</h2>
+    <p>Mover de um armazém para outro gera (conceitualmente) dois efeitos: saída de um local, entrada no outro. O total não muda; a localização sim. É um movimento que confunde quem olha só um armazém e acha que "sumiu" estoque.</p>
+
+    <h2>4.6 · Estorno de movimento</h2>
+    <p>Como em tudo no Protheus, não se apaga movimento — estorna-se. O estorno gera um movimento inverso (D3_ESTORNO marcado) que reverte o saldo e o custo. Preserva a trilha de auditoria. DELETE direto em SD3 = saldo e custo corrompidos.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 04</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · TM</h4></div>
+      <p>Você vê um movimento com D3_TM iniciando em '5'. Provavelmente é entrada ou saída?</p>
+      <details><summary>Ver resposta</summary><p>Provavelmente <strong>saída</strong> (reduz o saldo) — pela convenção comum, TMs da faixa 5xx são saídas, como venda ou requisição. Confirme na tabela de tipos de movimento da empresa, pois é configurável.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Transferência</h4></div>
+      <p>Por que uma transferência entre armazéns pode parecer que "sumiu" estoque?</p>
+      <details><summary>Ver resposta</summary><p>Porque ela reduz o saldo no armazém de origem e aumenta no de destino. Quem olha só o armazém de origem vê o saldo cair e pode achar que sumiu — mas o total da empresa não mudou; o estoque só trocou de lugar.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste os movimentos de um produto no mês, mostrando o TM e a quantidade.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT D3_EMISSAO, D3_TM, D3_DOC, D3_LOCAL,
+       D3_QUANT, D3_CUSTO1
+FROM SD3010
+WHERE D3_FILIAL = '01'
+  AND D3_COD = 'PROD001'
+  AND D3_EMISSAO BETWEEN '20260101' AND '20260131'
+  AND D3_ESTORNO &lt;&gt; 'S'
+  AND D_E_L_E_T_ = ' '
+ORDER BY D3_EMISSAO;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod4">
+    <h2 class="section-title">Quiz · Módulo 04</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod5">Avançar para Módulo 05 →</button>
+  </div>
+</section>
+
+<section id="mod5" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 05 · Custo Médio</div>
+    <h1 class="module-title">Custo médio — o número que define a margem</h1>
+    <p class="module-lede">O custo médio é o valor atribuído a cada unidade em estoque. É a base do CMV e, portanto, da margem e do lucro. Entender como ele é calculado — e como um erro o contamina — é talvez o conhecimento mais valioso deste curso.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>5.1 · O conceito</h2>
+    <p>Quando você compra o mesmo produto em momentos diferentes por preços diferentes, qual o custo de cada unidade em estoque? O custo médio resolve isso: faz a média ponderada das entradas.</p>
+    <div class="equation"><span class="eq-term">Custo Médio</span><span class="eq-op">=</span><span class="eq-term">Valor total em estoque</span><span class="eq-op">÷</span><span class="eq-term">Quantidade em estoque</span></div>
+
+    <h2>5.2 · O cálculo na prática</h2>
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Média ponderada móvel</div>
+      <table class="ledger">
+        <thead><tr><th>Movimento</th><th>Qtd</th><th>Custo unit.</th><th>Saldo qtd</th><th>Saldo valor</th><th>Custo médio</th></tr></thead>
+        <tbody>
+          <tr><td>Entrada 1</td><td>100</td><td>10,00</td><td>100</td><td>1.000,00</td><td>10,00</td></tr>
+          <tr><td>Entrada 2</td><td>100</td><td>12,00</td><td>200</td><td>2.200,00</td><td>11,00</td></tr>
+          <tr><td>Saída</td><td>-50</td><td>(11,00)</td><td>150</td><td>1.650,00</td><td>11,00</td></tr>
+          <tr><td>Entrada 3</td><td>50</td><td>14,00</td><td>200</td><td>2.350,00</td><td>11,75</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">A cada <strong>entrada</strong>, o custo médio recalcula (média ponderada). As <strong>saídas</strong> usam o custo médio vigente (não alteram o custo médio, só reduzem quantidade e valor proporcionalmente). Esse é o método de média ponderada móvel, o mais comum no Protheus.</p>
+    </div>
+
+    <h2>5.3 · Por que entradas mudam o custo e saídas não</h2>
+    <p>A entrada traz um preço novo, que se mistura ao estoque existente — daí recalcula a média. A saída leva embora unidades ao custo médio atual — a média dos que ficam não muda. Esse princípio é a chave para entender o comportamento do custo.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>É por isso que um <strong>preço de entrada errado é catastrófico</strong>: ele entra na média e contamina o custo de todo o saldo. Toda saída posterior sai com custo errado, distorcendo o CMV, a margem e o resultado contábil — até a próxima correção.</div></div>
+
+    <h2>5.4 · Custo online vs recálculo</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Custo online</h4><p>O custo é atualizado a cada movimento, em tempo real. Mais preciso, mais pesado.</p></div>
+      <div class="col-card"><h4>Recálculo (fechamento)</h4><p>Roda-se uma rotina que recalcula o custo de todo o período, reprocessando os movimentos em ordem. Comum no fechamento mensal.</p></div>
+    </div>
+    <p>A rotina de recálculo (MATA330 e correlatas) reprocessa os movimentos em ordem cronológica e recompõe o custo. É o que se roda quando o custo "bagunçou" ou no fechamento.</p>
+
+    <h2>5.5 · Custo médio e a contabilidade</h2>
+    <p>O custo do estoque (SB2) deve bater com o saldo contábil da conta de estoque (CT3). A saída por venda gera o CMV (despesa) usando o custo médio. Divergência entre estoque físico-valorado e contábil é um clássico de conciliação — e quase sempre origem em movimento mal contabilizado ou custo recalculado sem refletir na contabilidade.</p>
+
+    <h2>5.6 · A ordem dos movimentos importa</h2>
+    <p>Como cada entrada recalcula a média, a <strong>ordem</strong> em que os movimentos são processados afeta o resultado. Um movimento lançado com data retroativa, ou fora de ordem, pode mudar o custo médio. Por isso o recálculo reprocessa tudo em ordem cronológica — para garantir consistência.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 05</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Cálculo</h4></div>
+      <p>Estoque: 100 un a R$ 10 (R$ 1.000). Entram 100 un a R$ 20. Qual o novo custo médio?</p>
+      <details><summary>Ver resposta</summary><p>Valor total = 1.000 + 2.000 = 3.000. Quantidade = 200. Custo médio = 3.000 ÷ 200 = <strong>R$ 15,00</strong>. A entrada a R$ 20 puxou a média de 10 para 15.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Saída</h4></div>
+      <p>Com custo médio de R$ 15 e 200 unidades, saem 80. O custo médio muda?</p>
+      <details><summary>Ver resposta</summary><p>Não. As saídas usam o custo médio vigente (R$ 15) para o CMV, mas não alteram a média dos que ficam. Saldo: 120 un, valor 1.800, custo médio ainda R$ 15. Só entradas mudam a média.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Diagnóstico</h4></div>
+      <p>O custo de um produto ficou absurdamente alto após uma entrada. Cite causas e a correção.</p>
+      <details><summary>Ver resposta</summary><p>Causas: preço de entrada digitado errado (ex: valor total no lugar do unitário), unidade de medida trocada (preço por caixa aplicado por unidade), ou nota com valor incorreto. Correção: estornar a entrada errada, dar entrada com o valor correto, e rodar o recálculo de custo (MATA330) para o período, refletindo na contabilidade.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod5">
+    <h2 class="section-title">Quiz · Módulo 05</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod6">Avançar para Módulo 06 →</button>
+  </div>
+</section>
+
+<section id="mod6" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 06 · Inventário</div>
+    <h1 class="module-title">Inventário — confrontando físico e sistema</h1>
+    <p class="module-lede">Por mais controlado que seja o estoque, o saldo do sistema diverge do físico: perdas, furtos, erros de movimento. O inventário é a contagem física que reconcilia a realidade com o sistema.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>6.1 · Por que inventariar</h2>
+    <p>O saldo do sistema é teórico — soma dos movimentos. O físico é a realidade. Divergem por: quebras, perdas, furtos, movimentos não lançados, erros de unidade, devoluções não registradas. O inventário mede e corrige essa diferença.</p>
+
+    <h2>6.2 · O processo de inventário</h2>
+    <ol class="big-steps">
+      <li><strong>Congelamento do saldo</strong><p>Fotografa-se o saldo do sistema no momento da contagem (para comparar depois).</p></li>
+      <li><strong>Contagem física</strong><p>Conta-se o que realmente existe nas prateleiras. Pode haver 1ª, 2ª, 3ª contagem para divergências.</p></li>
+      <li><strong>Comparação</strong><p>Sistema vs físico. Lista-se as diferenças (sobras e faltas).</p></li>
+      <li><strong>Ajuste</strong><p>Gera-se movimentos de ajuste que acertam o saldo do sistema para bater com o físico.</p></li>
+    </ol>
+
+    <h2>6.3 · Tipos de inventário</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Geral</h4><p>Conta todo o estoque de uma vez. Geralmente exige parar operações. Anual, para o balanço.</p></div>
+      <div class="col-card"><h4>Rotativo / cíclico</h4><p>Conta partes do estoque continuamente, em ciclos. Não para a operação. Itens de maior valor/giro são contados mais vezes.</p></div>
+    </div>
+
+    <h2>6.4 · O congelamento</h2>
+    <p>Durante a contagem, o estoque pode continuar se movimentando (se for rotativo). Por isso o sistema "congela" o saldo no instante do inventário — a comparação é contra essa foto, não contra o saldo que segue mudando. Entender o congelamento evita confusão na conciliação.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>No Protheus, o inventário (MATA270 e correlatas) gera os ajustes como movimentos normais de estoque, com TM de ajuste. Isso significa que o ajuste também afeta o custo e a contabilização — sobra/falta de estoque vira ganho/perda contábil.</div></div>
+
+    <h2>6.5 · O impacto contábil do ajuste</h2>
+    <p>Uma falta de estoque (físico menor que o sistema) é uma <strong>perda</strong> — vira despesa. Uma sobra é um <strong>ganho</strong>. Esses ajustes contabilizam, afetando o resultado. Por isso inventário não é só operacional — tem efeito no balanço e na DRE.</p>
+
+    <h2>6.6 · O papel do dev no inventário</h2>
+    <p>Demandas comuns: relatórios de divergência (sistema vs contado), importação de contagens de coletores/planilhas, validações na entrada das contagens, e análises de acuracidade (% de itens que bateram). Conhecer as tabelas de inventário e o fluxo de ajuste é o que permite atender essas demandas.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 06</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Ajuste</h4></div>
+      <p>Sistema diz 500 unidades; a contagem achou 480. O que isso significa e o que gera?</p>
+      <details><summary>Ver resposta</summary><p>Uma <strong>falta</strong> de 20 unidades (perda). Gera um movimento de ajuste que reduz o saldo do sistema de 500 para 480, e contabiliza a perda como despesa, afetando o resultado.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Congelamento</h4></div>
+      <p>Por que o inventário "congela" o saldo no momento da contagem?</p>
+      <details><summary>Ver resposta</summary><p>Porque, num inventário rotativo, o estoque continua se movimentando durante a contagem. A comparação precisa ser contra o saldo daquele instante específico, não contra um saldo que segue mudando — senão a diferença ficaria distorcida por movimentos ocorridos depois da contagem.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Acuracidade</h4></div>
+      <p>Como você calcularia a acuracidade do inventário (% de itens que bateram)?</p>
+      <details><summary>Ver resposta</summary><p>Acuracidade = (itens cujo saldo contado = saldo do sistema) ÷ (total de itens contados) × 100. Numa query, comparar a quantidade contada com a congelada por item, contar quantos bateram exatamente (ou dentro de uma tolerância) e dividir pelo total. É um KPI clássico de gestão de estoque.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod6">
+    <h2 class="section-title">Quiz · Módulo 06</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod7">Avançar para Módulo 07 →</button>
+  </div>
+</section>
+
+<section id="mod7" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 07 · Integrações</div>
+    <h1 class="module-title">Como o estoque se integra</h1>
+    <p class="module-lede">O estoque é movimentado quase sempre por outros módulos: compras dá entrada, faturamento dá saída, produção consome e produz. E cada movimento pode contabilizar. Entender essa teia é o que permite rastrear qualquer alteração de saldo.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>7.1 · Compras → Estoque</h2>
+    <p>A NF de entrada gera movimento de entrada (SD3), aumenta o saldo (SB2) e recalcula o custo médio. É a principal fonte de entradas e de formação do custo.</p>
+
+    <h2>7.2 · Faturamento → Estoque</h2>
+    <p>A NF de saída gera movimento de saída (SD3), reduz o saldo (SB2) e apura o CMV usando o custo médio. É a principal fonte de saídas.</p>
+
+    <h2>7.3 · Produção (SIGAPCP) → Estoque</h2>
+    <p>A produção é dupla: <strong>consome</strong> matéria-prima (saída de MP via requisição) e <strong>produz</strong> produto acabado (entrada de PA via apontamento). O custo do PA é formado pelo custo das MPs consumidas + custos de transformação.</p>
+
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">Compras<br><span>entrada (compra)</span></div>
+      <div class="flow-box flow-mod">Faturamento<br><span>saída (venda)</span></div>
+      <div class="flow-box flow-mod">Produção<br><span>consome MP, gera PA</span></div>
+      <div class="flow-arrow">→ movimentam →</div>
+      <div class="flow-box flow-ctb">SD3 (movimentos) → SB2 (saldo)<br>→ custo médio → contábil (CT2)</div>
+    </div>
+
+    <h2>7.4 · Estoque → Contábil</h2>
+    <p>Movimentos de estoque contabilizam conforme sua natureza:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Movimento</th><th>Efeito contábil</th></tr></thead>
+      <tbody>
+        <tr><td>Entrada por compra</td><td>D Estoque / C Fornecedor (ligado à compra)</td></tr>
+        <tr><td>Saída por venda (CMV)</td><td>D CMV / C Estoque</td></tr>
+        <tr><td>Requisição p/ produção</td><td>D Produção em andamento / C Estoque MP</td></tr>
+        <tr><td>Perda de inventário</td><td>D Perdas / C Estoque</td></tr>
+        <tr><td>Sobra de inventário</td><td>D Estoque / C Outras receitas</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>7.5 · A conciliação estoque × contábil</h2>
+    <p>O valor do estoque (soma de B2_VATU1) deve bater com o saldo da conta de estoque na contabilidade (CT3). Divergências surgem de: movimento que não contabilizou, custo recalculado sem refletir no contábil, ajuste manual numa ponta só. É um dos chamados mais frequentes — e mais educativos.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> Quando o contador diz "o estoque contábil não bate com o físico-valorado", a investigação cruza SB2/SD3 (estoque) com CT2/CT3 (contábil). Dominar as duas pontas é o que resolve.</div></div>
+
+    <h2>7.6 · Rastreando os efeitos de um movimento</h2>
+    <ol class="numbered-list">
+      <li>SD3 — o movimento em si (TM, quantidade, custo, documento).</li>
+      <li>SB2 — o saldo resultante.</li>
+      <li>Documento de origem (NF de entrada/saída, OP de produção).</li>
+      <li>CT2 — o lançamento contábil gerado.</li>
+      <li>SB9 — o saldo na data, se for análise retroativa.</li>
+    </ol>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 07</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Produção</h4></div>
+      <p>Por que a produção gera tanto saída quanto entrada de estoque?</p>
+      <details><summary>Ver resposta</summary><p>Porque consome matéria-prima (saída de MP, via requisição) para fabricar, e gera produto acabado (entrada de PA, via apontamento). O custo do PA produzido vem do custo das MPs consumidas mais os custos de transformação.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Conciliação</h4></div>
+      <p>O valor do estoque (SB2) não bate com a conta de estoque na contabilidade (CT3). Cite causas.</p>
+      <details><summary>Ver resposta</summary><p>Movimento de estoque que não contabilizou; custo médio recalculado sem refletir na contabilidade; ajuste manual feito só numa ponta (estoque ou contábil); lançamento contábil manual na conta de estoque sem movimento correspondente; aglutinação escondendo linhas.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Some o valor total do estoque (físico-valorado) de uma filial.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT SUM(B2_VATU1) AS VALOR_ESTOQUE
+FROM SB2010
+WHERE B2_FILIAL = '01'
+  AND D_E_L_E_T_ = ' ';</code></pre><p>Esse total deveria bater com o saldo da(s) conta(s) de estoque na contabilidade (CT3) na mesma data.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod7">
+    <h2 class="section-title">Quiz · Módulo 07</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod8">Avançar para Módulo 08 →</button>
+  </div>
+</section>
+
+<section id="mod8" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 08 · Customização AdvPL</div>
+    <h1 class="module-title">Customizando o estoque em AdvPL</h1>
+    <p class="module-lede">A parte do dev: pontos de entrada do estoque, geração de movimentos via ExecAuto, e as boas práticas que evitam o pior pesadelo do módulo — corromper saldo e custo, que propaga erro para vendas, compras e contabilidade.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>8.1 · Pontos de entrada principais</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>PE</th><th>Quando dispara</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td>MT240... (MATA240)</td><td>Movimentação interna de estoque</td><td>Validar/alterar movimento</td></tr>
+        <tr><td>MT241... (MATA241)</td><td>Movimento múltiplo</td><td>Regras em lote</td></tr>
+        <tr><td>MT261... (MATA261)</td><td>Transferência entre armazéns</td><td>Regras de transferência</td></tr>
+        <tr><td>MT270... (MATA270)</td><td>Inventário</td><td>Validações na contagem/ajuste</td></tr>
+        <tr><td>MA330... </td><td>Recálculo de custo médio</td><td>Customizar o recálculo</td></tr>
+        <tr><td>MT103... </td><td>Documento de entrada (estoque)</td><td>Regras na entrada</td></tr>
+      </tbody>
+    </table></div>
+    <p>Os nomes exatos variam por versão; o padrão é o código da rotina seguido do momento.</p>
+
+    <h2>8.2 · Gerando movimento de estoque via ExecAuto</h2>
+    <pre><code>#INCLUDE "PROTHEUS.CH"
+
+User Function GeraMovEst()
+    Local aArray := {}
+    Private lMsErroAuto := .F.
+
+    aArray := { ;
+        {"D3_TM",      "499",     Nil}, ;   // tipo de movimento (ajuste)
+        {"D3_COD",     "PROD001", Nil}, ;
+        {"D3_UM",      "UN",      Nil}, ;
+        {"D3_QUANT",   10,        Nil}, ;
+        {"D3_LOCAL",   "01",      Nil}, ;
+        {"D3_CF",      "RE1",     Nil}, ;
+        {"D3_EMISSAO", dDataBase, Nil}  ;
+    }
+
+    MSExecAuto({|x,y| MATA240(x,y)}, aArray, 3)  // 3 = inclusão
+
+    If lMsErroAuto
+        MostraErro()
+    EndIf
+Return</code></pre>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>O TM (D3_TM) define se é entrada ou saída e o tratamento contábil/custo. Escolher o TM errado num movimento custom gera saldo e custo errados. Valide o TM e sempre cheque <code>lMsErroAuto</code>.</div></div>
+
+    <h2>8.3 · O cuidado supremo: custo e saldo</h2>
+    <p>Estoque é o módulo onde DELETE/UPDATE direto causa mais estrago, porque o erro propaga:</p>
+    <ul class="bullet-list">
+      <li>Saldo errado → faturamento bloqueia ou vende a descoberto.</li>
+      <li>Custo errado → CMV errado → margem e resultado errados.</li>
+      <li>Estoque contábil divergente → conciliação quebrada → SPED inconsistente.</li>
+    </ul>
+    <p>Um único UPDATE em SB2 pode gerar dias de trabalho de conciliação. <strong>Sempre</strong> use movimentos via rotina/ExecAuto.</p>
+
+    <h2>8.4 · Boas práticas</h2>
+    <ol class="numbered-list">
+      <li><strong>Nunca</strong> INSERT/UPDATE/DELETE direto em SB2/SD3/SB9. Use ExecAuto (MATA240/261) ou estorno.</li>
+      <li>Ao criar movimento custom, valide o TM — ele comanda sinal, custo e contábil.</li>
+      <li>Lembre da unidade de medida: quantidade na UM errada distorce saldo e custo.</li>
+      <li>Após correções de custo, rode o recálculo (MATA330) e confira a contabilização.</li>
+      <li>Cuidado com data retroativa — movimento fora de ordem altera o custo médio do período.</li>
+      <li>Trate <code>lMsErroAuto</code> sempre.</li>
+    </ol>
+
+    <h2>8.5 · Sinais de problema</h2>
+    <div class="warning-grid">
+      <div class="warn-card"><h4>Saldo SB2 ≠ soma de SD3</h4><p>DELETE/UPDATE direto ou transação interrompida. Solução: rodar recálculo, nunca mexer via SQL.</p></div>
+      <div class="warn-card"><h4>Custo médio absurdo</h4><p>Preço/unidade de entrada errados. Solução: estornar entrada, corrigir, recalcular custo.</p></div>
+      <div class="warn-card"><h4>Estoque negativo inesperado</h4><p>Saída sem saldo (config permite negativo) ou movimento fora de ordem. Solução: revisar parâmetros e a sequência de movimentos.</p></div>
+      <div class="warn-card"><h4>Estoque contábil divergente</h4><p>Movimento sem contabilização ou custo recalculado sem refletir. Solução: conciliar SD3×CT2 e reprocessar.</p></div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 08</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 1 · ExecAuto</h4></div>
+      <p>Qual rotina se usa no ExecAuto para gerar uma movimentação interna de estoque?</p>
+      <details><summary>Ver resposta</summary><p>MATA240 (movimentação interna). Ela gera o movimento em SD3, atualiza o saldo SB2, afeta o custo (conforme o TM) e contabiliza. Sempre com <code>lMsErroAuto</code> tratado e o TM correto.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 2 · Análise crítica</h4></div>
+      <p>Um colega "corrige" o saldo fazendo UPDATE em B2_QATU. Por que é o pior tipo de gambiarra no estoque?</p>
+      <details><summary>Ver resposta</summary><p>Porque o erro propaga em cascata: o saldo passa a não corresponder à soma dos movimentos (SD3); o custo (B2_VATU1) fica incoerente; o faturamento pode bloquear ou vender a descoberto; o estoque contábil deixa de bater; e o próximo recálculo reverte a "correção". Um UPDATE gera dias de conciliação. O certo é um movimento de ajuste pela rotina.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">desafio</span><h4>Ex 3 · Caso real</h4></div>
+      <p>A empresa quer impedir saída de estoque que deixe o saldo negativo para produtos do tipo PA, mas permitir para MP. Como implementar?</p>
+      <details><summary>Ver resposta</summary><p>Num ponto de entrada de validação do movimento de saída (ex: MT240 antes de gravar), verificar o tipo do produto (SB1->B1_TIPO). Se for PA e o saldo disponível (B2_QATU − B2_QEMP) ficar negativo após o movimento, bloquear com mensagem. Para MP, permitir. Parametrizar os tipos afetados (não hardcode) e considerar o comportamento do parâmetro global de estoque negativo para não conflitar.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod8">
+    <h2 class="section-title">Quiz · Módulo 08</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para concluir o curso.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="cert">Ver certificado →</button>
+  </div>
+</section>
+
+<section id="cert" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Conclusão</div>
+    <h1 class="module-title">Você chegou ao final do curso.</h1>
+    <p class="module-lede">Você agora domina o controle de estoque e custos do Protheus: saldos, movimentos, custo médio, armazéns, inventário, e como customizar respeitando a integração com compras, faturamento e contábil.</p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <div class="cert-border">
+      <div class="cert-inner">
+        <div class="cert-tag">Certificado de Conclusão</div>
+        <h2 class="cert-title">Estoque e Custos<br>SIGAEST<br>para devs AdvPL</h2>
+        <div class="cert-name-label">Concedido a</div>
+        <div class="cert-name" id="certName">_______________________________</div>
+        <button class="cert-edit" onclick="editCertName()">editar nome</button>
+        <div class="cert-modules">
+          <div class="cert-mod" data-mod="mod1">01 Fundamentos</div>
+          <div class="cert-mod" data-mod="mod2">02 Produtos (SB1)</div>
+          <div class="cert-mod" data-mod="mod3">03 Saldos (SB2)</div>
+          <div class="cert-mod" data-mod="mod4">04 Movimentos (SD3)</div>
+          <div class="cert-mod" data-mod="mod5">05 Custo Médio</div>
+          <div class="cert-mod" data-mod="mod6">06 Inventário</div>
+          <div class="cert-mod" data-mod="mod7">07 Integrações</div>
+          <div class="cert-mod" data-mod="mod8">08 Customização</div>
+        </div>
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">curso interno · 8 módulos · ~12 semanas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h2 class="section-title">Próximos passos</h2>
+    <p>Este curso é a base. A partir daqui, recomendo:</p>
+    <ul class="bullet-list">
+      <li>Mapear todos os tipos de movimento (TM) usados na empresa e o efeito de cada um no saldo.</li>
+      <li>Acompanhar um recálculo de custo médio mensal e entender cada etapa.</li>
+      <li>Ler os pontos de entrada ativos em MATA240/MATA261.</li>
+      <li>Estudar o controle por lote, localização e número de série (se a empresa usa).</li>
+      <li>Aprofundar em WMS e em integração com produção (SIGAPCP).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

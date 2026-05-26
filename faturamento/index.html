@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faturamento (SIGAFAT) para Devs AdvPL · Curso Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<style></style>
+</head>
+<body data-course-id="faturamento">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">⇲</div>
+      <div class="brand-text">
+        <span class="brand-title">Faturamento</span>
+        <span class="brand-sub">SIGAFAT · devs AdvPL</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher menu">‹</button>
+  </div>
+
+  <div class="progress-overview">
+    <div class="progress-label"><span>Seu progresso</span><span id="progressPercent">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="reset-btn" id="resetProgress" title="Reiniciar progresso">↻ reiniciar</button>
+  </div>
+
+  <nav class="module-nav">
+    <a href="#inicio" class="module-link active" data-module="inicio">
+      <span class="m-num">00</span>
+      <span class="m-info"><span class="m-title">Início</span><span class="m-sub">Bem-vindo ao curso</span></span>
+    </a>
+    <a href="#mod1" class="module-link" data-module="mod1">
+      <span class="m-num">01</span>
+      <span class="m-info"><span class="m-title">Fundamentos</span><span class="m-sub">O ciclo de vendas</span></span>
+    </a>
+    <a href="#mod2" class="module-link" data-module="mod2">
+      <span class="m-num">02</span>
+      <span class="m-info"><span class="m-title">Pedido de Venda</span><span class="m-sub">SC5 e SC6</span></span>
+    </a>
+    <a href="#mod3" class="module-link" data-module="mod3">
+      <span class="m-num">03</span>
+      <span class="m-info"><span class="m-title">Liberação</span><span class="m-sub">Crédito e estoque</span></span>
+    </a>
+    <a href="#mod4" class="module-link" data-module="mod4">
+      <span class="m-num">04</span>
+      <span class="m-info"><span class="m-title">Nota Fiscal</span><span class="m-sub">SF2 e SD2</span></span>
+    </a>
+    <a href="#mod5" class="module-link" data-module="mod5">
+      <span class="m-num">05</span>
+      <span class="m-info"><span class="m-title">Impostos e TES</span><span class="m-sub">O cérebro fiscal</span></span>
+    </a>
+    <a href="#mod6" class="module-link" data-module="mod6">
+      <span class="m-num">06</span>
+      <span class="m-info"><span class="m-title">NF-e e SPED</span><span class="m-sub">SEFAZ e fiscal</span></span>
+    </a>
+    <a href="#mod7" class="module-link" data-module="mod7">
+      <span class="m-num">07</span>
+      <span class="m-info"><span class="m-title">Integrações</span><span class="m-sub">EST, FIN, CTB</span></span>
+    </a>
+    <a href="#mod8" class="module-link" data-module="mod8">
+      <span class="m-num">08</span>
+      <span class="m-info"><span class="m-title">Customização</span><span class="m-sub">PEs e ExecAuto</span></span>
+    </a>
+    <a href="#cert" class="module-link" data-module="cert">
+      <span class="m-num">✓</span>
+      <span class="m-info"><span class="m-title">Certificado</span><span class="m-sub">Conclusão</span></span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span><a href="../index.html" style="color:inherit;text-decoration:underline;">‹ todos os cursos</a> · ~12 semanas</span>
+  </div>
+</aside>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+
+<main class="content">
+
+<section id="inicio" class="module module-active">
+  <div class="hero">
+    <div class="hero-tag">curso · 8 módulos · ~12 semanas</div>
+    <h1 class="hero-title">Do <em>pedido de venda</em> à nota fiscal, sem mistério.</h1>
+    <p class="hero-lede">O SIGAFAT transforma vendas em documentos fiscais válidos. Este curso ensina o dev AdvPL a dominar SC5, SC6, SF2, SD2, o cálculo de impostos via TES, e os pontos de entrada do ciclo de faturamento.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">módulos progressivos</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">exercícios práticos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">quizzes de fixação</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">consulta vitalícia</div></div>
+    </div>
+
+    <button class="cta-primary" onclick="navigateTo('mod1')">Começar o módulo 01 →</button>
+  </div>
+
+  <div class="syllabus">
+    <h2 class="section-title">Como o curso evolui</h2>
+    <p class="section-lede">Cada módulo desbloqueia conceitos do anterior. Você só avança quando passa no quiz (acerto mínimo de 70%). A linha do tempo abaixo é o caminho recomendado.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-week">sem 01</div>
+        <div class="t-card">
+          <h3>Fundamentos do Faturamento</h3>
+          <p>O ciclo de vendas, o papel do módulo, e as tabelas-chave (SC5, SC6, SF2, SD2, SA1, SB1).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 02–03</div>
+        <div class="t-card">
+          <h3>Pedido de Venda (SC5/SC6)</h3>
+          <p>O documento que inicia tudo. Cabeçalho e itens, tipos de pedido, TES no item, tabela de preços, bloqueios.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 04</div>
+        <div class="t-card">
+          <h3>Liberação de crédito e estoque</h3>
+          <p>Liberação de crédito do cliente e empenho de estoque, liberação parcial, e o fluxo até estar pronto para faturar.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 05–06</div>
+        <div class="t-card">
+          <h3>Nota Fiscal de Saída (SF2/SD2)</h3>
+          <p>A emissão da NF, numeração, séries, e como a nota baixa o pedido e movimenta o estoque.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 07</div>
+        <div class="t-card">
+          <h3>Impostos e a TES</h3>
+          <p>ICMS, IPI, PIS/COFINS, ICMS-ST, DIFAL. Como a TES e o CFOP comandam o cálculo fiscal na saída.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 08</div>
+        <div class="t-card">
+          <h3>NF-e e SPED</h3>
+          <p>Transmissão da nota eletrônica, status SEFAZ, cancelamento, carta de correção, e a obrigação fiscal.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 09–10</div>
+        <div class="t-card">
+          <h3>Integrações</h3>
+          <p>Como faturamento alimenta estoque (baixa, CMV), financeiro (SE1) e contábil (LPs de venda).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-week">sem 11–12</div>
+        <div class="t-card">
+          <h3>Customização AdvPL</h3>
+          <p>Pontos de entrada do pedido e da nota, ExecAuto de MATA410/MATA460, e boas práticas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-to">
+    <h2 class="section-title">Como usar este site</h2>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">1</div><h4>Leia o módulo</h4><p>Cada módulo combina teoria funcional com a prática no Protheus. Vá no seu ritmo.</p></div>
+      <div class="how-card"><div class="how-num">2</div><h4>Faça os exercícios</h4><p>Exercícios resolvidos e propostos. Tente antes de ver a resposta.</p></div>
+      <div class="how-card"><div class="how-num">3</div><h4>Passe no quiz</h4><p>Ao final, um quiz. 70% libera o próximo módulo. Progresso salvo no navegador.</p></div>
+      <div class="how-card"><div class="how-num">4</div><h4>Conclua e revise</h4><p>Ao final, certificado interno e consulta vitalícia como referência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mod1" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 01 · Fundamentos</div>
+    <h1 class="module-title">O que o módulo de faturamento resolve</h1>
+    <p class="module-lede">Faturamento é onde a venda vira documento fiscal e dinheiro a receber. É um módulo que conversa intensamente com fiscal, estoque e financeiro — e errar aqui tem consequências legais.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>1.1 · O ciclo de vendas</h2>
+    <p>O fluxo típico de saída de mercadoria tem etapas claras:</p>
+    <ol class="big-steps">
+      <li><strong>Pedido de Venda (SC5/SC6)</strong><p>O cliente compra; formaliza-se o pedido com itens, preços, condições.</p></li>
+      <li><strong>Liberação</strong><p>Verifica crédito do cliente e disponibilidade de estoque. Libera para faturar.</p></li>
+      <li><strong>Faturamento → NF de Saída (SF2/SD2)</strong><p>Emite-se a nota fiscal; calcula impostos; baixa estoque.</p></li>
+      <li><strong>Transmissão NF-e</strong><p>Envia à SEFAZ; recebe autorização (ou rejeição).</p></li>
+      <li><strong>Recebimento → Contas a Receber (SE1)</strong><p>Gera o título; o cliente pagará no vencimento.</p></li>
+    </ol>
+
+    <h2>1.2 · As tabelas-chave</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Tabela</th><th>Conteúdo</th><th>Sigla mental</th></tr></thead>
+      <tbody>
+        <tr><td>SC5</td><td>Pedido de venda (cabeçalho)</td><td>"o pedido"</td></tr>
+        <tr><td>SC6</td><td>Pedido de venda (itens)</td><td>"itens do pedido"</td></tr>
+        <tr><td>SF2</td><td>NF de saída (cabeçalho)</td><td>"a nota"</td></tr>
+        <tr><td>SD2</td><td>NF de saída (itens)</td><td>"itens da nota"</td></tr>
+        <tr><td>SA1</td><td>Clientes</td><td>"para quem"</td></tr>
+        <tr><td>SB1</td><td>Produtos</td><td>"o quê"</td></tr>
+        <tr><td>SF4</td><td>TES (tipo entrada/saída)</td><td>"regra fiscal"</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1.3 · Por que faturamento é tão sensível</h2>
+    <p>A nota fiscal é um documento legal. Erro de imposto vira passivo fiscal; nota emitida não pode simplesmente sumir (cancela-se com regras); numeração tem que ser sequencial. O dev precisa de cuidado redobrado — diferente de um cadastro qualquer, aqui há a SEFAZ observando.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Uma NF-e autorizada pela SEFAZ <strong>não</strong> pode ser deletada via SQL. Ela existe no mundo fiscal. O processo correto é cancelamento (dentro do prazo legal) ou nota de devolução/ajuste. DELETE direto = inconsistência fiscal grave.</div></div>
+
+    <h2>1.4 · Pedido vs Nota</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Pedido de Venda</h4><p>Intenção comercial. Pode ser alterado, cancelado, liberado parcialmente. Ainda não é fiscal.</p></div>
+      <div class="col-card"><h4>Nota Fiscal</h4><p>Documento fiscal e legal. Movimenta estoque, calcula impostos, gera financeiro. Imutável após autorizada.</p></div>
+    </div>
+
+    <h2>1.5 · O conceito de saldo do pedido</h2>
+    <p>Como em compras, o pedido de venda tem saldo: quanto já foi faturado vs quanto falta. Um pedido de 100 pode virar várias notas parciais. O campo de quantidade liberada/faturada controla isso (C6_QTDVEN, C6_QTDEMP, C6_QTDENT).</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 01</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Diferença</h4></div>
+      <p>Qual a diferença fundamental entre um pedido de venda e uma nota fiscal?</p>
+      <details><summary>Ver resposta</summary><p>O pedido é intenção comercial — alterável, sem efeito fiscal. A nota é documento legal — movimenta estoque, calcula impostos, gera título financeiro, e é imutável após autorizada pela SEFAZ.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Sensibilidade</h4></div>
+      <p>Por que não se pode deletar uma NF-e autorizada via SQL?</p>
+      <details><summary>Ver resposta</summary><p>Porque ela existe no mundo fiscal — foi autorizada pela SEFAZ, consta no SPED, gerou obrigações. DELETE local não a remove da SEFAZ e cria inconsistência fiscal. O correto é cancelar (dentro do prazo) ou emitir devolução/ajuste.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste pedidos de venda em aberto (não totalmente faturados) da filial 01.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C5_NUM, C5_CLIENTE, C5_EMISSAO, C5_NOTA
+FROM SC5010
+WHERE C5_FILIAL = '01'
+  AND (C5_NOTA = '' OR C5_NOTA IS NULL)
+  AND D_E_L_E_T_ = ' '
+ORDER BY C5_EMISSAO;</code></pre><p>C5_NOTA preenchido indica que o pedido já gerou nota.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod1">
+    <h2 class="section-title">Quiz · Módulo 01</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod2">Avançar para Módulo 02 →</button>
+  </div>
+</section>
+
+<section id="mod2" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 02 · Pedido de Venda</div>
+    <h1 class="module-title">Pedido de Venda — SC5 e SC6</h1>
+    <p class="module-lede">O pedido de venda é o ponto de partida do faturamento. SC5 guarda o cabeçalho (cliente, condições) e SC6 os itens (produtos, quantidades, preços). Dominar essa dupla é o primeiro passo prático.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>2.1 · Cabeçalho (SC5)</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>C5_NUM</td><td>Número do pedido</td></tr>
+        <tr><td>C5_CLIENTE / C5_LOJACLI</td><td>Cliente</td></tr>
+        <tr><td>C5_CONDPAG</td><td>Condição de pagamento</td></tr>
+        <tr><td>C5_TIPO</td><td>Tipo do pedido (Normal, Devolução, etc.)</td></tr>
+        <tr><td>C5_TABELA</td><td>Tabela de preços</td></tr>
+        <tr><td>C5_VEND1</td><td>Vendedor</td></tr>
+        <tr><td>C5_NOTA / C5_SERIE</td><td>Nota gerada (preenche ao faturar)</td></tr>
+        <tr><td>C5_LIBEROK</td><td>Liberação completa?</td></tr>
+        <tr><td>C5_BLQ</td><td>Bloqueio</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2.2 · Itens (SC6)</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>C6_ITEM</td><td>Item do pedido</td></tr>
+        <tr><td>C6_PRODUTO</td><td>Produto</td></tr>
+        <tr><td>C6_QTDVEN</td><td>Quantidade vendida (pedida)</td></tr>
+        <tr><td>C6_PRCVEN</td><td>Preço de venda unitário</td></tr>
+        <tr><td>C6_VALOR</td><td>Valor total do item</td></tr>
+        <tr><td>C6_TES</td><td>TES — regra fiscal do item</td></tr>
+        <tr><td>C6_LOCAL</td><td>Armazém de saída</td></tr>
+        <tr><td>C6_QTDEMP</td><td>Quantidade empenhada (reservada)</td></tr>
+        <tr><td>C6_QTDENT</td><td>Quantidade já faturada</td></tr>
+        <tr><td>C6_BLQ</td><td>Bloqueio do item</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2.3 · A TES no item</h2>
+    <p>Cada item carrega uma TES (C6_TES) que define seu comportamento fiscal: quais impostos calcular, qual CFOP, se baixa estoque, se gera financeiro. A TES é tão central que tem um módulo só para ela mais adiante. Por ora: <strong>TES errada = imposto errado</strong>.</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div><strong>Para o dev:</strong> A TES é frequentemente determinada automaticamente por regras (tipo de cliente, produto, operação). Customizações de "amarração de TES" são muito comuns. Entender de onde vem a TES de cada item é vital.</div></div>
+
+    <h2>2.4 · Tipos de pedido</h2>
+    <p>O C5_TIPO define a operação: Normal (venda comum), Devolução (cliente devolve), Beneficiamento, Complemento, Transferência. Cada tipo tem comportamento fiscal e de estoque diferente.</p>
+
+    <h2>2.5 · Tabela de preços</h2>
+    <p>O preço de venda pode vir de uma tabela de preços (DA0/DA1), com regras por cliente, quantidade, período. O Protheus busca o preço conforme a tabela amarrada ao pedido. Descontos e promoções entram aqui.</p>
+
+    <h2>2.6 · Bloqueios</h2>
+    <p>Um pedido pode nascer bloqueado: por crédito (cliente sem limite), por estoque (sem saldo), por regra de negócio. Os campos de bloqueio (C5_BLQ, C6_BLQ) impedem o faturamento até a liberação. É o assunto do próximo módulo.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 02</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Estrutura</h4></div>
+      <p>Um pedido com 3 produtos diferentes terá quantos registros em SC5 e em SC6?</p>
+      <details><summary>Ver resposta</summary><p>1 registro em SC5 (o cabeçalho) e 3 registros em SC6 (um por item/produto).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · TES</h4></div>
+      <p>Por que a TES (C6_TES) é o campo mais sensível de um item de pedido?</p>
+      <details><summary>Ver resposta</summary><p>Porque define todo o comportamento fiscal e operacional: quais impostos calcular, qual CFOP, se baixa estoque, se gera financeiro. TES errada gera nota com imposto incorreto — passivo fiscal — e pode não baixar estoque ou não gerar título.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste os itens de um pedido específico com saldo a faturar.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT C6_ITEM, C6_PRODUTO, C6_QTDVEN, C6_QTDENT,
+       (C6_QTDVEN - C6_QTDENT) AS SALDO
+FROM SC6010
+WHERE C6_FILIAL = '01'
+  AND C6_NUM = '000001'
+  AND C6_QTDVEN &gt; C6_QTDENT
+  AND D_E_L_E_T_ = ' ';</code></pre><p>C6_QTDENT = quantidade já faturada.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod2">
+    <h2 class="section-title">Quiz · Módulo 02</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod3">Avançar para Módulo 03 →</button>
+  </div>
+</section>
+
+<section id="mod3" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 03 · Liberação</div>
+    <h1 class="module-title">Liberação de crédito e estoque</h1>
+    <p class="module-lede">Antes de faturar, o pedido precisa passar por duas portas: o cliente tem crédito? Há estoque disponível? A liberação é onde se decide se a venda pode virar nota.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>3.1 · As duas liberações</h2>
+    <div class="two-col">
+      <div class="col-card"><h4>Liberação de Crédito</h4><p>O cliente tem limite disponível? Considera o limite cadastrado, títulos em aberto, e títulos vencidos. Cliente estourado ou inadimplente fica bloqueado.</p></div>
+      <div class="col-card"><h4>Liberação de Estoque</h4><p>Há saldo disponível do produto no armazém? Considera o saldo físico menos o empenhado (reservado para outros pedidos).</p></div>
+    </div>
+
+    <h2>3.2 · Crédito do cliente</h2>
+    <p>O limite de crédito vive no cadastro do cliente (A1_LC). Na liberação, o sistema compara o limite com a exposição atual:</p>
+    <div class="equation"><span class="eq-term">Disponível</span><span class="eq-op">=</span><span class="eq-term">Limite</span><span class="eq-op">−</span><span class="eq-term">Títulos em aberto</span><span class="eq-op">−</span><span class="eq-term">Pedidos pendentes</span></div>
+    <p>Se o pedido excede o disponível, fica bloqueado por crédito (C5_BLQ). Um analista pode liberar manualmente (com alçada) ou o cliente precisa quitar pendências.</p>
+
+    <h2>3.3 · Empenho de estoque</h2>
+    <p>Quando um pedido é liberado para estoque, o sistema <strong>empenha</strong> (reserva) a quantidade — campo C6_QTDEMP e o saldo empenhado em SB2. Isso impede que o mesmo estoque seja prometido a dois pedidos. O empenho é "baixado" quando a nota é emitida (vira saída real).</p>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>Saldo disponível = saldo físico (B2_QATU) − empenhado (B2_QEMP) − outras reservas. É comum o chamado "tenho o produto no estoque mas o sistema não deixa faturar" — quase sempre é empenho de outro pedido consumindo o saldo disponível.</div></div>
+
+    <h2>3.4 · Liberação parcial</h2>
+    <p>Nem sempre se libera tudo. Pode-se liberar parte dos itens (os que têm estoque) e deixar o resto pendente. Isso gera faturamento parcial — uma nota agora, outra quando o resto chegar. O saldo do pedido controla.</p>
+
+    <h2>3.5 · A rotina de liberação</h2>
+    <p>A liberação de pedidos (MATA440 e correlatas) mostra os pedidos pendentes e permite liberar crédito e/ou estoque. Bloqueios e regras de alçada são muito customizados aqui — workflow de aprovação de crédito, por exemplo.</p>
+
+    <h2>3.6 · Reserva vs empenho</h2>
+    <p>Há diferença entre <em>reserva</em> (garantir produto para um cliente/pedido específico, às vezes antes da liberação) e <em>empenho</em> (a separação efetiva ao liberar). Em ambientes com WMS, há ainda separação física e conferência. Conhecer essas camadas evita confusão.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 03</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Crédito</h4></div>
+      <p>Cliente com limite de R$ 50k, R$ 30k em títulos abertos. Pode faturar um pedido de R$ 25k?</p>
+      <details><summary>Ver resposta</summary><p>Disponível = 50k − 30k = R$ 20k. O pedido de R$ 25k excede em R$ 5k. Fica <strong>bloqueado por crédito</strong> — precisa de liberação manual com alçada ou o cliente quita parte das pendências.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · "Tenho estoque mas não fatura"</h4></div>
+      <p>O usuário diz que há 100 unidades no estoque mas o sistema não libera o pedido de 30. Qual a causa provável?</p>
+      <details><summary>Ver resposta</summary><p>Empenho: das 100 físicas, parte (ou todas) já está empenhada para outros pedidos. O saldo disponível (físico − empenhado) é menor que 30. Verificar B2_QEMP e os pedidos que consomem o saldo.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Mostre saldo físico, empenhado e disponível de um produto.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT B2_COD, B2_LOCAL, B2_QATU,
+       B2_QEMP, (B2_QATU - B2_QEMP) AS DISPONIVEL
+FROM SB2010
+WHERE B2_FILIAL = '01'
+  AND B2_COD = 'PROD001'
+  AND D_E_L_E_T_ = ' ';</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod3">
+    <h2 class="section-title">Quiz · Módulo 03</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod4">Avançar para Módulo 04 →</button>
+  </div>
+</section>
+
+<section id="mod4" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 04 · Nota Fiscal de Saída</div>
+    <h1 class="module-title">Nota Fiscal de Saída — SF2 e SD2</h1>
+    <p class="module-lede">O momento central: o pedido vira nota fiscal. SF2 é o cabeçalho, SD2 são os itens. A emissão movimenta estoque, calcula impostos e prepara o financeiro — tudo numa transação.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>4.1 · Cabeçalho (SF2)</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>F2_DOC</td><td>Número da nota</td></tr>
+        <tr><td>F2_SERIE</td><td>Série</td></tr>
+        <tr><td>F2_CLIENTE / F2_LOJA</td><td>Cliente</td></tr>
+        <tr><td>F2_EMISSAO</td><td>Data de emissão</td></tr>
+        <tr><td>F2_VALMERC</td><td>Valor das mercadorias</td></tr>
+        <tr><td>F2_VALICM</td><td>Valor do ICMS</td></tr>
+        <tr><td>F2_VALBRUT</td><td>Valor total da nota</td></tr>
+        <tr><td>F2_COND</td><td>Condição de pagamento</td></tr>
+        <tr><td>F2_CHVNFE</td><td>Chave de acesso da NF-e</td></tr>
+        <tr><td>F2_STATUS</td><td>Status SEFAZ</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4.2 · Itens (SD2)</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Campo</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>D2_ITEM</td><td>Item da nota</td></tr>
+        <tr><td>D2_COD</td><td>Produto</td></tr>
+        <tr><td>D2_QUANT</td><td>Quantidade</td></tr>
+        <tr><td>D2_PRCVEN</td><td>Preço de venda</td></tr>
+        <tr><td>D2_TOTAL</td><td>Total do item</td></tr>
+        <tr><td>D2_TES / D2_CF</td><td>TES e CFOP aplicados</td></tr>
+        <tr><td>D2_LOCAL</td><td>Armazém de saída</td></tr>
+        <tr><td>D2_CUSTO1</td><td>Custo (para apurar CMV)</td></tr>
+        <tr><td>D2_PEDIDO / D2_ITEMPV</td><td>Pedido de origem</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4.3 · O que acontece na emissão</h2>
+    <ol class="numbered-list">
+      <li>Cria-se a nota (SF2) e seus itens (SD2), copiando do pedido.</li>
+      <li>Calculam-se os impostos conforme a TES de cada item.</li>
+      <li>Baixa-se o estoque: gera movimento (SD3), reduz saldo (SB2), apura o CMV.</li>
+      <li>Atualiza o pedido: C6_QTDENT recebe a quantidade faturada.</li>
+      <li>Gera o título a receber (SE1) conforme a condição de pagamento.</li>
+      <li>Contabiliza (LPs de venda: 580, 582...).</li>
+      <li>Prepara para transmissão à SEFAZ (NF-e).</li>
+    </ol>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Tudo isso acontece sob uma transação. Se algo falha (estoque insuficiente, TES inválida, erro de imposto), a nota não é gerada. Por isso liberação correta é pré-requisito — você não quer descobrir falta de estoque no meio da emissão.</div></div>
+
+    <h2>4.4 · Numeração e séries</h2>
+    <p>A nota fiscal tem numeração sequencial por série, controlada por parâmetros e pela tabela de numeração. A série separa diferentes pontos de emissão ou tipos de operação. Furos ou duplicidade na numeração são problema fiscal — por isso nunca se mexe nisso na mão.</p>
+
+    <h2>4.5 · O CMV — Custo da Mercadoria Vendida</h2>
+    <p>Ao baixar o estoque, registra-se o custo do que saiu (D2_CUSTO1, vindo do custo médio em SB2). Esse é o CMV — base do lucro bruto. É a ponte entre faturamento e o resultado contábil: receita (venda) menos CMV = margem.</p>
+
+    <h2>4.6 · Faturamento direto vs via pedido</h2>
+    <p>A maioria das notas nasce de pedidos liberados. Mas há notas avulsas, complementares, de devolução, de transferência. Cada uma com sua TES e finalidade. O dev deve reconhecer a origem pela TES e pelo tipo.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 04</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Cadeia</h4></div>
+      <p>Ao emitir uma NF de venda, cite 4 efeitos imediatos no sistema.</p>
+      <details><summary>Ver resposta</summary><p>Cria nota (SF2/SD2); baixa estoque (SD3/SB2) e apura CMV; atualiza o pedido (C6_QTDENT); gera título a receber (SE1); contabiliza (LPs de venda). E prepara a NF-e para transmissão.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · CMV</h4></div>
+      <p>O que é o CMV e por que ele é registrado no item da nota (D2_CUSTO1)?</p>
+      <details><summary>Ver resposta</summary><p>CMV = Custo da Mercadoria Vendida. É o custo do produto que saiu, capturado do custo médio no momento da venda. Registrá-lo na nota permite apurar a margem (receita − CMV) e alimentar a contabilização do resultado.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Some o valor de mercadorias e o ICMS das notas emitidas no mês 01/2026.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT COUNT(*) AS QTD_NOTAS,
+       SUM(F2_VALMERC) AS TOT_MERC,
+       SUM(F2_VALICM) AS TOT_ICMS
+FROM SF2010
+WHERE F2_FILIAL = '01'
+  AND F2_EMISSAO BETWEEN '20260101' AND '20260131'
+  AND D_E_L_E_T_ = ' ';</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod4">
+    <h2 class="section-title">Quiz · Módulo 04</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod5">Avançar para Módulo 05 →</button>
+  </div>
+</section>
+
+<section id="mod5" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 05 · Impostos</div>
+    <h1 class="module-title">Impostos e a TES — o cérebro fiscal</h1>
+    <p class="module-lede">A TES (Tipo de Entrada e Saída) é o que comanda o cálculo fiscal de cada item. Entender a TES é entender por que a nota saiu com aquele imposto, aquele CFOP, aquele comportamento. É o assunto que mais gera chamados.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>5.1 · O que é a TES (SF4)</h2>
+    <p>A TES é um cadastro (tabela SF4) que define o comportamento fiscal e operacional de um movimento. Cada item de nota tem uma TES. Ela responde:</p>
+    <ul class="bullet-list">
+      <li>Calcula ICMS? IPI? PIS/COFINS? ICMS-ST?</li>
+      <li>Qual CFOP usar?</li>
+      <li>Atualiza estoque (entrada/saída)?</li>
+      <li>Gera título financeiro?</li>
+      <li>Gera crédito ou débito de imposto?</li>
+      <li>É operação que conta como faturamento?</li>
+    </ul>
+    <div class="callout callout-info"><div class="callout-icon">i</div><div>Pense na TES como um conjunto de "interruptores" que ligam/desligam comportamentos. Duas TES de saída podem diferir só em um interruptor (ex: uma gera financeiro, outra não — como numa remessa em consignação).</div></div>
+
+    <h2>5.2 · Os principais impostos na saída</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>Imposto</th><th>O que é</th></tr></thead>
+      <tbody>
+        <tr><td>ICMS</td><td>Imposto estadual sobre circulação de mercadorias. Alíquota varia por UF e operação.</td></tr>
+        <tr><td>IPI</td><td>Imposto federal sobre produtos industrializados.</td></tr>
+        <tr><td>PIS / COFINS</td><td>Contribuições federais sobre faturamento.</td></tr>
+        <tr><td>ICMS-ST</td><td>Substituição tributária — o imposto da cadeia toda é recolhido antecipadamente.</td></tr>
+        <tr><td>DIFAL</td><td>Diferencial de alíquota — venda interestadual a consumidor final.</td></tr>
+        <tr><td>ISS</td><td>Imposto municipal sobre serviços.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>5.3 · O CFOP</h2>
+    <p>O CFOP (Código Fiscal de Operações e Prestações) classifica a natureza da operação: venda dentro do estado (5102), venda para outro estado (6102), devolução, transferência, remessa. O primeiro dígito indica entrada/saída e o destino (5=saída interna, 6=saída interestadual, 7=exterior). A TES amarra o CFOP correto.</p>
+
+    <h2>5.4 · ICMS-ST — a fera</h2>
+    <p>Na substituição tributária, o primeiro da cadeia recolhe o ICMS que seria devido por todos os elos seguintes, calculado sobre um preço presumido (MVA — Margem de Valor Agregado). É o cálculo que mais gera erro e chamado, porque depende de MVA por produto, por UF de destino, e de regras que mudam com frequência.</p>
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Lógica simplificada do ICMS-ST</div>
+      <table class="ledger">
+        <thead><tr><th>Passo</th><th>Cálculo</th></tr></thead>
+        <tbody>
+          <tr><td>Base ICMS próprio</td><td>Valor da mercadoria</td></tr>
+          <tr><td>Base ST</td><td>(Valor + IPI + frete) × (1 + MVA%)</td></tr>
+          <tr><td>ICMS-ST</td><td>(Base ST × alíq. destino) − ICMS próprio</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">Os números reais dependem de MVA ajustada, alíquotas internas do destino, e benefícios fiscais. O Protheus calcula via TES + tabelas fiscais (SF7, exceções), mas o dev precisa entender a lógica para diagnosticar divergências.</p>
+    </div>
+
+    <h2>5.5 · DIFAL</h2>
+    <p>Quando se vende para consumidor final de outro estado, há o diferencial de alíquota: a diferença entre a alíquota interna do destino e a interestadual é devida ao estado de destino. Regra relativamente nova e fonte de confusão, especialmente em e-commerce.</p>
+
+    <h2>5.6 · Onde o dev investiga imposto errado</h2>
+    <ol class="numbered-list">
+      <li>A TES do item (D2_TES) — está correta para a operação?</li>
+      <li>O cadastro da TES (SF4) — os interruptores de imposto estão certos?</li>
+      <li>As exceções fiscais (SF7, tabelas de exceção por produto/UF).</li>
+      <li>O cadastro do produto (SB1) — NCM, origem, alíquotas.</li>
+      <li>O cadastro do cliente (SA1) — contribuinte? consumidor final? UF?</li>
+      <li>Pontos de entrada que recalculam imposto.</li>
+    </ol>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 05</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · TES</h4></div>
+      <p>Uma remessa em consignação não deve gerar título financeiro nem faturamento, mas deve baixar estoque. Como a TES resolve isso?</p>
+      <details><summary>Ver resposta</summary><p>Configura-se uma TES com o "interruptor" de gerar financeiro desligado e o de não compor faturamento, mas com atualização de estoque ligada. É o mesmo mecanismo de uma venda, com comportamentos seletivamente desativados.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · CFOP</h4></div>
+      <p>O que diferencia o CFOP 5102 do 6102?</p>
+      <details><summary>Ver resposta</summary><p>Ambos são venda de mercadoria adquirida de terceiros. 5102 = operação dentro do estado (interna); 6102 = operação para outro estado (interestadual). O primeiro dígito (5 vs 6) indica o destino.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Diagnóstico</h4></div>
+      <p>Uma nota saiu sem ICMS-ST que deveria ter. Cite 4 verificações.</p>
+      <details><summary>Ver resposta</summary><ol><li>A TES do item está configurada para calcular ST?</li><li>Existe MVA cadastrada para o produto/UF de destino?</li><li>O NCM/origem do produto (SB1) está correto?</li><li>O cliente é do tipo que sofre ST (contribuinte, UF de destino)? Há exceção fiscal (SF7)?</li></ol></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod5">
+    <h2 class="section-title">Quiz · Módulo 05</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod6">Avançar para Módulo 06 →</button>
+  </div>
+</section>
+
+<section id="mod6" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 06 · NF-e</div>
+    <h1 class="module-title">NF-e, SEFAZ e obrigações fiscais</h1>
+    <p class="module-lede">A nota fiscal eletrônica precisa ser autorizada pela SEFAZ para ter validade. Entender o ciclo de transmissão, os status, o cancelamento e as obrigações acessórias é parte do dia a dia de quem mexe com faturamento.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>6.1 · O que é a NF-e</h2>
+    <p>A NF-e é um documento fiscal digital, assinado e autorizado pela SEFAZ antes da mercadoria circular. O Protheus gera o XML, transmite, e recebe o protocolo de autorização. A chave de acesso (44 dígitos) identifica unicamente a nota.</p>
+
+    <h2>6.2 · O ciclo de transmissão</h2>
+    <ol class="big-steps">
+      <li><strong>Geração</strong><p>Emite-se a nota no Protheus (SF2/SD2). Gera-se o XML.</p></li>
+      <li><strong>Assinatura e envio</strong><p>O XML é assinado digitalmente e transmitido à SEFAZ (via TSS/integração).</p></li>
+      <li><strong>Processamento SEFAZ</strong><p>A SEFAZ valida e responde: autorizada, rejeitada ou denegada.</p></li>
+      <li><strong>Autorização</strong><p>Recebido o protocolo, a nota está válida. Imprime-se o DANFE.</p></li>
+    </ol>
+
+    <h2>6.3 · Status da nota</h2>
+    <div class="nature-grid">
+      <div class="nature-card nature-credit"><h4>Autorizada</h4><ul><li>SEFAZ aprovou</li><li>Tem protocolo e chave</li><li>Mercadoria pode circular</li></ul></div>
+      <div class="nature-card nature-debit"><h4>Rejeitada / Denegada</h4><ul><li>Erro no XML (rejeição) ou problema cadastral/fiscal (denegação)</li><li>Precisa correção e reenvio</li><li>Mercadoria não pode circular</li></ul></div>
+    </div>
+    <p>O campo F2_STATUS reflete a situação. Rejeições têm códigos (ex: "duplicidade", "NCM inválido", "destinatário irregular") que orientam a correção.</p>
+
+    <h2>6.4 · Cancelamento</h2>
+    <p>Uma NF-e autorizada pode ser cancelada dentro de um prazo legal (geralmente 24h, varia por UF), desde que a mercadoria não tenha circulado. O cancelamento é um <em>evento</em> enviado à SEFAZ — não um DELETE. Após o prazo, só com nota de devolução/ajuste.</p>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Cancelar no Protheus reverte os efeitos (estorna estoque, financeiro, contábil) E registra o evento na SEFAZ. Fazer só um dos lados gera divergência entre o sistema e o fisco. Sempre use a rotina de cancelamento, nunca SQL.</div></div>
+
+    <h2>6.5 · Carta de Correção (CC-e)</h2>
+    <p>Erros que não afetam valor/imposto/destinatário (ex: um dado de transporte) podem ser corrigidos por Carta de Correção Eletrônica — outro evento da NF-e. Erros de valor ou imposto NÃO podem ser corrigidos por CC-e; exigem cancelamento ou nota complementar.</p>
+
+    <h2>6.6 · Obrigações acessórias (SPED Fiscal)</h2>
+    <p>Mensalmente, a empresa entrega o SPED Fiscal (EFD ICMS/IPI): todas as notas de entrada e saída, apuração de impostos, inventário. O faturamento alimenta esse arquivo. Notas inconsistentes (canceladas erradas, impostos divergentes) viram problema na entrega.</p>
+
+    <h2>6.7 · O papel do dev</h2>
+    <p>O dev frequentemente lida com: rejeições recorrentes (investigar o XML gerado), customização de campos do XML (informações adicionais, dados específicos do cliente), integração com o TSS, e relatórios de conciliação fiscal. Conhecer o leiaute da NF-e e os pontos de customização do XML é diferencial.</p>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 06</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Status</h4></div>
+      <p>Qual a diferença entre uma nota rejeitada e uma denegada?</p>
+      <details><summary>Ver resposta</summary><p>Rejeitada: erro no XML ou na regra de validação (ex: NCM inválido, duplicidade) — corrige-se e reenvia. Denegada: problema fiscal/cadastral grave (ex: destinatário com irregularidade fiscal) — a SEFAZ registra a denegação e a nota não pode ser usada; é preciso resolver a pendência.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Correção</h4></div>
+      <p>Posso corrigir o valor do ICMS de uma nota autorizada via Carta de Correção?</p>
+      <details><summary>Ver resposta</summary><p>Não. A CC-e não pode corrigir valores, impostos, ou dados do destinatário. Para erro de imposto, é preciso cancelar (se no prazo) ou emitir nota complementar/de ajuste. A CC-e serve só para erros que não afetam o cálculo fiscal.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Query</h4></div>
+      <p>Liste notas do dia que NÃO foram autorizadas (rejeitadas/pendentes).</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT F2_DOC, F2_SERIE, F2_CLIENTE, F2_STATUS, F2_CHVNFE
+FROM SF2010
+WHERE F2_FILIAL = '01'
+  AND F2_EMISSAO = CONVERT(char(8), GETDATE(), 112)
+  AND F2_STATUS &lt;&gt; '100'   -- 100 = autorizado (varia por versão)
+  AND D_E_L_E_T_ = ' ';</code></pre><p>O código de status segue o padrão SEFAZ; confirme na sua versão.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod6">
+    <h2 class="section-title">Quiz · Módulo 06</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod7">Avançar para Módulo 07 →</button>
+  </div>
+</section>
+
+<section id="mod7" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 07 · Integrações</div>
+    <h1 class="module-title">Como o faturamento se integra</h1>
+    <p class="module-lede">A emissão da nota é o ponto em que o faturamento toca estoque, financeiro e contábil de uma vez. Entender essa teia permite rastrear o efeito completo de qualquer venda.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>7.1 · Faturamento → Estoque</h2>
+    <p>A nota baixa o estoque: gera movimento de saída (SD3), reduz o saldo (SB2), e captura o custo (CMV). Se o item controla lote/localização/número de série, isso também é tratado na baixa.</p>
+
+    <h2>7.2 · Faturamento → Financeiro</h2>
+    <p>A nota a prazo gera o(s) título(s) a receber (SE1), uma parcela por vencimento conforme a condição de pagamento. O cliente entra no fluxo de caixa como entrada prevista.</p>
+
+    <h2>7.3 · Faturamento → Contábil</h2>
+    <p>A emissão contabiliza via LPs de venda:</p>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>LP</th><th>Evento</th></tr></thead>
+      <tbody>
+        <tr><td>580</td><td>Venda de mercadoria (receita + duplicata)</td></tr>
+        <tr><td>581</td><td>Venda de serviço</td></tr>
+        <tr><td>582</td><td>ICMS sobre venda</td></tr>
+        <tr><td>583</td><td>PIS/COFINS sobre venda</td></tr>
+        <tr><td>584</td><td>Baixa de estoque / CMV</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="flow-diagram">
+      <div class="flow-box flow-mod">NF de Saída<br><span>SIGAFAT</span></div>
+      <div class="flow-arrow">→ ao emitir →</div>
+      <div class="flow-box flow-ctb">Estoque (SD3/SB2) + CMV<br>Financeiro (SE1)<br>Fiscal (livros/SPED)<br>Contábil (CT2)</div>
+    </div>
+
+    <h2>7.4 · A relação receita × CMV</h2>
+    <p>A venda reconhece a <strong>receita</strong> (crédito) e a duplicata a receber (débito). Em paralelo, a baixa de estoque reconhece o <strong>CMV</strong> (despesa/custo) e dá baixa no estoque (ativo). A diferença entre receita e CMV é a margem bruta — visível na DRE.</p>
+    <div class="example-box">
+      <div class="ex-title">Exemplo · Lançamentos de uma venda</div>
+      <table class="ledger">
+        <thead><tr><th>Evento</th><th>Débito</th><th>Crédito</th></tr></thead>
+        <tbody>
+          <tr><td>Receita</td><td>Duplicatas a Receber</td><td>Receita de Vendas</td></tr>
+          <tr><td>ICMS</td><td>ICMS sobre Vendas</td><td>ICMS a Recolher</td></tr>
+          <tr><td>CMV / baixa estoque</td><td>CMV (custo)</td><td>Estoque (ativo)</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-explain">Uma única venda gera vários lançamentos. A receita e o CMV andam juntos — é o princípio da competência: reconheço a receita e o custo correspondente no mesmo momento.</p>
+    </div>
+
+    <h2>7.5 · Devoluções</h2>
+    <p>Quando o cliente devolve, tudo se inverte: estoque volta a entrar, o título a receber é estornado/abatido, e a contabilização é revertida. A nota de devolução tem TES própria e CFOP de devolução. É um fluxo que confunde porque "anda para trás".</p>
+
+    <h2>7.6 · Rastreando os efeitos de uma venda</h2>
+    <ol class="numbered-list">
+      <li>SC5/SC6 — o pedido de origem.</li>
+      <li>SF2/SD2 — a nota e itens.</li>
+      <li>SD3 — os movimentos de estoque (saída).</li>
+      <li>SE1 — os títulos a receber gerados.</li>
+      <li>CT2 — os lançamentos contábeis (receita, imposto, CMV).</li>
+      <li>SFT/registros fiscais — para o SPED.</li>
+    </ol>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 07</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">resolvido</span><h4>Ex 1 · Efeitos</h4></div>
+      <p>Uma NF de venda a prazo gera efeitos em quais áreas?</p>
+      <details><summary>Ver resposta</summary><p>Estoque (saída + CMV), Financeiro (título a receber SE1), Fiscal (débito de impostos, livros), e Contábil (receita, impostos, CMV via LPs 580/582/584).</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">proposto</span><h4>Ex 2 · Receita x CMV</h4></div>
+      <p>Por que receita e CMV são reconhecidos no mesmo momento?</p>
+      <details><summary>Ver resposta</summary><p>Pelo princípio da competência (confrontação): a despesa (CMV) deve ser reconhecida junto com a receita que ela ajudou a gerar. Reconhecer a venda sem o custo correspondente distorceria o resultado do período.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 3 · Rastreio</h4></div>
+      <p>Dado o número de uma NF de saída, ache os títulos a receber gerados.</p>
+      <details><summary>Ver resposta</summary><pre><code>SELECT E1_NUM, E1_PREFIXO, E1_PARCELA, E1_CLIENTE, E1_VALOR
+FROM SE1010
+WHERE E1_FILIAL = '01'
+  AND E1_NUM = '000123'   -- número da NF
+  AND D_E_L_E_T_ = ' '
+ORDER BY E1_PARCELA;</code></pre></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod7">
+    <h2 class="section-title">Quiz · Módulo 07</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para liberar o próximo módulo.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="mod8">Avançar para Módulo 08 →</button>
+  </div>
+</section>
+
+<section id="mod8" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Módulo 08 · Customização AdvPL</div>
+    <h1 class="module-title">Customizando o faturamento em AdvPL</h1>
+    <p class="module-lede">A parte do dev: pontos de entrada do pedido e da nota, geração via ExecAuto, customização do XML da NF-e, e boas práticas para não quebrar a teia fiscal-financeira-contábil.</p>
+  </div>
+
+  <article class="lesson">
+    <h2>8.1 · Pontos de entrada principais</h2>
+    <div class="table-wrapper"><table class="protheus-table">
+      <thead><tr><th>PE</th><th>Quando dispara</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td>MT410... (MATA410)</td><td>Pedido de venda</td><td>Validar/alterar o pedido</td></tr>
+        <tr><td>M410STTS</td><td>Status/liberação do pedido</td><td>Regras de bloqueio/liberação</td></tr>
+        <tr><td>MT460... (MATA460)</td><td>Faturamento (emissão da NF)</td><td>Regras na emissão</td></tr>
+        <tr><td>M460FIM</td><td>Fim do faturamento</td><td>Ações pós-emissão</td></tr>
+        <tr><td>MA461FIM</td><td>Após gerar a nota</td><td>Customizações finais</td></tr>
+        <tr><td>M460LP</td><td>LP do faturamento</td><td>Override de contabilização</td></tr>
+        <tr><td>NFEXXXXX</td><td>Geração do XML da NF-e</td><td>Customizar campos do XML</td></tr>
+      </tbody>
+    </table></div>
+    <p>Os nomes exatos variam por versão. O padrão é o código da rotina (MT410/MT460) seguido do momento.</p>
+
+    <h2>8.2 · Gerando pedido de venda via ExecAuto</h2>
+    <pre><code>#INCLUDE "PROTHEUS.CH"
+
+User Function GeraPedVenda()
+    Local aCab   := {}
+    Local aItens := {}
+    Private lMsErroAuto := .F.
+
+    aCab := { ;
+        {"C5_TIPO",    "N",      Nil}, ;
+        {"C5_CLIENTE", "000001", Nil}, ;
+        {"C5_LOJACLI", "01",     Nil}, ;
+        {"C5_CONDPAG", "001",    Nil}, ;
+        {"C5_VEND1",   "000001", Nil}  ;
+    }
+
+    aItens := { { ;
+        {"C6_PRODUTO", "PROD001", Nil}, ;
+        {"C6_QTDVEN",  10,        Nil}, ;
+        {"C6_PRCVEN",  100.00,    Nil}, ;
+        {"C6_TES",     "501",     Nil}, ;
+        {"C6_LOCAL",   "01",      Nil}  ;
+    } }
+
+    MSExecAuto({|x,y,z| MATA410(x,y,z)}, aCab, aItens, 3)  // 3 = inclusão
+
+    If lMsErroAuto
+        MostraErro()
+    EndIf
+Return</code></pre>
+    <div class="callout callout-warn"><div class="callout-icon">!</div><div>Para emissão de nota, usa-se o ExecAuto de MATA460 (faturamento) a partir de pedidos liberados. Sempre declare e cheque <code>lMsErroAuto</code>. Faturar via ExecAuto é poderoso, mas erra feio se a liberação/estoque não estiverem ok.</div></div>
+
+    <h2>8.3 · Customizando o XML da NF-e</h2>
+    <p>Adicionar informações complementares, dados específicos do cliente, ou campos de uso interno no XML é demanda comum. Há pontos de entrada na geração do XML que permitem injetar conteúdo nos blocos de informações adicionais. Cuidado: o XML segue um leiaute rígido da SEFAZ — campo fora do padrão = rejeição.</p>
+
+    <h2>8.4 · Boas práticas</h2>
+    <ol class="numbered-list">
+      <li><strong>Nunca</strong> faça INSERT/UPDATE/DELETE direto em SC5/SC6/SF2/SD2/SB2 via SQL. Você quebra saldos, estoque, financeiro e a integração fiscal.</li>
+      <li>Use ExecAuto (MATA410/MATA460) — disparam toda a cadeia (estoque, financeiro, fiscal, contábil) corretamente.</li>
+      <li>Em PE que altera valor/quantidade, lembre do impacto em imposto, CMV e título. Mantenha a coerência.</li>
+      <li>Ao customizar TES ou imposto, valide contra o fiscal — erro vira passivo tributário e rejeição de SPED.</li>
+      <li>NF-e autorizada é imutável: nunca tente "ajustar" via SQL. Use cancelamento/devolução/complemento.</li>
+      <li>Trate <code>lMsErroAuto</code> sempre.</li>
+    </ol>
+
+    <h2>8.5 · Sinais de problema</h2>
+    <div class="warning-grid">
+      <div class="warn-card"><h4>Estoque negativo após venda</h4><p>Baixa fora da rotina ou liberação burlada. Solução: usar ExecAuto, validar disponível.</p></div>
+      <div class="warn-card"><h4>Imposto divergente na nota</h4><p>TES errada ou PE recalculando mal. Solução: revisar D2_TES, SF4 e pontos de entrada.</p></div>
+      <div class="warn-card"><h4>NF-e rejeitada recorrente</h4><p>XML com campo fora do padrão ou cadastro inconsistente. Solução: analisar a rejeição e o XML gerado.</p></div>
+      <div class="warn-card"><h4>Título não bate com a nota</h4><p>Condição de pagamento ou PE alterando valor. Solução: conferir C5_CONDPAG e a geração do SE1.</p></div>
+    </div>
+  </article>
+
+  <div class="exercises">
+    <h2 class="section-title">Exercícios do Módulo 08</h2>
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 1 · ExecAuto</h4></div>
+      <p>Qual rotina se usa no ExecAuto para emitir a nota fiscal a partir de pedidos liberados?</p>
+      <details><summary>Ver resposta</summary><p>MATA460 (faturamento). Ela pega pedidos liberados e gera a(s) nota(s), disparando baixa de estoque, geração de título e contabilização. Sempre com <code>lMsErroAuto</code> tratado.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">Protheus</span><h4>Ex 2 · Análise crítica</h4></div>
+      <p>Um colega quer "corrigir" o ICMS de uma nota autorizada com UPDATE em F2_VALICM. Por que é grave?</p>
+      <details><summary>Ver resposta</summary><p>A nota já foi autorizada pela SEFAZ com aquele valor; o XML e o SPED já refletem o original. Mudar F2_VALICM no banco cria divergência entre o sistema, o documento fiscal e o fisco — inconsistência grave de SPED. O correto é cancelar (se no prazo) ou emitir nota complementar/de ajuste.</p></details></div>
+
+    <div class="exercise"><div class="ex-header"><span class="ex-tag">desafio</span><h4>Ex 3 · Caso real</h4></div>
+      <p>A empresa quer que pedidos de um cliente específico sempre usem uma TES diferenciada e incluam uma mensagem fixa no XML. Como abordar?</p>
+      <details><summary>Ver resposta</summary><p>Para a TES: num PE do pedido (MT410, ao gravar/validar o item), se o cliente for o alvo, forçar/ajustar C6_TES para a TES desejada (validando que ela exista e seja coerente). Para a mensagem no XML: usar o ponto de entrada de geração do XML para injetar o texto no bloco de informações adicionais. Parametrizar cliente e TES (não hardcode) e documentar, pois é regra fiscal sensível.</p></details></div>
+  </div>
+
+  <div class="quiz" data-quiz="mod8">
+    <h2 class="section-title">Quiz · Módulo 08</h2>
+    <p class="quiz-intro">5 perguntas. Acerte ao menos 4 para concluir o curso.</p>
+    <div class="quiz-questions"></div>
+    <button class="quiz-submit">Verificar respostas</button>
+    <div class="quiz-result"></div>
+    <button class="next-module-btn" data-next="cert">Ver certificado →</button>
+  </div>
+</section>
+
+<section id="cert" class="module">
+  <div class="module-header">
+    <div class="m-breadcrumb">Conclusão</div>
+    <h1 class="module-title">Você chegou ao final do curso.</h1>
+    <p class="module-lede">Você agora domina o ciclo de vendas e faturamento do Protheus: do pedido de venda à emissão da NF, do cálculo de impostos via TES à integração com estoque, financeiro e contábil.</p>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <div class="cert-border">
+      <div class="cert-inner">
+        <div class="cert-tag">Certificado de Conclusão</div>
+        <h2 class="cert-title">Faturamento<br>SIGAFAT<br>para devs AdvPL</h2>
+        <div class="cert-name-label">Concedido a</div>
+        <div class="cert-name" id="certName">_______________________________</div>
+        <button class="cert-edit" onclick="editCertName()">editar nome</button>
+        <div class="cert-modules">
+          <div class="cert-mod" data-mod="mod1">01 Fundamentos</div>
+          <div class="cert-mod" data-mod="mod2">02 Pedido (SC5)</div>
+          <div class="cert-mod" data-mod="mod3">03 Liberação</div>
+          <div class="cert-mod" data-mod="mod4">04 Nota (SF2)</div>
+          <div class="cert-mod" data-mod="mod5">05 Impostos/TES</div>
+          <div class="cert-mod" data-mod="mod6">06 NF-e/SPED</div>
+          <div class="cert-mod" data-mod="mod7">07 Integrações</div>
+          <div class="cert-mod" data-mod="mod8">08 Customização</div>
+        </div>
+        <div class="cert-footer">
+          <div class="cert-date" id="certDate"></div>
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">curso interno · 8 módulos · ~12 semanas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <h2 class="section-title">Próximos passos</h2>
+    <p>Este curso é a base. A partir daqui, recomendo:</p>
+    <ul class="bullet-list">
+      <li>Mapear todas as TES de saída usadas na empresa e o comportamento de cada uma.</li>
+      <li>Acompanhar uma venda do pedido à NF-e autorizada, observando cada tabela.</li>
+      <li>Ler os pontos de entrada ativos em MATA410 (pedido) e MATA460 (faturamento).</li>
+      <li>Estudar a fundo o cálculo de ICMS-ST e DIFAL — campeões de chamados.</li>
+      <li>Aprofundar em NF-e: leiaute, rejeições SEFAZ, eventos.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="../assets/course.js"></script>
+</body>
+</html>
